@@ -1,0 +1,176 @@
+/** Press coverage, newest first. Headlines are ours; each links to the article. */
+export const topics = [
+  { id: 'business', name: 'Business' },
+  { id: 'ship-recycling', name: 'Ship recycling' },
+  { id: 'community', name: 'Community' },
+];
+
+export const news = [
+  {
+    date: '2026-03-28',
+    source: 'The Business Standard',
+    title: 'Two more Chattogram yards certified as green',
+    text: 'H.M. Shipping Lines is named among the yards that ClassNK had certified earlier.',
+    topics: ['ship-recycling'],
+    url: 'https://www.tbsnews.net/economy/industry/two-more-chattogram-shipbreaking-yards-secure-green-certification-1395731',
+  },
+  {
+    date: '2023-11-09',
+    source: 'The Business Standard',
+    title: 'Ship recyclers’ leaders call for green yards',
+    text: 'The national association’s leaders, M. A. Taher among them, urge every member to turn its yard into a green one.',
+    topics: ['ship-recycling'],
+    url: 'https://www.tbsnews.net/bangladesh/bangladesh-ship-breakers-and-recyclers-association-leaders-turning-all-shipyards-green',
+  },
+  {
+    date: '2023-08-09',
+    source: 'The Business Standard',
+    title: 'Interview: raw materials and good steel',
+    text: 'A group director on production methods, rising costs and the demand for steel.',
+    topics: ['business'],
+    url: 'https://www.tbsnews.net/supplement/quality-raw-materials-prerequisite-quality-products-679446',
+  },
+  {
+    date: '2022-06-30',
+    source: 'Bangladesh Post',
+    title: 'Food for flooded villages in Sunamganj',
+    text: 'A second round of supplies, with cooked meals delivered by boat.',
+    topics: ['community'],
+    url: 'https://bangladeshpost.net/posts/mostafa-hakim-group-distributes-food-items-in-sunamganj-89082',
+  },
+  {
+    date: '2022-06-20',
+    source: 'Bangladesh Post',
+    title: 'Relief for flooded families in the north-east',
+    text: 'The foundation and the trust deliver supplies in Sunamganj and Haripur.',
+    topics: ['community'],
+    url: 'https://www.bangladeshpost.net/posts/former-ccc-mayor-helps-waterlogged-people-in-sylhet-88465',
+  },
+  {
+    date: '2022-05-25',
+    source: 'Daily Observer',
+    title: 'H.M. Oxygen inaugurated in Karnaphuli',
+    text: 'The plant’s opening, with its plans for hospitals and industry.',
+    topics: ['business'],
+    url: 'https://www.observerbd.com/news/367269',
+  },
+  {
+    date: '2022-05-23',
+    source: 'The Business Standard',
+    title: 'New oxygen plant opens at Juldha',
+    text: 'H.M. Oxygen starts up, and undertakes to supply local residents free of charge.',
+    topics: ['business', 'community'],
+    url: 'https://www.tbsnews.net/economy/industry/mostafa-hakim-group-produce-12000-cubic-metres-oxygen-daily-425550',
+  },
+  {
+    date: '2022-04-03',
+    source: 'Bangladesh Post',
+    title: 'Ramadan food across the city’s 41 wards',
+    text: 'Food for sehri and iftar, given to poor families by the foundation and the trust.',
+    topics: ['community'],
+    url: 'https://www.bangladeshpost.net/posts/mustafa-hakim-welfare-foundation-distributes-food-to-poor-people-in-41-wards-of-chottogram-82935',
+  },
+  {
+    date: '2021-10-01',
+    source: 'Bangladesh Post',
+    title: 'Slabs donated to cover open drains',
+    text: 'The group gives Chattogram City Corporation slabs for use over open drains.',
+    topics: ['community'],
+    url: 'https://bangladeshpost.net/posts/ex-mayor-donates-slabs-for-use-in-open-drains-69824',
+  },
+  {
+    date: '2021-08-25',
+    source: 'The Business Standard',
+    title: 'Interview: building a steel mill during the pandemic',
+    text: 'A group director on H.M. Steel, its products and where its raw material comes from.',
+    topics: ['business'],
+    url: 'https://www.tbsnews.net/interviews/mostafa-hakim-group-generates-1100-jobs-pandemic-293191',
+  },
+  {
+    date: '2021-08-09',
+    source: 'Bangladesh Post',
+    title: 'Foundation sets up isolation beds at its college',
+    text: 'How the Covid-19 centre at North Kattali grew to 50 beds.',
+    topics: ['community'],
+    url: 'https://bangladeshpost.net/posts/mostafa-hakim-foundation-sets-up-a-50-bed-isolation-center-in-city-65954',
+  },
+  {
+    date: '2021-08-08',
+    source: 'The Business Standard',
+    title: 'Isolation centre opens with free treatment and meals',
+    text: 'The welfare foundation opens its 50-bed centre in North Kattali.',
+    topics: ['community'],
+    url: 'https://www.tbsnews.net/coronavirus-chronicle/covid-19-bangladesh/chattograms-mostafa-hakim-covid-19-isolation-centre',
+  },
+  {
+    date: '2021-05-06',
+    source: 'The Business Standard',
+    title: 'Chattogram companies step in with oxygen',
+    text: 'Local industry’s response to the pandemic, including the group’s free oxygen and food aid.',
+    topics: ['community'],
+    url: 'https://www.tbsnews.net/companies/corporate-ctg-reaches-out-oxygen-242656',
+  },
+  {
+    date: '2021-03-06',
+    source: 'The Business Standard',
+    title: 'First steel from the Karnaphuli mill',
+    text: 'H.M. Steel starts production.',
+    topics: ['business'],
+    url: 'https://www.tbsnews.net/companies/hm-steel-kicks-production-212035',
+  },
+  {
+    date: '2021-03-06',
+    source: 'Daily Observer',
+    title: 'H.M. Steel goes into production',
+    text: 'The opening of the mill at Juldha, Karnaphuli.',
+    topics: ['business'],
+    url: 'https://www.observerbd.com/news/302196',
+  },
+  {
+    date: '2020-07-25',
+    source: 'The Business Standard',
+    title: 'How the group responded to the first Covid-19 wave',
+    text: 'Oxygen cylinders for every city ward, with some background on the family business.',
+    topics: ['community', 'business'],
+    url: 'https://www.tbsnews.net/coronavirus-chronicle/covid-19-bangladesh/time-rise-above-everything-111484',
+  },
+  {
+    date: '2017-11-30',
+    source: 'The Financial Express',
+    title: 'Interview: business and social welfare together',
+    text: 'The managing director on the foundation’s schools and services, and on plans for steel.',
+    topics: ['business', 'community'],
+    url: 'https://today.thefinancialexpress.com.bd/print/mostafa-hakim-gr-where-business-and-social-welfare-go-together-1511939066',
+  },
+];
+
+export const films = [
+  {
+    title: 'Golden Ispat corporate film',
+    source: 'YouTube',
+    url: 'https://www.youtube.com/watch?v=lBnI_vR8OoE',
+  },
+  {
+    title: 'Golden Ispat television commercial',
+    source: 'YouTube',
+    url: 'https://www.youtube.com/watch?v=8DpL2gJge4Q',
+  },
+];
+
+export const documents = [
+  {
+    title: 'H.M. Steel brochure',
+    source: 'H.M. Steel & Industry, PDF',
+    url: 'https://hmsteel.com.bd/wp-content/uploads/2021/09/HMSTEELbrochure.pdf',
+  },
+  {
+    title: 'Authorised ship recycling facilities',
+    source: 'International Maritime Organization, 17 November 2026, PDF',
+    url: 'https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Ship%20Recycling/1%20-%20LIST%20OF%20SRFs%20as%20of%2017%20November%202026.pdf',
+  },
+  {
+    title: 'Ship recycling newsletter, August 2025',
+    source: 'Bangladesh Ship Recycling Board, PDF',
+    url: 'https://bsrb.gov.bd/wp-content/uploads/2025/09/BSRB-Newsletter.pdf',
+  },
+];

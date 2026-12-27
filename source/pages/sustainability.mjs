@@ -1,0 +1,77 @@
+import { html, opening, out } from '../layout.mjs';
+import { imoList } from '../content/companies.mjs';
+
+const yards = [
+  {
+    name: 'Taher & Company',
+    path: 'businesses/taher-and-company/',
+    facts: [
+      ['Authorisation', 'BSRB/2025/SRF-015'],
+      ['Valid until', '29 October 2030'],
+    ],
+  },
+  {
+    name: 'H.M. Shipping Lines',
+    path: 'businesses/#hm-shipping-lines',
+    facts: [
+      ['Authorisation', 'BSRB/2025/SRF-006'],
+      ['Valid until', '29 October 2030'],
+      ['Certificate', 'ClassNK, as reported by The Business Standard'],
+    ],
+  },
+];
+
+export const sustainability = ({ to, pic }) => ({
+  title: 'Sustainability',
+  description:
+    'How recycled ships return their steel to use, and the official authorisations of the family’s two yards at Sitalpur, Sitakunda.',
+  body: html`
+${opening({
+  tone: 'forest',
+  title: 'Sustainability',
+  text: 'Recycled ships give their steel back. Two of our yards at Sitalpur are authorised under the Hong Kong Convention, the international treaty on ship recycling.',
+  picture: pic('taher-yard', 'Two beached ships behind the yellow office of Taher & Company, with blue sheds and a paved yard in front', { sizes: '(min-width: 1000px) 60vw, 100vw', eager: true }),
+})}
+
+<section class="section wrap story">
+  <h2>From ship to steel</h2>
+  <div class="prose">
+    <p class="large">A ship is mostly steel. At the end of its working life, that steel can become bar for houses, roads and bridges.</p>
+    <p>First the ship is surveyed for hazardous materials. Fuel, oil and other harmful substances are taken off. Then the hull is cut down in stages, and the steel is rolled again or melted into billets.</p>
+    <p>Part of the raw material for our own mills comes from the family’s yards, a group director told The Business Standard in 2021. ${out('https://www.tbsnews.net/interviews/mostafa-hakim-group-generates-1100-jobs-pandemic-293191', 'Read the interview')}</p>
+  </div>
+</section>
+
+<section class="section shade">
+  <div class="wrap">
+    <h2>Our authorised yards</h2>
+    <div class="yards">
+      ${yards.map((y) => html`
+      <article>
+        <h3><a href="${to(y.path)}">${y.name}</a></h3>
+        <p class="meta">Sitalpur, Sitakunda, Chattogram</p>
+        <dl>${y.facts.map(([term, value]) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`)}</dl>
+      </article>`)}
+    </div>
+    <p class="yards-note">The Bangladesh Ship Recycling Board issues these authorisations under the Hong Kong Convention, which has been in force since 26 June 2025. Each authorisation covers one named yard. ${out(imoList, 'List of 17 November 2026, International Maritime Organization (PDF)')}</p>
+  </div>
+</section>
+
+<section class="split">
+  <div class="split-photo">${pic('golden-ispat-bars', 'Ribbed steel bars with the name Golden Ispat rolled into them', { sizes: '(min-width: 1000px) 50vw, 100vw' })}</div>
+  <div class="split-text">
+    <h2>Rolled while still hot</h2>
+    <p>At Golden Ispat the billets go straight from casting to the rolling mill, so they do not have to be heated a second time. The company says it was the first in Bangladesh to use this method.</p>
+    <p>${out('https://goldenispat.com/products/', 'Direct hot rolling on goldenispat.com')}</p>
+  </div>
+</section>
+
+<section class="section wrap story">
+  <h2>Official documents</h2>
+  <ul class="link-list">
+    <li>${out(imoList, 'Authorised ship recycling facilities, International Maritime Organization (PDF)')}</li>
+    <li>${out('https://bsrb.gov.bd/wp-content/uploads/2025/09/BSRB-Newsletter.pdf', 'Newsletter, August 2025, Bangladesh Ship Recycling Board (PDF)')}</li>
+    <li>${out('https://www.imo.org/en/mediacentre/pressbriefings/pages/hong-kong-convention-set-to-enter-into-force-.aspx', 'About the Hong Kong Convention, International Maritime Organization')}</li>
+  </ul>
+</section>`,
+});

@@ -1,0 +1,66 @@
+/** The timeline on Our Legacy. "home" marks the dates shown on the front page. */
+export const history = [
+  {
+    year: '1960',
+    title: 'A construction firm',
+    text: 'The late Abdul Hakim founds the family’s construction firm in Chattogram.',
+    home: 'The late Abdul Hakim founds a construction firm.',
+  },
+  {
+    year: '1977',
+    title: 'A foundation',
+    text: 'The Alhaj Mostafa-Hakim Welfare Foundation is established. Its work now covers colleges, schools, hospitals and places of worship.',
+    link: { path: 'social-impact/', label: 'Social Impact' },
+    home: 'The family’s welfare foundation is established.',
+  },
+  {
+    year: '1984',
+    title: 'Ships and steel',
+    text: 'Abdul Hakim’s sons take the business into ship recycling. In the same year they open its first steel mill, Golden Iron Works.',
+    photo: 'taher-yard',
+    alt: 'Two beached ships behind the yellow office of Taher & Company, with blue sheds and a paved yard in front',
+    caption: 'The Taher & Company yard at Sitalpur, Sitakunda, today',
+    home: 'Ship recycling begins, and the first steel mill opens.',
+  },
+  {
+    year: '1987',
+    title: 'A second mill',
+    text: 'Golden Steel Alloy Works opens.',
+  },
+  {
+    year: '2006',
+    title: 'Textiles',
+    text: 'Eagle Star Textile Mills, founded in the early 1970s, joins the group.',
+  },
+  {
+    year: '2017',
+    title: 'Golden Ispat',
+    text: 'An automatic rolling mill opens at Kumira, Sitakunda. Golden Ispat makes its own billets and rolls them into reinforcing bar.',
+    link: { path: 'businesses/golden-ispat/', label: 'Golden Ispat' },
+    photo: 'golden-ispat-bars',
+    alt: 'Ribbed steel bars with the name Golden Ispat rolled into them',
+    caption: 'Golden Ispat bar, with the name rolled into the steel',
+    home: 'Golden Ispat opens at Kumira.',
+  },
+  {
+    year: '2021',
+    title: 'H.M. Steel',
+    text: 'H.M. Steel & Industry begins production at Juldha, Karnaphuli, in March. In August the foundation opens a 50-bed Covid-19 isolation centre at Mostafa-Hakim College in North Kattali.',
+    link: { path: 'businesses/hm-steel/', label: 'H.M. Steel' },
+    photo: 'mill-hall',
+    alt: 'Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar',
+    caption: 'The finishing hall at H.M. Steel',
+    home: 'H.M. Steel begins production at Juldha.',
+  },
+  {
+    year: '2022',
+    title: 'H.M. Oxygen',
+    text: 'An oxygen plant opens at Juldha in May to supply hospitals and industry.',
+  },
+  {
+    year: '2025',
+    title: 'Authorised yards',
+    text: 'The yards of Taher & Company and H.M. Shipping Lines are authorised under the Hong Kong Convention, the international treaty on ship recycling.',
+    link: { path: 'sustainability/', label: 'Sustainability' },
+  },
+];
