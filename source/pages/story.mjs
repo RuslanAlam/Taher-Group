@@ -6,7 +6,7 @@ import { boards, directors, leads } from '../content/leadership.mjs';
 export const story = ({ to, pic, plate, figure }) => ({
   title: 'Our Story',
   description:
-    'The history of our family enterprise in Chattogram since 1960, its purpose, and the chairman and directors who lead it.',
+    'The history of our family enterprise in Chattogram since 1960, its vision and purpose, and the chairman and directors who lead it.',
   scripts: ['bar'],
   body: html`
 <section class="opening navy story-opening">
@@ -16,7 +16,7 @@ export const story = ({ to, pic, plate, figure }) => ({
       <p class="large">Our roots date to 1960, when the late Abdul Hakim founded the family’s construction firm in Chattogram. His sons carried it into ships and steel.</p>
       <ul class="jump">
         <li><a href="#history">History</a></li>
-        <li><a href="#purpose">Purpose</a></li>
+        <li><a href="#purpose">Vision</a></li>
         <li><a href="#leadership">Leadership</a></li>
         <li><a href="#boards">Boards</a></li>
       </ul>
@@ -43,7 +43,7 @@ export const story = ({ to, pic, plate, figure }) => ({
 
 <section class="band" id="purpose">
   <div class="wrap purpose-head">
-    <h2 data-roll>Purpose and future</h2>
+    <h2 data-roll>Vision and purpose</h2>
     <p class="large">What our companies say they work for, in their own words.</p>
   </div>
   <div class="wrap purpose">

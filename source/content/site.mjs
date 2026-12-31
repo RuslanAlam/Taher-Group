@@ -37,7 +37,7 @@ export const menu = [
     label: 'Our story',
     parts: [
       ['History since 1960', 'story/#history'],
-      ['Purpose and future', 'story/#purpose'],
+      ['Vision and purpose', 'story/#purpose'],
       ['Chairman and directors', 'story/#leadership'],
       ['Boards by company', 'story/#boards'],
     ],

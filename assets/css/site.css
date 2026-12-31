@@ -139,8 +139,9 @@ p:last-child { margin-bottom: 0; }
   background: var(--navy);
   color: var(--paper);
   transform: translateY(-200%);
+  opacity: 0;
 }
-.skip:focus { transform: none; }
+.skip:focus { transform: none; opacity: 1; }
 
 .link,
 main p > a:not(.button) {
@@ -209,7 +210,7 @@ figcaption { margin-top: 0.8rem; color: var(--soft); font-size: 1rem; line-heigh
   color: var(--navy);
 }
 header.top { position: sticky; z-index: 30; top: 0; transition: transform 0.35s var(--ease); }
-.away header.top:not(:focus-within) { transform: translateY(-101%); }
+.away header.top:not(:focus-within) { transform: translateY(-101%); opacity: 0; transition: transform 0.35s var(--ease), opacity 0.05s 0.3s; }
 .brand { display: block; flex: none; padding-block: 0.25rem; }
 .brand img { width: min(12.7rem, 50vw); height: auto; }
 .menu-button {
@@ -555,12 +556,12 @@ html:not(.away) .live .chain-head { transform: translateY(var(--bar)); }
 .build-photo { clip-path: var(--plate); overflow: hidden; }
 .build-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .build-bag { position: absolute; right: 4%; top: 17vw; width: 42%; filter: drop-shadow(0 1rem 1.4rem rgb(9 20 35 / 0.45)); }
-.build h3, .build p { max-width: 55%; }
 @media (min-width: 60rem) {
   .goods-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .good .cut img { aspect-ratio: 16 / 10.4; }
   .build-photo img { aspect-ratio: 16 / 14.6; }
   .build-bag { top: auto; bottom: -1rem; right: -1%; width: 44%; }
+  .build h3, .build p { max-width: 55%; }
 }
 
 /* ---------- the bar with the years ---------- */
@@ -599,14 +600,14 @@ html:not(.away) .live .chain-head { transform: translateY(var(--bar)); }
   .milestones > li.pictured { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 5vw; }
 }
 
-/* ---------- front page: purpose, community, leaders, news ---------- */
+/* ---------- front page: vision, community, leaders, news ---------- */
 
-.aims-two { display: grid; gap: 2.5rem; margin-block: clamp(2.25rem, 5vw, 4rem) 2.75rem; }
+.aims-three { display: grid; gap: 2.5rem; margin-block: clamp(2.25rem, 5vw, 4rem) 2.75rem; }
 .aims figure { padding-top: 1.35rem; border-top: 1px solid var(--line); }
 .aims h3 { font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem); }
 .aims blockquote { margin-top: 1.1rem; }
-.aims blockquote p { font-size: clamp(1.45rem, 1.05rem + 1.6vw, 2.5rem); font-weight: 520; font-stretch: 106%; line-height: 1.22; letter-spacing: -0.018em; }
-@media (min-width: 60rem) { .aims-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5vw; } }
+.aims blockquote p { font-size: clamp(1.4rem, 0.7rem + 1.3vw, 2rem); font-weight: 520; font-stretch: 106%; line-height: 1.24; letter-spacing: -0.018em; }
+@media (min-width: 60rem) { .aims-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.2vw; } }
 
 .giving { padding-bottom: var(--band); }
 .giving-photo .cut { clip-path: none; }

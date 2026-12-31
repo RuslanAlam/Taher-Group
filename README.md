@@ -20,7 +20,7 @@ node source/build.mjs
 | Pictures and place names of the opening | `source/content/film.mjs` |
 | The five steps from ship to skyline | `source/content/chain.mjs` |
 | History on Our Story | `source/content/history.mjs` |
-| Purpose and future | `source/content/purpose.mjs` |
+| Vision and purpose | `source/content/purpose.mjs` |
 | Chairman, directors and boards | `source/content/leadership.mjs` |
 | Industries and companies | `source/content/companies.mjs` |
 | The four company pages | `source/content/profiles.mjs` |

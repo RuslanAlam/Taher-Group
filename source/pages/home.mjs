@@ -135,8 +135,8 @@ export const home = (tools) => {
 </section>
 
 <section class="band wrap aims" aria-labelledby="aims-title">
-  <h2 id="aims-title" data-roll>Purpose and future</h2>
-  <div class="aims-two">
+  <h2 id="aims-title" data-roll>Vision and purpose</h2>
+  <div class="aims-three">
     ${purpose.filter((p) => p.home).map((p) => html`
     <figure>
       <h3>${p.title}</h3>

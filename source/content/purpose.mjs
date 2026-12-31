@@ -1,5 +1,12 @@
-/** Purpose and future, in words that the companies themselves have published. */
+/** Vision and purpose, in words that the companies themselves have published. */
 export const purpose = [
+  {
+    title: 'Our vision',
+    home: true,
+    quote: 'To match and supersede world-class standards, in both product and service, by remaining committed to customer satisfaction.',
+    by: 'Vision of H.M. Steel & Industry',
+    link: { url: 'https://hmsteel.com.bd/company-profile/', label: 'Company profile on hmsteel.com.bd' },
+  },
   {
     title: 'Our purpose',
     home: true,
