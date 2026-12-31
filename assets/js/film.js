@@ -434,7 +434,24 @@ void main() {
     ready(scenes[1]).catch(() => {});
   };
 
-  canvas.addEventListener('webglcontextlost', () => plain());
+  if (gl)
+    window.graphics.lasting(canvas, {
+      stop: () => (lively = false),
+      again: async () => {
+        if (simple || !canvas.isConnected) return;
+        for (const scene of scenes) scene.made = scene.now = null;
+        if (next >= 0) now = next;
+        next = -1;
+        mix = last = 0;
+        mark();
+        await Promise.all([start(), ready(scenes[now])]);
+        lively = true;
+        draw();
+        wake();
+        ready(scenes[(now + 1) % scenes.length]).catch(() => {});
+      },
+      plain,
+    });
   new IntersectionObserver(([entry]) => {
     seen = entry.isIntersecting;
     last = 0;

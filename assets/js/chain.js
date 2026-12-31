@@ -1152,7 +1152,7 @@ void main() {
 
   const loop = (stamp) => {
     frame = 0;
-    if (!seen || document.hidden || held) return;
+    if (!ready || !seen || document.hidden || held) return;
     const passed = last ? stamp - last : 16;
     if (last) paces.push(passed);
     last = stamp;
@@ -1216,11 +1216,15 @@ void main() {
   };
 
   const plain = () => {
+    if (over) return;
     over = true;
     ready = false;
-    canvas.remove();
-    chain.classList.remove('live');
-    steps.forEach((step) => step.removeAttribute('style'));
+    const change = () => {
+      canvas.remove();
+      chain.classList.remove('live');
+      for (const element of [chain, ...steps]) element.removeAttribute('style');
+    };
+    window.graphics.steady(chain, change, steps[clamp(floor(shown), 0, STEPS - 1)]);
   };
   chain.classList.add('live');
   let begun = null;
@@ -1251,7 +1255,19 @@ void main() {
     wake();
   };
   const begin = () => (begun ??= start());
-  canvas.addEventListener('webglcontextlost', plain);
+  window.graphics.lasting(canvas, {
+    stop: () => (ready = false),
+    again: async () => {
+      if (over || !canvas.isConnected) return;
+      await prepare();
+      glowing = null;
+      width = last = 0;
+      ready = true;
+      read();
+      wake();
+    },
+    plain,
+  });
   read();
   say(wanted);
   document.addEventListener('visibilitychange', () => {

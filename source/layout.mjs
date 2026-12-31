@@ -80,9 +80,10 @@ export const opening = ({ title, text, crumbs, picture, extra, tone = '' }) => h
 
 /** The check for 3D graphics, short enough to stand in the page itself. */
 const graphics = readFileSync(new URL('./graphics.js', import.meta.url), 'utf8')
-  .replace(/^\/\*[\s\S]*?\*\/\s*/, '')
+  .replace(/\/\*[\s\S]*?\*\/\s*/g, '')
   .replace(/\s*\n\s*/g, ' ')
   .trim();
+new Function(graphics); // stops the build if it does not work on one line
 
 const lines = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"/></svg>');
 const cross = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>');

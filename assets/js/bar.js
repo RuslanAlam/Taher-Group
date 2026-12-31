@@ -235,16 +235,21 @@ void main() {
     const gl = makeCanvas(section, stage);
     section.classList.toggle('live', Boolean(gl)); // at once, so that nothing moves later
     if (!gl) return;
+    let bar = null, wake = null, wanted = 0, shown = null, clock = 0;
+    const make = async () => (bar = await makeBar(gl, items.map((item) => item.dataset.year)));
     const plain = () => {
-      gl.canvas.remove();
-      section.classList.remove('live');
+      if (!section.classList.contains('live')) return;
+      bar = null;
+      const change = () => {
+        gl.canvas.remove();
+        section.classList.remove('live');
+      };
+      window.graphics.steady(section, change, items[clamp(Math.round(shown ?? 0), 0, items.length - 1)]);
     };
-    gl.canvas.addEventListener('webglcontextlost', plain);
+    window.graphics.lasting(gl.canvas, { stop: () => (bar = null), again: async () => wake && (await make()) && wake(), plain });
     await near(section);
     await fonts;
-    const bar = await makeBar(gl, items.map((item) => item.dataset.year)).catch(() => null);
-    if (!bar) return plain();
-    let wanted = 0, shown = null, clock = 0;
+    if (!(await make().catch(() => null))) return plain();
     const read = () => {
       if (pass) {
         const box = stage.getBoundingClientRect();
@@ -268,6 +273,7 @@ void main() {
       }
     };
     const draw = (seconds) => {
+      if (!bar) return false;
       clock += seconds;
       shown ??= wanted;
       shown += (wanted - shown) * (1 - Math.exp(-seconds / 0.12));
@@ -278,7 +284,7 @@ void main() {
       items.forEach((item, i) => item.classList.toggle('on', Math.abs(shown - i) < 0.5));
       return !calm.matches;
     };
-    const wake = whileSeen(section, draw);
+    wake = whileSeen(section, draw);
     read();
     addEventListener('scroll', () => { read(); wake(); }, { passive: true });
     addEventListener('resize', () => { read(); wake(); });
@@ -307,8 +313,11 @@ void main() {
     };
     write();
     const gl = makeCanvas(section, stage);
+    let bar = null;
+    const make = async () => (bar = await makeBar(gl, [section.dataset.mark], { columns: 1, wide: 4.1, high: 0.5 }));
     const plain = () => {
       // a drawing stands in for the bar that turns
+      bar = null;
       gl?.canvas.remove();
       section.classList.remove('live');
       section.classList.add('still');
@@ -316,9 +325,10 @@ void main() {
     };
     if (gl) await near(section);
     await fonts;
-    const bar = gl && (await makeBar(gl, [section.dataset.mark], { columns: 1, wide: 4.1, high: 0.5 }).catch(() => null));
+    if (gl) await make().catch(() => null);
     let grown = size(), turn = 0.12, speed = 0, held = false, x = 0, y = 0, place = 0, clock = 0;
     const draw = (seconds) => {
+      if (!bar) return false;
       const before = grown;
       clock += seconds;
       grown += (size() - grown) * (1 - Math.exp(-seconds / 0.1));
@@ -340,7 +350,7 @@ void main() {
     if (!bar) plain();
     else {
       section.classList.add('live');
-      gl.canvas.addEventListener('webglcontextlost', plain);
+      window.graphics.lasting(gl.canvas, { stop: () => (bar = null), again: async () => (await make()) && wake(), plain });
       addEventListener('resize', wake);
       stage.addEventListener('pointerdown', (event) => {
         held = true;
