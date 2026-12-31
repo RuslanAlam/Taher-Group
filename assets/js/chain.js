@@ -230,9 +230,9 @@
   /** The same ship in sections, with some of its plates already stacked on the ground. */
   const apart = (parts) => {
     const piles = [];
-    for (let i = 0; i < 8; i++) piles.push({ x: -5.6 + i * 1.72, z: 4.9 + (i % 2) * 1.5, n: 0 });
+    for (let i = 0; i < 8; i++) piles.push({ x: -5.6 + i * 1.72, z: 4.9 + (i % 2) * 1.5, plates: [] });
     let turn = 0;
-    return parts.map((c) => {
+    const all = parts.map((c) => {
       const x = c.p[0];
       const block = cuts.filter((cut) => x > cut).length;
       const near = min(...cuts.map((cut) => abs(x - cut)));
@@ -242,8 +242,9 @@
       if (c.house) return { ...c, p: [x + shift - 0.5, c.p[1] + 1.15, c.p[2]], late: 0 };
       if (c.side === 1 && block > 0 && block < 5 && c.strake > 2 && (block === 2 || block === 3 ? near > 0.3 : c.strake > 7 && near > 0.5)) {
         const pile = piles[turn++ % piles.length];
-        const y = 0.05 + pile.n++ * 0.066;
-        return { ...c, p: [pile.x + (random() - 0.5) * 0.35, y, pile.z + (random() - 0.5) * 0.3], q: both(about(Y, (random() - 0.5) * 0.35), about(X, PI / 2)), s: [0.42, 0.3, 0.03], heat: 0, late: 0.35 + random() * 0.6 };
+        const flat = { ...c, p: [pile.x + (random() - 0.5) * 0.35, 0, pile.z + (random() - 0.5) * 0.3], q: both(about(Y, (random() - 0.5) * 0.35), about(X, PI / 2)), s: [0.42, 0.3, 0.03], heat: 0 };
+        pile.plates.unshift(flat);
+        return flat;
       }
       const tilt = block === 5 ? -0.09 : block === 0 ? 0.05 : 0;
       const yaw = [0.05, -0.04, 0.03, -0.03, 0.05, -0.07][block];
@@ -252,59 +253,73 @@
       const r = spin(q, sub(c.p, centre));
       return { ...c, p: [r[0] + centre[0] + shift, max(0.03, r[1] + (tilt ? 0.22 : 0)), r[2]], q: both(q, c.q), heat, late };
     });
+    // the stacks grow from the ground, and the plate on top is the first to leave
+    for (const { plates } of piles)
+      plates.forEach((c, n) => {
+        c.p[1] = 0.05 + n * 0.066;
+        c.late = 0.35 + (0.6 * n) / plates.length;
+      });
+    return all;
   };
 
-  /** Steel cast in strands that bend out of the mould and are cut into billets. */
+  // the way of the steel through the casting machine: down out of the moulds, round a bend, along the bed
+  const LEFT = -7.4, TOP = 8.7, BEND = 4.7, BED = 1.15;
+  const STRAIGHT = TOP - BEND - BED, ARC = (BEND * PI) / 2, RUN = STRAIGHT + ARC + 13.6;
+  // when the first steel comes out of the moulds and when the last does, and how long a plate travels to them
+  const FIRST = 0.3, LAST = 0.97, TRIP = 0.24;
+
+  /** Steel cast in strands that bend out of the mould and are cut into billets.
+   * run is the place of a piece on its way through the machine; the machine itself has -1. */
   const casting = (count) => {
     const parts = [];
-    const strands = 5, gap = 1.36, radius = 4.7, floorY = 1.15, top = 8.7, left = -7.4;
-    const bendX = left + radius, straight = top - radius - floorY, arc = (radius * PI) / 2;
+    const strands = 5, gap = 1.36, bendX = LEFT + BEND;
+    // a roller rises shortly before the steel comes
+    const before = (d) => FIRST + (LAST - FIRST) * (d / RUN) - 0.14;
     // the trough above, and rollers beneath
     for (let i = 0; i < 16; i++)
       for (const s of [-1, 1])
         for (let j = 0; j < 3; j++)
-          parts.push(piece([left + s * (0.62 + j * 0.13), top + 0.35 + j * 0.44, -3.15 + i * 0.42], [0.03, 0.23, 0.2], { q: about(Z, -s * 0.28), tone: DARK, late: 0.05 }));
+          parts.push(piece([LEFT + s * (0.62 + j * 0.13), TOP + 0.35 + j * 0.44, -3.15 + i * 0.42], [0.03, 0.23, 0.2], { q: about(Z, -s * 0.28), tone: DARK, late: 0.02 + j * 0.03, run: -1 }));
     for (const s of [-1, 1])
-      for (let i = 0; i < 6; i++) parts.push(piece([left - 0.75 + i * 0.3, top + 0.8, s * 3.42], [0.14, 0.62, 0.03], { tone: DARK, late: 0.05 }));
-    for (let i = 0; i < 40; i++) parts.push(piece([left + (i % 2 ? 0.28 : -0.28), top + 1.1, -3.1 + i * 0.16], [0.3, 0.05, 0.085], { heat: 0.95, late: 0.05 }));
+      for (let i = 0; i < 6; i++) parts.push(piece([LEFT - 0.75 + i * 0.3, TOP + 0.8, s * 3.42], [0.14, 0.62, 0.03], { tone: DARK, late: 0.05, run: -1 }));
+    for (let i = 0; i < 40; i++) parts.push(piece([LEFT + (i % 2 ? 0.28 : -0.28), TOP + 1.1, -3.1 + i * 0.16], [0.3, 0.05, 0.085], { heat: 0.95, late: 0.18, run: -1 }));
     for (let i = 0; i < 13; i++) {
       const g = PI + (i / 13) * (PI / 2);
-      for (const r of [radius - 0.42, radius + 0.42])
-        parts.push(piece([bendX + r * cos(g), radius + floorY + r * sin(g), 0], [3.25, 0.15, 0.15], { q: about(Y, PI / 2), round: 1, tone: STEEL, late: 0.2 }));
+      for (const r of [BEND - 0.42, BEND + 0.42])
+        parts.push(piece([bendX + r * cos(g), BEND + BED + r * sin(g), 0], [3.25, 0.15, 0.15], { q: about(Y, PI / 2), round: 1, tone: STEEL, late: before(STRAIGHT + (g - PI) * BEND), run: -1 }));
     }
-    for (let i = 0; i < 17; i++) parts.push(piece([bendX + 0.3 + i * 0.78, floorY - 0.4, 0], [3.35, 0.19, 0.19], { q: about(Y, PI / 2), round: 1, tone: STEEL, late: 0.3 }));
+    for (let i = 0; i < 17; i++) parts.push(piece([bendX + 0.3 + i * 0.78, BED - 0.4, 0], [3.35, 0.19, 0.19], { q: about(Y, PI / 2), round: 1, tone: STEEL, late: before(STRAIGHT + ARC + 0.3 + i * 0.78), run: -1 }));
     for (const s of [-1, 1]) {
-      for (let i = 0; i < 9; i++) parts.push(piece([bendX + 0.3 + i * 1.56, 0.42, s * 3.42], [0.1, 0.42, 0.1], { tone: DARK, late: 0.3 }));
-      parts.push(piece([bendX + 6.5, 0.8, s * 3.42], [6.9, 0.08, 0.13], { tone: DARK, late: 0.3 }));
-      for (let i = 0; i < 4; i++) parts.push(piece([left - 0.7 + (i % 2) * 1.4, 4.6, s * 3.55], [0.12, 4.6, 0.12], { tone: DARK, late: 0.1 }));
+      for (let i = 0; i < 9; i++) parts.push(piece([bendX + 0.3 + i * 1.56, 0.42, s * 3.42], [0.1, 0.42, 0.1], { tone: DARK, late: 0.1, run: -1 }));
+      parts.push(piece([bendX + 6.5, 0.8, s * 3.42], [6.9, 0.08, 0.13], { tone: DARK, late: 0.12, run: -1 }));
+      for (let i = 0; i < 4; i++) parts.push(piece([LEFT - 0.7 + (i % 2) * 1.4, 4.6, s * 3.55], [0.12, 4.6, 0.12], { tone: DARK, late: 0, run: -1 }));
     }
     const each = floor((count - parts.length) / strands);
-    const run = straight + arc + 13.6;
     for (let k = 0; k < strands; k++) {
       const lag = ((k * 7) % 5) * 0.34;
       for (let i = 0; i < each; i++) {
         const t = (i + 0.5) / each;
-        let d = t * run;
-        let p, g = 0;
+        const run = t * RUN;
+        let d = run, p, g = 0;
         const z = (k - (strands - 1) / 2) * gap;
-        if (d < straight) {
-          p = [left, top - d, z];
+        if (d < STRAIGHT) {
+          p = [LEFT, TOP - d, z];
           g = -PI / 2;
-        } else if (d < straight + arc) {
-          const a = PI + (d - straight) / radius;
-          p = [bendX + radius * cos(a), radius + floorY + radius * sin(a), z];
+        } else if (d < STRAIGHT + ARC) {
+          const a = PI + (d - STRAIGHT) / BEND;
+          p = [bendX + BEND * cos(a), BEND + BED + BEND * sin(a), z];
           g = a - (3 * PI) / 2;
         } else {
-          d -= straight + arc;
+          d -= STRAIGHT + ARC;
           const cut = 2.6 + lag;
           const billet = max(0, floor((d - cut) / 2.15) + 1);
-          p = [bendX + d + billet * 0.16, floorY, z];
+          p = [bendX + d + billet * 0.16, BED, z];
         }
         const cooled = clamp((t - 0.42) / 0.58);
-        parts.push(piece(p, [(run / each) * 0.62, 0.23, 0.23], { q: about(Z, g), heat: 0.98 - 0.1 * t - 0.52 * cooled ** 1.2, tone: STEEL, late: t * 0.92 }));
+        parts.push(piece(p, [(RUN / each) * 0.62, 0.23, 0.23], { q: about(Z, g), heat: 0.98 - 0.1 * t - 0.52 * cooled ** 1.2, tone: STEEL, run }));
       }
     }
-    while (parts.length < count) parts.push(piece([left, top, 0], [0, 0, 0]));
+    while (parts.length < count) parts.push(piece([LEFT, TOP, 0], [0, 0, 0], { run: -1 }));
     return parts.sort((a, b) => a.p[0] - b.p[0]);
   };
 
@@ -321,7 +336,7 @@
         const end = 8.4 + (random() - 0.5) * 1.1 - (row % 5 === 0 ? 0.35 : 0);
         for (let i = 0; i < pieces; i++) {
           const x = end - (i + 0.5) * (long / pieces);
-          parts.push(piece([x, y, z], [(long / pieces) * 0.503, r * 0.97, r * 0.97], { round: 1, tone: STEEL, heat: 0.86 * clamp((-x - 2.5) / 15) ** 0.9, late: 0.72 * clamp((x + 18) / 27) + random() * 0.22 }));
+          parts.push(piece([x, y, z], [(long / pieces) * 0.503, r * 0.97, r * 0.97], { round: 1, tone: STEEL, heat: 0.86 * clamp((-x - 2.5) / 15) ** 0.9, late: 0.74 * clamp((8.4 - x) / 27) + random() * 0.2 }));
         }
       }
     });
@@ -431,23 +446,48 @@
     put([cx + 1.6, 9.7, cz], [0.3, 0.24, 0.16], { tone: DARK });
     put([cx - 2.6, 8.9, cz], [1.05, 0.01, 0.01], { q: about(Z, PI / 2), round: 1, tone: DARK });
     // pavements
-    for (let i = 0; i < 12; i++) for (let k = 0; k < 7; k++) if (parts.length < count - 40) put([-10.6 + i * 1.92, -0.03, -5.6 + k * 1.92], [0.94, 0.03, 0.94], { tone: (i > 2 && i < 5 && k > 4) || (i === 0 && k > 3) || (i === 10 && k === 4) ? GREEN : IVORY, ground: true });
+    for (let i = 0; i < 12; i++) for (let k = 0; k < 7; k++) if (parts.length < count - 40) put([-10.6 + i * 1.92, -0.03, -5.6 + k * 1.92], [0.94, 0.03, 0.94], { tone: (i > 2 && i < 5 && k > 4) || (i === 0 && k > 3) || (i === 10 && k === 4) ? GREEN : IVORY });
     while (parts.length < count) put([-8 + random() * 16, 0.1, random() * 4], [0, 0, 0], {});
     parts.length = count;
-    for (const c of parts) c.late = c.ground ? random() * 0.15 : 0.1 + 0.66 * clamp(c.p[1] / 11) + random() * 0.24;
-    return parts.sort((a, b) => a.p[0] - b.p[0]);
+    return parts;
+  };
+
+  /** Gives every bar its place in the city. The stack is used up from its near end, from the top down,
+   * and there the city grows from the ground up. */
+  const pairUp = (stack, parts) => {
+    const near = (a, b) => b.p[0] - a.p[0];
+    const leave = stack.map((c, i) => ({ p: c.p, i })).sort(near);
+    const arrive = [...parts].sort(near);
+    const paired = [], group = 200;
+    for (let k = 0; k < COUNT; k += group) {
+      const to = arrive.slice(k, k + group).sort((a, b) => a.p[1] - b.p[1]);
+      leave
+        .slice(k, k + group)
+        .sort((a, b) => b.p[1] - a.p[1])
+        .forEach(({ i }, n) => (paired[i] = { ...to[n], late: (0.8 * k) / COUNT + (0.2 * n) / group }));
+    }
+    return paired;
   };
 
   const COUNT = 4600;
   const build = () => {
-    const first = ship();
-    if (first.length > COUNT) first.length = COUNT;
-    while (first.length < COUNT) {
-      const x = -9 + random() * 17;
-      first.push(piece([x, 0.9 + random(), (random() - 0.5) * 2], [0, 0, 0], { tone: STEEL }));
-    }
-    first.sort((a, b) => a.p[0] - b.p[0]);
-    return [first, apart(first), casting(COUNT), bars(COUNT), city(COUNT)];
+    const whole = ship(), cutUp = apart(whole);
+    const cast = casting(COUNT), rolled = bars(COUNT), built = pairUp(rolled, city(COUNT));
+    // The ship leaves plate by plate, from the stern to the bow. What leaves first comes out of the
+    // casting machine first and gets furthest. The machine and some of its steel come from nothing.
+    const all = cast.map((_, i) => i);
+    const machine = all.filter((i) => cast[i].run < 0);
+    const steel_ = all.filter((i) => cast[i].run >= 0).sort((a, b) => cast[b].run - cast[a].run);
+    const nothing = piece([0, 1, 0], [0, 0, 0]);
+    const from = [...machine.map(() => null), ...steel_.map((_, k) => {
+      const n = floor(((k + 1) * whole.length) / steel_.length);
+      return n > floor((k * whole.length) / steel_.length) ? n - 1 : null;
+    })];
+    const order = [...machine, ...steel_];
+    return [
+      ...[whole, cutUp].map((parts) => from.map((n) => (n === null ? nothing : parts[n]))),
+      ...[cast, rolled, built].map((parts) => order.map((i) => parts[i])),
+    ];
   };
   const ROW = 16;
   const pack = (shapes) => {
@@ -455,7 +495,7 @@
     shapes.forEach((parts, s) =>
       parts.forEach((c, i) => {
         const o = (s * COUNT + i) * ROW;
-        data.set([...c.p, c.round, ...c.s, c.heat, ...c.q, c.tone, c.late, ((i * 7919) % 1000) / 1000, 0], o);
+        data.set([...c.p, c.round, ...c.s, c.heat, ...c.q, c.tone, c.late, ((i * 7919) % 1000) / 1000, c.run ?? 0], o);
       }),
     );
     return data;
@@ -473,26 +513,94 @@ layout(location=1) in vec2 ring;
 layout(location=2) in vec4 a0; layout(location=3) in vec4 a1; layout(location=4) in vec4 a2; layout(location=5) in vec4 a3;
 layout(location=6) in vec4 b0; layout(location=7) in vec4 b1; layout(location=8) in vec4 b2; layout(location=9) in vec4 b3;
 uniform float go, time;
-uniform vec4 flight; // lift, swirl, tumble, extra heat on the way
+uniform int act; // the change on its way: 0 cutting, 1 casting, 2 rolling, 3 building
+const float LEFT = ${LEFT.toFixed(4)}, TOP = ${TOP.toFixed(4)}, BEND = ${BEND.toFixed(4)}, BED = ${BED.toFixed(4)};
+const float STRAIGHT = ${STRAIGHT.toFixed(4)}, ARC = ${ARC.toFixed(4)}, RUN = ${RUN.toFixed(4)};
 vec3 turn(vec4 q, vec3 v) { return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
 vec4 both(vec4 a, vec4 b) { return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz)); }
-float e, fly, rounded;
+vec4 between(vec4 a, vec4 b, float t) { return normalize(mix(a, dot(a, b) < 0. ? -b : b, t)); }
+vec4 leaning(float g) { return vec4(0., 0., sin(g * .5), cos(g * .5)); }
+float ease(float x) { x = clamp(x, 0., 1.); return x * x * (3. - 2. * x); }
+float rounded, own, tint; // box or bar, its heat, and how far its colour has changed
 vec4 q;
 vec3 size;
+
+/** From the ship into the trough as a cold plate, and out of the moulds as hot steel. */
+vec3 pour(float seed) {
+  if (b3.w < 0.) { // the machine itself
+    float up = ease((go - b3.y) / .1);
+    q = b2; rounded = b0.w; size = b1.xyz * up; own = b1.w * up; tint = 1.;
+    return b0.xyz + vec3(0., 1.2 * (1. - up), 0.);
+  }
+  float out_ = clamp((go - ${FIRST.toFixed(2)}) / ${(LAST - FIRST).toFixed(2)}, 0., 1.) * RUN;
+  float d = b3.w - RUN + out_;
+  float f = (go - ${FIRST.toFixed(2)} - ${(LAST - FIRST).toFixed(2)} * (1. - b3.w / RUN)) / ${TRIP.toFixed(2)} + 1.;
+  if (f < 1.) {
+    f = ease(f);
+    float r = 1. - f, in_ = smoothstep(.95, 1., f);
+    vec3 to = vec3(LEFT, TOP + 1., b0.z), up = a0.xyz + vec3(0., 3.6, 0.), over = to + vec3(4.2, 2.1, 0.);
+    vec3 way = r * r * (up - a0.xyz) + 2. * r * f * (over - up) + f * f * (to - over);
+    float g = atan(way.y, way.x - .001);
+    q = between(a2, both(leaning(g), vec4(.70711, 0., 0., .70711)), smoothstep(.02, .4, f));
+    size = mix(mix(a1.xyz, min(a1.xyz, vec3(.42)), smoothstep(.0, .25, f)), b1.xyz, in_);
+    rounded = mix(a0.w, b0.w, in_);
+    own = a1.w * (1. - smoothstep(0., .16, f)) + .95 * in_;
+    tint = in_;
+    return r * r * r * a0.xyz + 3. * r * r * f * up + 3. * r * f * f * over + f * f * f * to
+      + 4. * r * f * vec3(0., seed - .5, fract(seed * 7.3) - .5);
+  }
+  float t = d / RUN, g = 0.;
+  vec3 p;
+  if (d < STRAIGHT) {
+    p = vec3(LEFT, TOP - d, b0.z);
+    g = -1.570796;
+  } else if (d < STRAIGHT + ARC) {
+    float a = 3.141593 + (d - STRAIGHT) / BEND;
+    p = vec3(LEFT + BEND + BEND * cos(a), BEND + BED + BEND * sin(a), b0.z);
+    g = a - 4.712389;
+  } else {
+    // on the bed the steel is cut, and the billets move apart
+    float s = d - STRAIGHT - ARC, end = b3.w - STRAIGHT - ARC;
+    p = vec3(LEFT + BEND + s + (b0.x - LEFT - BEND - end) * s / max(end, .001), BED, b0.z);
+  }
+  q = leaning(g);
+  size = b1.xyz;
+  rounded = b0.w;
+  own = .98 - .1 * t - .52 * pow(clamp((t - .42) / .58, 0., 1.), 1.2);
+  tint = 1.;
+  return p;
+}
+
 vec3 place() {
-  e = clamp((go * 1.02 - b3.y * .56) / .46, 0., 1.);
-  e = e * e * (3. - 2. * e);
-  fly = sin(3.14159 * e);
-  float seed = b3.z;
+  // how long one piece travels, as a share of the whole change; the city is ready a little before the text comes
+  float seed = b3.z, share = act == 3 ? .24 : .46, now = act == 3 ? min(go * 1.1, 1.) : go;
+  float e = ease((now - b3.y * (1. - share)) / share), fly = sin(3.14159 * e);
   vec3 p = mix(a0.xyz, b0.xyz, e);
-  p.y += fly * flight.x * (.35 + seed);
-  p.xz += fly * flight.y * vec2(sin(seed * 47. + e * 3.), cos(seed * 61. + e * 2.));
-  q = normalize(mix(a2, dot(a2, b2) < 0. ? -b2 : b2, e));
-  float w = fly * flight.z * (seed - .5) * 5.;
-  vec3 axis = normalize(vec3(sin(seed * 91.), cos(seed * 37.), sin(seed * 13. + 1.)));
-  q = both(vec4(axis * sin(w * .5), cos(w * .5)), q);
+  q = between(a2, b2, e);
   size = mix(a1.xyz, b1.xyz, e);
   rounded = mix(a0.w, b0.w, e);
+  own = mix(a1.w, b1.w, e);
+  tint = e;
+  if (act == 1) p = pour(seed);
+  if (act == 2) {
+    p.y += fly * .5 * seed;
+    own -= .22 * fly * own; // steel cools while it is rolled
+    if (a3.w < 0.) { // the machine sinks away, and its parts come back as bars
+      float gone = ease((go - .3) / .25), back = ease((go - .7) / .25);
+      p = gone < 1. ? a0.xyz - vec3(0., 1.2 * gone, 0.) : b0.xyz;
+      q = gone < 1. ? a2 : b2;
+      size = gone < 1. ? a1.xyz * (1. - gone) : b1.xyz * back;
+      rounded = gone < 1. ? a0.w : b0.w;
+      own = gone < 1. ? a1.w * (1. - gone) : b1.w;
+      tint = step(1., gone);
+    }
+  }
+  if (act == 3) {
+    p.y += fly * (.7 + .6 * seed);
+    q = between(a2, b2, ease(e * 1.7));
+    size = mix(a1.xyz, b1.xyz, ease(e * 1.7));
+    own = a1.w * (1. - ease(go * 5.)); // the bars cool before they are used
+  }
   return p + turn(q, vec3(box.x, mix(box.yz, ring, rounded)) * size);
 }`;
 
@@ -515,8 +623,7 @@ void main() {
   axis = turn(q, vec3(1., 0., 0.));
   span = size;
   bar = rounded;
-  colour = mix(tones[int(a3.x)], tones[int(b3.x)], e) * (int(b3.x) == 5 ? .7 + .75 * fract(b3.z * 7.7) : .93 + .14 * fract(b3.z * 7.7));
-  float own = mix(a1.w, b1.w, e) + flight.w * fly * (.75 + .5 * fract(b3.z * 5.3));
+  colour = mix(tones[int(a3.x)], tones[int(b3.x)], tint) * (int(b3.x) == 5 ? .7 + .75 * fract(b3.z * 7.7) : .93 + .14 * fract(b3.z * 7.7));
   hot = own * (1. + .05 * sin(time * (2. + b3.z * 5.) + b3.z * 40.));
   gl_Position = view * vec4(world, 1.);
 }`;
@@ -697,8 +804,6 @@ void main() {
     { wide: [1.2, 0.3, 40, 0.4, 2.2, 0], tall: [0.98, 0.3, 50, 0.4, 2.2, 0], fill: [1, 0.94, 1.5, 0.98], aside: 0.36, sun: 1.35, sky: 0.46, rim: 0.4, night: 1, fire: [-10, 3, 0, 1.0], sparks: 0 },
     { wide: [0.5, 0.26, 46, 0.4, 4.0, 0.6], tall: [0.62, 0.26, 54, 0.4, 4.5, 0], fill: [1.38, 0.99, 1.5, 1], sun: 2.1, sky: 0.88, rim: 0, night: 0, fire: [0, 3, 0, 0], sparks: 0 },
   ];
-  // how the pieces travel from each shape to the next: lift, swirl, tumble, extra heat
-  const flights = [[0, 0, 0, 0], [3.4, 1.5, 1, 0.62], [1.1, 0.35, 0.12, 0.1], [3.2, 1.6, 0.9, 0]];
 
   const perspective = (angle, ratio, near, far, dx, dy) => {
     const f = 1 / Math.tan(angle / 2);
@@ -905,7 +1010,6 @@ void main() {
     const view = times(perspective(angle, width / height, max(4, distance - 36), distance + 44, dx, dy), lookAt(eye, centre));
     const toSun = unit([mix(0.5, 0.35, night), 0.86, mix(0.62, -0.25, night)]);
     const sunView = times(box(17, 13.5, 1, 70), lookAt(toSun.map((c, i) => c * 34 + [0, 3, 0][i]), [0, 3, 0]));
-    const flight = flights[from];
     const fire = a.fire.map((x, i) => mix(x, b.fire[i], g));
     fire[3] *= 1 + 0.05 * sin(time * 7) + 0.04 * sin(time * 11.3);
     point(from, to);
@@ -919,7 +1023,7 @@ void main() {
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.useProgram(shadowPass.made);
     gl.uniform1f(shadowPass.at.go, go);
-    gl.uniform4fv(shadowPass.at.flight, flight);
+    gl.uniform1i(shadowPass.at.act, from);
     gl.uniformMatrix4fv(shadowPass.at.sun, false, sunView);
     pieceDraw();
 
@@ -931,7 +1035,7 @@ void main() {
     gl.uniform1i(use.shade, 0);
     gl.uniform1f(use.go, go);
     gl.uniform1f(use.time, time);
-    gl.uniform4fv(use.flight, flight);
+    gl.uniform1i(use.act, from);
     gl.uniform3fv(use.tones, tones);
     gl.uniformMatrix4fv(use.view, false, view);
     gl.uniformMatrix4fv(use.sun, false, sunView);
@@ -950,7 +1054,7 @@ void main() {
     gl.uniform1f(use.onlyGlow, 0);
     pieceDraw();
 
-    const hotScene = night > 0.02 || flight[3] > 0;
+    const hotScene = night > 0.02;
     if (hotScene) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, glowing[0].frame);
       gl.viewport(0, 0, glowing[0].w, glowing[0].h);
@@ -984,7 +1088,7 @@ void main() {
         gl.uniform3fv(spark.at.from, places.length ? places.flat() : [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]);
         gl.uniform1f(spark.at.places, 5);
         gl.uniform1f(spark.at.time, time);
-        gl.uniform1f(spark.at.strength, clamp(sparks) * (from === 1 ? 1 - ease(go * 2) : ease(go * 2 - 1)));
+        gl.uniform1f(spark.at.strength, clamp(sparks) * (from === 1 ? 1 - ease(go * 6) : ease(go * 2 - 1)));
         gl.uniform1f(spark.at.big, 2.1 * density);
         gl.uniformMatrix4fv(spark.at.view, false, view);
         gl.drawArrays(gl.POINTS, 0, 240);
