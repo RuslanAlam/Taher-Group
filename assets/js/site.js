@@ -1,25 +1,133 @@
-/* Phone menu, and the search on the two directory pages. The site works without this file. */
+/* Menu, header, headings that roll out, and the search on the directory pages.
+   The site works without this file. */
 (() => {
-  const button = document.querySelector('.menu-button');
-  if (button) {
-    const menu = document.getElementById(button.getAttribute('aria-controls'));
-    const label = button.querySelector('.menu-label');
-    const set = (open) => {
-      button.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? 'Close' : 'Menu';
-      menu.classList.toggle('open', open);
-      document.documentElement.classList.toggle('menu-open', open);
-    };
-    button.hidden = false;
-    button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
-    menu.addEventListener('click', (event) => event.target.closest('a') && set(false));
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
-      set(false);
-      button.focus();
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- menu ---------- */
+
+  const menu = document.getElementById('menu');
+  const button = document.querySelector('header .menu-button');
+  if (menu?.showModal && button) {
+    button.setAttribute('role', 'button');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      menu.showModal();
+      menu.scrollTop = 0;
     });
-    matchMedia('(min-width: 1000px)').addEventListener('change', () => set(false));
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      button.click();
+    });
+    menu.querySelector('.menu-close').addEventListener('click', () => menu.close());
+    menu.addEventListener('click', (event) => event.target.closest('a:not([target])') && menu.close());
+    addEventListener('pagehide', () => menu.open && menu.close());
   }
+
+  /* ---------- the header steps aside while reading on, and returns on the way up ---------- */
+
+  let last = scrollY, way = 0;
+  addEventListener(
+    'scroll',
+    () => {
+      const now = Math.max(0, scrollY);
+      way = Math.sign(now - last) === Math.sign(way) ? way + now - last : now - last;
+      last = now;
+      if (now < 90) root.classList.remove('away');
+      else if (way > 24) root.classList.add('away');
+      else if (way < -48) root.classList.remove('away');
+    },
+    { passive: true },
+  );
+
+  /* ---------- movement ---------- */
+
+  if (!calm && 'IntersectionObserver' in window) {
+    const once = (elements, options, act) => {
+      const watch = new IntersectionObserver((entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            watch.unobserve(entry.target);
+            act(entry.target);
+          }
+      }, options);
+      elements.forEach((element) => watch.observe(element));
+    };
+
+    // photographs roll open; those already on the screen stay as they are
+    const pictures = [...document.querySelectorAll('[data-in]')];
+    for (const picture of pictures) if (picture.getBoundingClientRect().top < innerHeight) picture.classList.add('in');
+    root.classList.add('moving');
+    once(pictures.filter((p) => !p.classList.contains('in')), { rootMargin: '0px 0px -12% 0px' }, (p) => p.classList.add('in'));
+
+    // headings roll out line by line, as steel does: from narrow to wide
+    const roll = (heading) => {
+      const box = heading.getBoundingClientRect();
+      const words = [];
+      const walk = (node) => {
+        for (const child of [...node.childNodes]) {
+          if (child.nodeType === 3) {
+            const range = document.createRange();
+            for (const { 0: word, index } of child.data.matchAll(/\S+/g)) {
+              range.setStart(child, index);
+              range.setEnd(child, index + word.length);
+              words.push({ word, top: range.getBoundingClientRect().top });
+            }
+          } else walk(child);
+        }
+      };
+      walk(heading);
+      if (!words.length || !box.width) return;
+      const rows = [];
+      for (const { word, top } of words) {
+        const row = rows.at(-1);
+        if (row && Math.abs(row.top - top) < box.height / 6) row.words.push(word);
+        else rows.push({ top, words: [word] });
+      }
+      const before = [...heading.childNodes];
+      const spans = rows.map(({ words: list }, i) => {
+        const span = document.createElement('span');
+        span.className = 'roll-line flat';
+        span.textContent = list.join(' ');
+        span.style.transitionDelay = `${i * 90}ms`;
+        return span;
+      });
+      heading.replaceChildren(...spans.flatMap((span, i) => (i ? [' ', span] : [span])));
+      heading.getBoundingClientRect();
+      requestAnimationFrame(() => spans.forEach((span) => span.classList.remove('flat')));
+      setTimeout(() => heading.replaceChildren(...before), 1250 + spans.length * 90);
+    };
+    const headings = [...document.querySelectorAll('[data-roll]')];
+    (document.fonts?.ready ?? Promise.resolve()).then(() => once(headings, { rootMargin: '0px 0px -14% 0px' }, roll));
+
+    // a long sentence that lights up word by word
+    for (const text of document.querySelectorAll('[data-words]')) {
+      const words = text.textContent.trim().split(/\s+/);
+      text.replaceChildren(
+        ...words.flatMap((word) => {
+          const span = document.createElement('span');
+          span.textContent = word;
+          return [span, ' '];
+        }),
+      );
+      const spans = [...text.children];
+      let before;
+      const light = () => {
+        const box = text.getBoundingClientRect();
+        const done = Math.min(1, Math.max(0, (innerHeight * 0.86 - box.top) / (box.height + innerHeight * 0.3)));
+        if (done === before) return;
+        before = done;
+        spans.forEach((span, i) => span.style.setProperty('--lit', Math.min(1, Math.max(0, done * (spans.length + 6) - i)).toFixed(2)));
+      };
+      light();
+      addEventListener('scroll', light, { passive: true });
+      addEventListener('resize', light);
+    }
+  }
+
+  /* ---------- search ---------- */
 
   const plain = (text) => text.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const joined = (text) => plain(text).replace(/ /g, '');
@@ -54,7 +162,6 @@
       count.textContent = filtered ? `${shown} found` : '';
       empty.hidden = shown > 0;
     };
-    form.hidden = false;
     form.addEventListener('input', apply);
     form.addEventListener('submit', (event) => {
       event.preventDefault();

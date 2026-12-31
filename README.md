@@ -1,11 +1,10 @@
 # Taher Group website
 
-A photograph-led company website and directory: the businesses, their history, the
-people who lead them, the welfare foundation's institutions, news, and links to the
-official websites.
+The website of the family enterprise: its story since 1960, the industries and companies,
+their products, the chairman and directors, the welfare foundation's institutions, and news.
 
 It is a plain website. The finished pages lie in this folder and need no program to
-run: open `index.html` in a browser, or let GitHub Pages serve the folder.
+run: GitHub Pages serves the folder as it is.
 
 ## Changing something
 
@@ -18,14 +17,18 @@ node source/build.mjs
 
 | To change | Open |
 | --- | --- |
-| Companies in the directory | `source/content/companies.mjs` |
+| Pictures and place names of the opening | `source/content/film.mjs` |
+| The five steps from ship to skyline | `source/content/chain.mjs` |
+| History on Our Story | `source/content/history.mjs` |
+| Purpose and future | `source/content/purpose.mjs` |
+| Chairman, directors and boards | `source/content/leadership.mjs` |
+| Industries and companies | `source/content/companies.mjs` |
 | The four company pages | `source/content/profiles.mjs` |
-| The dates on Our Legacy | `source/content/history.mjs` |
-| Names, titles and boards | `source/content/leadership.mjs` |
-| Schools, hospitals, places of worship | `source/content/institutions.mjs` |
+| Products and bar sizes | `source/content/products.mjs` |
 | The foundation, its areas of work and relief work | `source/content/impact.mjs` |
+| Schools, hospitals, places of worship | `source/content/institutions.mjs` |
 | News, films and documents | `source/content/news.mjs` |
-| Menu, official websites, web address | `source/content/site.mjs` |
+| Tabs, menu, official websites, web address | `source/content/site.mjs` |
 | Any other sentence | the page's file in `source/pages/` |
 | Colours, type and layout | `assets/css/site.css` |
 
@@ -40,19 +43,48 @@ comes from.
 
 ## Putting it online
 
-1. GitHub Pages serves this repository (Settings, Pages, deploy from the branch `main`,
-   folder `/`). A change saved in `main` is online a minute or two later.
-2. When the site may be found through search engines, set `searchEngines` to `true` in
-   `source/content/site.mjs` and build once more. Until then every page asks them not to
-   list it.
-3. When the site moves to a domain of its own, change `address` in the same file and
-   build once more.
+GitHub Pages serves this repository (Settings, Pages, deploy from the branch `main`,
+folder `/`). A change saved in `main` is online a minute or two later.
 
-All links inside the site are relative, so it works the same at
-`https://name.github.io/repository/` and at a domain of its own.
+### Giving the site its own address
 
-## What it does not do
+1. Buy the name from a domain shop. It is rented by the year.
+2. In this repository, open Settings, Pages, and enter the name under "Custom domain".
+   GitHub then adds a file called `CNAME` to this folder; leave it there.
+3. In the domain shop, open the DNS settings of the name and enter these records:
 
-It sets no cookies, counts no visitors and loads nothing from other websites. The two
-typefaces, Frank Ruhl Libre and Libre Franklin, are in `assets/fonts/` with their open
-licences.
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | A | @ | 185.199.108.153 |
+   | A | @ | 185.199.109.153 |
+   | A | @ | 185.199.110.153 |
+   | A | @ | 185.199.111.153 |
+   | CNAME | www | ruslanalam.github.io |
+
+4. Wait until GitHub shows a green tick. This can take up to a day. Then tick
+   "Enforce HTTPS" on the same settings page.
+5. Change `address` in `source/content/site.mjs` to the new name and build once more.
+
+The old address then leads to the new one by itself. All links inside the site are
+relative, so the pages work the same at both.
+
+### Search engines
+
+Every page asks search engines not to list it. When the site may be found through
+Google, set `searchEngines` to `true` in `source/content/site.mjs` and build once more.
+
+## How the moving pictures work
+
+* `assets/js/film.js` gives the photographs of the opening depth and movement.
+* `assets/js/chain.js` draws the ship that becomes a city, from 4,600 pieces of steel.
+* `assets/js/bar.js` draws the steel bar on Our Story, Products and the front page.
+
+They are drawn live on the visitor's own phone or computer, without any outside library.
+A slow device, a browser without 3D graphics, and anyone who has asked their device for
+less motion get still pictures instead. Without JavaScript every page can still be read
+and every link works.
+
+## What the site does not do
+
+It sets no cookies, counts no visitors and loads nothing from other websites. The
+typeface, Mona Sans, is in `assets/fonts/` with its open licence.

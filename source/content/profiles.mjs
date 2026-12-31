@@ -1,5 +1,5 @@
 /**
- * The companies that have a page of their own (businesses/<id>/).
+ * The companies that have a page of their own (industries/<id>/).
  * next    the two companies shown at the end of the page
  */
 import { imoList } from './companies.mjs';
@@ -76,8 +76,8 @@ export const profiles = {
     next: ['hm-steel', 'taher-and-company'],
     title: 'Golden Ispat',
     lead: 'Reinforcing bar and billets from Kumira, Sitakunda, since 2017.',
-    photo: 'golden-ispat-bars',
-    alt: 'Ribbed steel bars with the name Golden Ispat rolled into them',
+    photo: 'golden-ispat-mill',
+    alt: 'The Golden Ispat mill at Kumira: the office building, a chimney and a long blue hall, with trucks in the yard',
     logo: 'logo-golden-ispat',
     website: { url: 'https://goldenispat.com/', label: 'goldenispat.com' },
     facts: [
@@ -90,6 +90,11 @@ export const profiles = {
       'Golden Ispat was founded in 2017. The automatic mill at Kumira stands on 12 acres. Trial production began that August, and the mill opened in October.',
       'The billets are rolled straight after casting, while they are still hot, so they do not have to be heated again. The company says it was the first in Bangladesh to use this method, called direct hot rolling.',
     ],
+    wide: {
+      photo: 'golden-ispat-bars',
+      alt: 'Ribbed steel bars with the name Golden Ispat rolled into them',
+      caption: 'Golden Ispat bar, with the name rolled into the steel',
+    },
     quote: {
       text: 'The story of Golden Ispat is not an ordinary one. It is the story of a vision.',
       name: 'Mohammad Manjur Alam',
@@ -135,8 +140,8 @@ export const profiles = {
     next: ['hm-steel', 'golden-ispat'],
     title: 'Taher & Company',
     lead: 'A ship recycling yard at Sitalpur, Sitakunda, on the coast north of Chattogram.',
-    photo: 'taher-yard',
-    alt: 'Two beached ships behind the yellow office of Taher & Company, with blue sheds and a paved yard in front',
+    photo: 'yard-court',
+    alt: 'The paved court and the office building of a ship recycling yard, with safety markings on the ground',
     facts: [
       ['Yard', 'Sitalpur, Sitakunda, Chattogram'],
       ['Authorisation', 'BSRB/2025/SRF-015'],
@@ -144,11 +149,23 @@ export const profiles = {
       ['Valid until', '29 October 2030'],
     ],
     heading: 'The yard',
+    wide: {
+      photo: 'yard-engraving',
+      alt: 'Two ships on the beach behind a yard, drawn in lines',
+      caption: 'Two ships ashore behind one of the family’s yards, drawn from a photograph',
+      drawn: true,
+    },
     history: [
       'The family has worked in ship recycling since 1984. At the yard, ships at the end of their working lives are taken apart, and their steel goes back into use.',
       'The Bangladesh Ship Recycling Board has authorised the yard under the Hong Kong Convention, the international treaty on safe ship recycling. The International Maritime Organization includes it in its list of authorised yards.',
       'Our second authorised yard, H.M. Shipping Lines, is also at Sitalpur.',
     ],
+    quality: {
+      title: 'Ready for a fire',
+      text: 'Workers in helmets and protective suits train together with the fire hose. The picture was taken at one of the family’s ship recycling yards.',
+      photo: 'yard-drill',
+      alt: 'Workers in helmets and orange suits aim a fire hose across a yard',
+    },
     links: [
       { url: imoList, label: 'List of authorised yards, International Maritime Organization (PDF)' },
       { url: 'https://bsrb.gov.bd/', label: 'Bangladesh Ship Recycling Board' },
@@ -160,6 +177,8 @@ export const profiles = {
     next: ['hm-steel', 'taher-and-company'],
     title: 'Mostafa-Hakim Housing & Real Estate',
     lead: 'Apartment buildings and land projects in Chattogram.',
+    photo: 'model-skyline',
+    alt: 'Drawing of a city with towers, brick houses and a bridge',
     logo: 'logo-mostafa-hakim',
     website: { url: 'https://mostafahakim.com/', label: 'mostafahakim.com' },
     facts: [

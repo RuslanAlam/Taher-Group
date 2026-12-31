@@ -9,6 +9,8 @@
  * listed  the official page that names it, for companies without a website
  * page    true if the company has its own page (its text is in profiles.mjs)
  * photo   a picture from images.json: name, description, and true for a cut-out
+ *
+ * Each industry has a photo of its own, and "makes" says in a few words what it makes.
  */
 const concerns = { url: 'https://mostafahakim.com/concern/', label: 'Listing on mostafahakim.com' };
 const hmSister = { url: 'https://hmsteel.com.bd/sister-concern/', label: 'Listing on hmsteel.com.bd' };
@@ -24,8 +26,9 @@ export const imoList =
 export const sectors = [
   {
     id: 'steel',
+    photo: ['rolling-line', 'Glowing steel runs through the blue rolling stands at H.M. Steel'],
     name: 'Steel',
-    text: 'The family opened its first mill in 1984. The newest, H.M. Steel, began production in 2021.',
+    text: 'Reinforcing bar, billets, angles and channels. The family opened its first mill in 1984 and its newest in 2021.',
     companies: [
       {
         id: 'hm-steel',
@@ -73,8 +76,9 @@ export const sectors = [
   },
   {
     id: 'ship-recycling',
+    photo: ['yard-drill', 'Workers in orange suits train with a fire hose at one of the family’s ship recycling yards'],
     name: 'Ship recycling',
-    text: 'The family has worked in ship recycling since 1984.',
+    text: 'Steel from ships at the end of their working lives. The family has done this work since 1984.',
     companies: [
       {
         id: 'taher-and-company',
@@ -85,7 +89,7 @@ export const sectors = [
         site: null,
         listed: { url: imoList, label: 'International Maritime Organization list (PDF)' },
         page: true,
-        photo: ['taher-yard', 'Two beached ships behind the yellow office of Taher & Company'],
+        photo: ['yard-court', 'The paved court and the office building of a ship recycling yard, with safety markings on the ground'],
       },
       {
         id: 'hm-shipping-lines',
@@ -111,19 +115,20 @@ export const sectors = [
   },
   {
     id: 'construction-materials',
+    photo: ['golden-bricks', 'Stacks of red bricks inside the Golden Bricks factory'],
     name: 'Construction materials',
-    text: 'Cement and bricks for building.',
+    text: 'Cement in bags and machine-made bricks.',
     companies: [
       {
         id: 'mostafa-hakim-cement',
         name: 'Alhaj Mostafa-Hakim Cement Industries Limited',
         also: ['Mostafa-Hakim Cement', 'Al-Haj Mostafa Hakim Cement', 'Taj Mahal'],
-        text: 'Ordinary Portland cement, sold under the Taj Mahal brand.',
-        place: null,
+        text: 'Cement in 50 kg bags, sold under the Taj Mahal brand.',
+        place: 'Chhoto Kumira, Sitakunda',
         site: null,
         listed: concerns,
         page: false,
-        photo: ['cement', 'Two bags of Mostafa-Hakim cement, Taj Mahal brand', true],
+        photo: ['cement-bag', 'A green, red and white bag of Mostafa-Hakim cement, Taj Mahal brand', true],
       },
       {
         id: 'mostafa-hakim-bricks',
@@ -141,15 +146,17 @@ export const sectors = [
         name: 'Golden Bricks Works Limited',
         also: ['Golden Brick Works'],
         text: 'Machine-made three-hole bricks.',
-        place: null,
+        place: 'Kumira, Sitakunda',
         site: null,
         listed: concerns,
         page: false,
+        photo: ['golden-bricks', 'Stacks of red bricks inside the Golden Bricks factory'],
       },
     ],
   },
   {
     id: 'gases-energy',
+    photo: ['model-cutting', 'Drawing of a ship’s hull being cut into sections, the edges glowing'],
     name: 'Industrial gases and energy',
     text: 'Oxygen for hospitals and industry, and liquefied petroleum gas.',
     companies: [
@@ -200,8 +207,9 @@ export const sectors = [
   },
   {
     id: 'real-estate',
+    photo: ['model-skyline', 'Drawing of a city with towers, brick houses and a bridge'],
     name: 'Real estate',
-    text: 'Apartment buildings and land projects in Chattogram.',
+    text: 'Apartment buildings and building plots in Chattogram.',
     companies: [
       {
         id: 'mostafa-hakim-housing',
@@ -212,14 +220,15 @@ export const sectors = [
         site: { url: 'https://mostafahakim.com/', label: 'mostafahakim.com' },
         listed: null,
         page: true,
-        photo: ['valley-wide', 'Drawing of the Mostafa Hakim Valley apartment building'],
+        photo: ['model-skyline', 'Drawing of a city with towers, brick houses and a bridge'],
       },
     ],
   },
   {
     id: 'textiles-jute',
+    photo: ['yarn', 'Three cones of white yarn', true],
     name: 'Textiles and jute',
-    text: 'Yarn, towels and jute spinning.',
+    text: 'Yarn, polyester and towels, and spun jute.',
     companies: [
       {
         id: 'eagle-star-textile',
@@ -230,6 +239,7 @@ export const sectors = [
         site: null,
         listed: concerns,
         page: false,
+        photo: ['yarn', 'Three cones of white yarn', true],
       },
       {
         id: 'mutual-jute-spinners',

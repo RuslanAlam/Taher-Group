@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { layout, toolsFor } from './layout.mjs';
-import { site } from './content/site.mjs';
+import { moved, site } from './content/site.mjs';
 import { pages } from './pages/index.mjs';
 import { notFound } from './pages/not-found.mjs';
 
@@ -28,8 +28,28 @@ const keepNames = (page) =>
 
 for (const [path, page] of pages) {
   const tools = toolsFor(path);
-  const { title, description, body } = page(tools);
-  files.set(`${path}index.html`, keepNames(layout({ path, title, description, body, tools })));
+  files.set(`${path}index.html`, keepNames(layout({ path, tools, ...page(tools) })));
+}
+
+// old addresses lead to the new pages, and keep the part after the #
+for (const [from, target] of Object.entries(moved)) {
+  const link = '../'.repeat(from.split('/').filter(Boolean).length) + target;
+  files.set(
+    `${from}index.html`,
+    `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This page has moved | ${site.name}</title>
+<meta name="robots" content="noindex">
+<script>location.replace(${JSON.stringify(link)}${target.includes('#') ? '' : ' + location.hash'})</script>
+<meta http-equiv="refresh" content="0; url=${link}">
+</head>
+<body><p>This page has moved. <a href="${link}">Go to the new page</a></p></body>
+</html>
+`,
+  );
 }
 
 files.set('404.html', notFound());

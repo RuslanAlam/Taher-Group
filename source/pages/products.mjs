@@ -1,0 +1,106 @@
+import { html, opening, out } from '../layout.mjs';
+import { company } from '../content/companies.mjs';
+import { barSizes, barUrl, moreProducts, steelProducts } from '../content/products.mjs';
+import { nameLink } from './home.mjs';
+
+/** Weight of one metre of round steel, from its size in millimetres, at 7,850 kg per cubic metre. */
+const weight = (d) => (Math.PI / 4) * d * d * 0.00785;
+const number = (value, digits = 0) =>
+  value.toLocaleString('en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+/** The size that is chosen when the page opens. */
+const first = 20;
+
+export const products = ({ to, pic, plate }) => ({
+  title: 'Products',
+  description:
+    'What the family’s companies make: reinforcing bar from H.M. Steel and Golden Ispat, billets, cement, bricks, oxygen, gas, yarn and more.',
+  scripts: ['bar'],
+  body: html`
+${opening({
+  title: 'Products',
+  text: 'Steel that holds buildings up, and the cement and bricks that go round it.',
+  extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#more">More products</a></li></ul>`,
+})}
+
+<section class="sizes" id="bar" data-sizes data-mark="GOLDEN ISPAT B500CWR">
+  <div class="wrap sizes-head">
+    <h2>Reinforcing bar</h2>
+    <p>Golden Ispat rolls its B500CWR bar in eleven sizes, from ${barSizes[0]} to ${barSizes.at(-1)} millimetres. Its yield strength is at least 500 megapascals and its tensile strength at least 575. <span class="sizes-hint">Choose a size, or drag the bar to turn it.</span></p>
+  </div>
+  <div class="sizes-stage"><noscript><picture><source media="(max-aspect-ratio: 9/10)" srcset="${to('assets/img/bar-tall-1170.webp')}"><img src="${to('assets/img/bar-wide-1920.webp')}" width="1920" height="534" alt="Drawing of a ribbed steel bar with the words Golden Ispat B500CWR rolled into it"></picture></noscript></div>
+  <form class="wrap sizes-form">
+    <fieldset>
+      <legend>Size in millimetres</legend>
+      ${barSizes.map((d) => html`<label><input type="radio" name="size" value="${d}"${d === first && html` checked`}><span>${d}</span></label>`)}
+    </fieldset>
+    <dl aria-live="polite">
+      <div><dt>One metre weighs</dt><dd><b data-out="weight">${number(weight(first), 3)}</b> kg</dd></div>
+      <div><dt>One tonne is</dt><dd><b data-out="metres">${number(Math.round(1000 / weight(first)))}</b> metres</dd></div>
+      <div><dt>Cross-section</dt><dd><b data-out="area">${number((Math.PI / 4) * first * first, 1)}</b> mm²</dd></div>
+    </dl>
+  </form>
+  <details class="wrap more-rows">
+    <summary>All sizes in one table</summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Table of bar sizes">
+      <table class="sizes-table">
+        <thead><tr><th scope="col">Size</th><th scope="col">One metre weighs</th><th scope="col">One tonne is</th><th scope="col">Cross-section</th></tr></thead>
+        <tbody>${barSizes.map((d) => html`<tr data-size="${d}"><th scope="row">${d} mm</th><td>${number(weight(d), 3)} kg</td><td>${number(Math.round(1000 / weight(d)))} metres</td><td>${number((Math.PI / 4) * d * d, 1)} mm²</td></tr>`)}</tbody>
+      </table>
+    </div>
+  </details>
+  <p class="wrap sizes-link">${out(barUrl, 'Specification of Golden Ispat B500CWR')}</p>
+  <p class="wrap note">The bar above is a drawing. Weights are worked out from the size, for steel of 7,850 kg per cubic metre; delivered bar varies within the limits of its standard.</p>
+</section>
+
+<section class="band sheet">
+  <div class="wrap">
+    <h2 data-roll>Steel from our mills</h2>
+    <ul class="products steel">
+      ${steelProducts.map((x) => html`
+      <li${!x.photo && html` class="plain"`}>
+        ${x.photo && plate(x.photo, x.alt, { sizes: '(min-width: 60rem) 30vw, 100vw' })}
+        <p class="meta">${x.maker}</p>
+        <h3>${x.name}</h3>
+        <p>${x.text}</p>
+        <p>${out(x.url, 'Specification')}</p>
+      </li>`)}
+    </ul>
+  </div>
+</section>
+
+<section class="mortar green" id="cement-bricks">
+  <div class="mortar-photo" data-in>${pic('golden-bricks', 'Stacks of red bricks inside the Golden Bricks factory', { sizes: '(min-width: 60rem) 70vw, 100vw' })}</div>
+  <div class="mortar-bag">${pic('cement-bag', 'A green, red and white bag of Mostafa-Hakim cement, Taj Mahal brand', { sizes: '(min-width: 60rem) 30vw, 60vw' })}</div>
+  <div class="wrap mortar-text">
+    <h2 data-roll>Cement and bricks</h2>
+    <p class="slogan"><span lang="bn">যুগ যুগ ধরে নির্মাণে স্থায়ী নির্ভরতা</span> <span class="slogan-en">Lasting reliability in building, for ages.</span></p>
+    <div class="mortar-two">
+      <div>
+        <h3>Mostafa-Hakim cement</h3>
+        <p>Cement in 50 kg bags, sold under the Taj Mahal brand and made at Chhoto Kumira, Sitakunda.</p>
+        <ul class="names">${nameLink(to, company('mostafa-hakim-cement'))}</ul>
+      </div>
+      <div>
+        <h3>Machine-made bricks</h3>
+        <p>Three-hole bricks. The photograph shows them stacked inside the Golden Bricks factory at Kumira, Sitakunda.</p>
+        <ul class="names">${['golden-bricks-works', 'mostafa-hakim-bricks'].map((id) => nameLink(to, company(id)))}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="more">
+  <h2 data-roll>More products</h2>
+  <ul class="more-products">
+    ${moreProducts.map((x) => html`
+    <li>
+      ${x.photo && html`<div class="more-photo navy">${pic(x.photo[0], x.photo[1], { sizes: '200px' })}</div>`}
+      <h3>${x.name}</h3>
+      <div>
+        ${x.text && html`<p>${x.text}</p>`}
+        <ul class="names">${x.makers.map((id) => nameLink(to, company(id)))}</ul>
+      </div>
+    </li>`)}
+  </ul>
+</section>`,
+});

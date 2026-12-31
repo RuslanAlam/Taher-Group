@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { site } from '../content/site.mjs';
+import { site, tabs } from '../content/site.mjs';
 
 /**
  * The page for wrong addresses. It can appear at any depth, so it carries its own
@@ -9,6 +9,7 @@ import { site } from '../content/site.mjs';
 export const notFound = () => {
   const logo = readFileSync(new URL('../../assets/img/logo-wide.svg', import.meta.url), 'utf8').trim();
   const home = site.address?.replace(/\/?$/, '/') ?? '/';
+  const links = [{ path: '', label: 'Home' }, ...tabs];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -18,16 +19,15 @@ export const notFound = () => {
 <meta name="robots" content="noindex">
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#1b2340;font:400 1.0625rem/1.6 'Libre Franklin','Helvetica Neue',Arial,sans-serif}
-header{padding:1.1rem max(1.25rem,4.4vw)}
-header svg{display:block;width:min(20rem,70vw);height:auto}
-main{padding:clamp(3rem,9vw,7rem) max(1.25rem,4.4vw);background:#021258;color:#fff}
-h1{margin:0;font:500 clamp(2.125rem,1.45rem + 2.6vw,3.625rem)/1.12 'Frank Ruhl Libre','Times New Roman',serif}
-p{max-width:36rem;margin:1.125rem 0 0}
-nav{display:flex;flex-wrap:wrap;gap:.875rem;margin-top:2rem}
-nav a{display:inline-flex;align-items:center;min-height:3.125rem;padding:.7rem min(1.6rem,7vw);border:1px solid #fff;color:#fff;font-weight:600;text-decoration:none}
-nav a:first-child{background:#fff;color:#021258}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body{display:flex;flex-direction:column;min-height:100vh;margin:0;background:#122740;color:#f5f3ec;font:400 1.0625rem/1.6 'Mona Sans','Helvetica Neue',Arial,sans-serif}
+header{padding:1rem max(1.25rem,4.6vw);background:#f5f3ec}
+header svg{display:block;width:min(16rem,60vw);height:auto}
+main{flex:1;padding:clamp(4rem,12vw,9rem) max(1.25rem,4.6vw)}
+h1{margin:0;font-size:clamp(2.5rem,1.1rem + 6.2vw,6rem);font-weight:640;line-height:1.02;letter-spacing:-.022em}
+p{max-width:36rem;margin:1.5rem 0 0}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin-top:2rem}
+nav a{display:inline-flex;align-items:center;min-height:2.75rem;color:inherit;font-size:1.25rem;font-weight:600;text-underline-offset:.25em}
+a:focus-visible{outline:3px solid #f5f3ec;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -36,9 +36,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <h1>Page not found</h1>
 <p>The address may be mistyped, or the page may have moved.</p>
 <nav aria-label="Main pages">
-<a href="${home}" data-to="">Home</a>
-<a href="${home}businesses/" data-to="businesses/">Our Businesses</a>
-<a href="${home}contact/" data-to="contact/">Contact</a>
+${links.map(({ path, label }) => `<a href="${home}${path}" data-to="${path}">${label}</a>`).join('\n')}
 </nav>
 </main>
 ${

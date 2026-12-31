@@ -2,7 +2,7 @@
 export const site = {
   name: 'Taher Group',
   description:
-    'Taher Group is a family enterprise from Chattogram, Bangladesh, with roots in 1960: steel, ship recycling, construction materials, industrial gases, real estate, textiles and jute.',
+    'Taher Group is a family enterprise from Chattogram, Bangladesh, with roots in 1960: steel, ship recycling, cement and bricks, industrial gases, real estate, textiles and jute.',
 
   /**
    * Set this to true once the family has approved the site. Until then every
@@ -20,14 +20,60 @@ export const site = {
   year: 2026,
 };
 
-export const nav = [
+/** The five tabs at the bottom of the screen, the same on a phone and on a laptop. */
+export const tabs = [
+  { path: 'story/', label: 'Story' },
+  { path: 'industries/', label: 'Industries' },
+  { path: 'products/', label: 'Products' },
+  { path: 'community/', label: 'Community' },
+  { path: 'contact/', label: 'Contact' },
+];
+
+/** Every page and its parts: the menu, and the foot of each page. */
+export const menu = [
   { path: '', label: 'Home' },
-  { path: 'legacy/', label: 'Our Legacy' },
-  { path: 'businesses/', label: 'Our Businesses' },
-  { path: 'leadership/', label: 'Leadership' },
-  { path: 'social-impact/', label: 'Social Impact' },
+  {
+    path: 'story/',
+    label: 'Our story',
+    parts: [
+      ['History since 1960', 'story/#history'],
+      ['Purpose and future', 'story/#purpose'],
+      ['Chairman and directors', 'story/#leadership'],
+      ['Boards by company', 'story/#boards'],
+    ],
+  },
+  {
+    path: 'industries/',
+    label: 'Industries',
+    parts: [
+      ['Steel', 'industries/#steel'],
+      ['Ship recycling', 'industries/#ship-recycling'],
+      ['Construction materials', 'industries/#construction-materials'],
+      ['Industrial gases and energy', 'industries/#gases-energy'],
+      ['Real estate', 'industries/#real-estate'],
+      ['Textiles and jute', 'industries/#textiles-jute'],
+    ],
+  },
+  {
+    path: 'products/',
+    label: 'Products',
+    parts: [
+      ['Reinforcing bar', 'products/#bar'],
+      ['Cement and bricks', 'products/#cement-bricks'],
+      ['More products', 'products/#more'],
+    ],
+  },
+  {
+    path: 'community/',
+    label: 'Community',
+    parts: [
+      ['Mostafa Hakim Degree College', 'community/#college'],
+      ['Areas of work', 'community/#areas'],
+      ['Institutions and projects', 'community/institutions/'],
+    ],
+  },
   { path: 'sustainability/', label: 'Sustainability' },
-  { path: 'news/', label: 'News & Resources' },
+  { path: 'news/', label: 'News' },
   { path: 'contact/', label: 'Contact' },
 ];
 
@@ -39,7 +85,7 @@ export const officialSites = [
     domain: 'hmsteel.com.bd',
     logo: 'logo-hm-steel',
     text: 'Products, test reports, dealers and the company brochure.',
-    page: 'businesses/hm-steel/',
+    page: 'industries/hm-steel/',
   },
   {
     name: 'Golden Ispat',
@@ -47,7 +93,7 @@ export const officialSites = [
     domain: 'goldenispat.com',
     logo: 'logo-golden-ispat',
     text: 'Reinforcing bar, billets, prices and company history.',
-    page: 'businesses/golden-ispat/',
+    page: 'industries/golden-ispat/',
   },
   {
     name: 'Mostafa-Hakim Group',
@@ -58,3 +104,16 @@ export const officialSites = [
     page: null,
   },
 ];
+
+/** Old addresses of the site, and where they lead now. */
+export const moved = {
+  'legacy/': 'story/',
+  'leadership/': 'story/#leadership',
+  'businesses/': 'industries/',
+  'businesses/hm-steel/': 'industries/hm-steel/',
+  'businesses/golden-ispat/': 'industries/golden-ispat/',
+  'businesses/taher-and-company/': 'industries/taher-and-company/',
+  'businesses/mostafa-hakim-housing/': 'industries/mostafa-hakim-housing/',
+  'social-impact/': 'community/',
+  'social-impact/institutions/': 'community/institutions/',
+};

@@ -1,4 +1,7 @@
-/** The timeline on Our Legacy. "home" marks the dates shown on the front page. */
+/**
+ * The dates on Our Story. On a screen that can draw it, each year stands on the
+ * steel bar above the text. "home" marks the dates shown on the front page.
+ */
 export const history = [
   {
     year: '1960',
@@ -10,16 +13,17 @@ export const history = [
     year: '1977',
     title: 'A foundation',
     text: 'The Alhaj Mostafa-Hakim Welfare Foundation is established. Its work now covers colleges, schools, hospitals and places of worship.',
-    link: { path: 'social-impact/', label: 'Social Impact' },
+    link: { path: 'community/', label: 'Community' },
     home: 'The family’s welfare foundation is established.',
   },
   {
     year: '1984',
     title: 'Ships and steel',
     text: 'Abdul Hakim’s sons take the business into ship recycling. In the same year they open its first steel mill, Golden Iron Works.',
-    photo: 'taher-yard',
-    alt: 'Two beached ships behind the yellow office of Taher & Company, with blue sheds and a paved yard in front',
-    caption: 'The Taher & Company yard at Sitalpur, Sitakunda, today',
+    photo: 'yard-engraving',
+    alt: 'Two ships on the beach behind a yard, drawn in lines',
+    caption: 'One of the family’s yards today, drawn from a photograph',
+    drawn: true,
     home: 'Ship recycling begins, and the first steel mill opens.',
   },
   {
@@ -28,25 +32,38 @@ export const history = [
     text: 'Golden Steel Alloy Works opens.',
   },
   {
+    year: '1994',
+    title: 'A college',
+    text: 'The foundation establishes Al-Haj Mostafa Hakim Degree College in North Kattali.',
+    link: { path: 'community/#college', label: 'The college' },
+    photo: 'college',
+    alt: 'The buildings of Al-Haj Mostafa Hakim Degree College around a paved court',
+    caption: 'The college in North Kattali today',
+  },
+  {
     year: '2006',
     title: 'Textiles',
     text: 'Eagle Star Textile Mills, founded in the early 1970s, joins the group.',
+    photo: 'yarn',
+    alt: 'Three cones of white yarn',
+    caption: 'Yarn, one of the mill’s products',
+    cutout: true,
   },
   {
     year: '2017',
     title: 'Golden Ispat',
     text: 'An automatic rolling mill opens at Kumira, Sitakunda. Golden Ispat makes its own billets and rolls them into reinforcing bar.',
-    link: { path: 'businesses/golden-ispat/', label: 'Golden Ispat' },
-    photo: 'golden-ispat-bars',
-    alt: 'Ribbed steel bars with the name Golden Ispat rolled into them',
-    caption: 'Golden Ispat bar, with the name rolled into the steel',
+    link: { path: 'industries/golden-ispat/', label: 'Golden Ispat' },
+    photo: 'golden-ispat-mill',
+    alt: 'The Golden Ispat mill at Kumira: the office building, a chimney and a long blue hall, with trucks in the yard',
+    caption: 'Golden Ispat, Kumira',
     home: 'Golden Ispat opens at Kumira.',
   },
   {
     year: '2021',
     title: 'H.M. Steel',
     text: 'H.M. Steel & Industry begins production at Juldha, Karnaphuli, in March. In August the foundation opens a 50-bed Covid-19 isolation centre at Mostafa-Hakim College in North Kattali.',
-    link: { path: 'businesses/hm-steel/', label: 'H.M. Steel' },
+    link: { path: 'industries/hm-steel/', label: 'H.M. Steel' },
     photo: 'mill-hall',
     alt: 'Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar',
     caption: 'The finishing hall at H.M. Steel',
@@ -62,5 +79,8 @@ export const history = [
     title: 'Authorised yards',
     text: 'The yards of Taher & Company and H.M. Shipping Lines are authorised under the Hong Kong Convention, the international treaty on ship recycling.',
     link: { path: 'sustainability/', label: 'Sustainability' },
+    photo: 'yard-drill',
+    alt: 'Workers in helmets and orange suits train with a fire hose at one of the family’s ship recycling yards',
+    caption: 'Fire drill at one of the family’s yards',
   },
 ];

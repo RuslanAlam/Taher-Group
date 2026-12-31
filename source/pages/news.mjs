@@ -2,25 +2,25 @@ import { html, longDate, opening, out } from '../layout.mjs';
 import { documents, films, news, topics } from '../content/news.mjs';
 import { officialSites } from '../content/site.mjs';
 
-export const newsPage = ({ pic }) => {
+export const newsPage = () => {
   const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
   return {
-    title: 'News & Resources',
+    title: 'News',
     description: 'Press coverage of the family’s companies and foundation, with films, brochures and official documents.',
     body: html`
 ${opening({
-  title: 'News & Resources',
+  title: 'News',
   text: 'Press coverage of our companies and the foundation, with films, brochures and official documents.',
-  picture: pic('testing-lab', 'A technician sets a steel bar in a testing machine beside an H.M. Steel sign', { sizes: '(min-width: 1000px) 60vw, 100vw', eager: true }),
+  extra: html`<ul class="jump"><li><a href="#news">Press</a></li><li><a href="#documents">Documents</a></li><li><a href="#films">Films</a></li></ul>`,
 })}
-<section class="section wrap">
-  <h2>In the news</h2>
-  <form class="finder small" data-directory="news" role="search" hidden>
-    <label>Topic
-      <select name="topics"><option value="">All topics</option>${topics.map((t) => html`<option value="${t.id}">${t.name}</option>`)}</select>
-    </label>
+<section class="wrap press">
+  <h2 class="sr">In the news</h2>
+  <form class="finder" data-directory="news" role="search">
     <label class="finder-text">Search the headlines
       <input type="search" name="q" autocomplete="off" enterkeyhint="search">
+    </label>
+    <label>Topic
+      <select name="topics"><option value="">All topics</option>${topics.map((t) => html`<option value="${t.id}">${t.name}</option>`)}</select>
     </label>
     <div class="finder-count"><p data-count role="status"></p><button type="reset" class="link" hidden>Clear</button></div>
   </form>
@@ -43,13 +43,13 @@ ${opening({
   </div>
 </section>
 
-<section class="section navy-band">
+<section class="band navy">
   <div class="wrap resources">
-    <div>
+    <div id="documents">
       <h2>Documents</h2>
       <ul class="link-list">${documents.map((d) => html`<li>${out(d.url, d.title)}<span class="meta">${d.source}</span></li>`)}</ul>
     </div>
-    <div>
+    <div id="films">
       <h2>Films</h2>
       <ul class="link-list">${films.map((d) => html`<li>${out(d.url, d.title)}<span class="meta">${d.source}</span></li>`)}</ul>
     </div>
