@@ -129,10 +129,11 @@
   /* ---------- the pieces ----------
    * A place is { p: centre, s: half its size, q: its turn, round, heat } with the way there: start and length as shares
    * of the change before it, and the height of the arc. `at` says where it is: HOME on the ship, THERE on the beach,
-   * ON the truck, or SEEN in the space of the camera. A piece has one place for each step that it is part of. */
+   * ON the truck, SEEN in the space of the camera, or HUNG on the hook of the crane. A piece has one place for each
+   * step that it is part of. */
 
   const RUST = 0, PAINT = 1, BAR = 2, WALL = 3;
-  const HOME = -1, THERE = 0, ON = 1, SEEN = 2;
+  const HOME = -1, THERE = 0, ON = 1, SEEN = 2, HUNG = 3;
   const NEVER = 9; // a start that is not reached: the piece stays
   const place = (p, s, more = {}) => ({ p, s, q: STILL, round: 0, heat: 0, start: 0, length: 1, arc: 0, at: THERE, ...more });
   /** Halves of the two sides of a surface between four corners (lower left, lower right, upper left, upper right), and how it is twisted. */
@@ -172,7 +173,7 @@
     return [...walk(1, 0.32).reverse(), ...walk(-1, 2), 2];
   };
   const sectionOf = (t) => (t < 0 ? 0 : CUTS.filter((x) => hull(t, 15)[0] < x).length);
-  const cutAt = CUTS.map(() => 1); // the column where each cut runs
+  const cutAt = [...CUTS, 0].map(() => 1); // the column where each cut runs, and the one behind the block that the crane takes
 
   const buildShip = (covered) => {
     const pieces = [];
@@ -190,7 +191,7 @@
         if (!covered(skin)) continue;
         // the torch goes down along the edge where a section ends
         const cut = before !== section ? [-1, before] : after !== section ? [1, section] : [0, 0];
-        pieces.push({ kind: PAINT, skin, ship: { ...at, at: HOME }, section, cut, i, j, low: y0 / TOP, high: y1 / TOP });
+        pieces.push({ kind: PAINT, skin, ship: { ...at, at: HOME }, section, cut, i, j, from: t0, to: t1, low: y0 / TOP, high: y1 / TOP });
       }
     }
     // her second hull, two metres inside the first, bare and rusty; its skin is measured in metres
@@ -224,6 +225,111 @@
     return pieces;
   };
 
+  /* ---------- the crane ----------
+   * Modelled after the crane on the photographs of the yard. It is made of straight parts between two points. Each point
+   * belongs to the tracks, the house, the boom, the hook or the load, and moves with it. The measures are metres; the house
+   * and the boom look along x. */
+
+  const CRANE = { at: [-30, 0, -52], foot: [1.4, 2.7], long: 54 };
+  const BLOCK = { wide: 6, row: 8, deep: 3.4, slings: 4.6, hook: null }; // the plates beside the first cut, from this row upwards
+  const TRACKS = 0, HOUSING = 1, BOOM = 2, HOOK = 3, LOAD = 4;
+
+  /** The frames and the decks behind the plates of the block; they are seen when it hangs in the air. */
+  const frameBlock = (columns) => {
+    const pieces = [], low = BLOCK.row * HIGH, steel = (corners, u, v, wide, high) => pieces.push({
+      kind: RUST, skin: [u, v, wide, 0, 0, high], ship: { ...plate(corners, 0.05), at: HOME }, section: 1, block: true, low: 0.66, high: 1,
+    });
+    const between = (t0, t1, y0, y1, in0, in1, ...skin) => steel([skinAt(t0, y0, in0), skinAt(t1, y0, y0 === y1 ? in0 : in1), skinAt(t0, y1, y0 === y1 ? in1 : in0), skinAt(t1, y1, in1)], ...skin);
+    columns.forEach((t, i) => {
+      for (const y of [low, low + 2 * HIGH]) between(t, t, y, y + 2 * HIGH, 0.15, BLOCK.deep, i * 2.3, y, BLOCK.deep / 2, HIGH);
+      if (i % 2 || i + 2 >= columns.length) return;
+      for (const y of [low + 0.1, low + 3.6, low + 7.1, TOP - 0.2]) between(t, columns[i + 2], y, y, 0.1, BLOCK.deep, i * 2.9, 14, 2.9, BLOCK.deep / 2);
+      for (const y of [low, low + 2 * HIGH]) between(t, columns[i + 2], y, y + 2 * HIGH, BLOCK.deep, BLOCK.deep, i * 2.9, y, 2.9, HIGH);
+    });
+    return pieces;
+  };
+
+  const buildCrane = () => {
+    const parts = [], RED = [0.24, 0.04, 0.028], BROWN = [0.19, 0.058, 0.04], YELLOW = [0.5, 0.31, 0.06], DARK = [0.032, 0.032, 0.036], PALE = [0.3, 0.37, 0.4];
+    const part = (from, to, wide, high, colour, round_ = 0, lamp = 0) => parts.push({ from, to, wide, high, colour, round_, lamp });
+    const box = (on, [x0, x1], [y0, y1], [z0, z1], colour, lamp) => part([x0, (y0 + y1) / 2, (z0 + z1) / 2, on], [x1, (y0 + y1) / 2, (z0 + z1) / 2, on], (z1 - z0) / 2, (y1 - y0) / 2, colour, 0, lamp);
+    const line = (from, to, thick, colour) => part(from, to, thick, thick, colour, 1);
+    for (const z of [-3, 3]) {
+      box(TRACKS, [-4.1, 4.1], [0.04, 1.56], [z - 0.55, z + 0.55], DARK);
+      const wheel = (x, y, size, colour) => part([x, y, z - 0.58, TRACKS], [x, y, z + 0.58, TRACKS], size, size, colour, 1);
+      for (const x of [-4.1, 4.1]) wheel(x, 0.8, 0.8, DARK);
+      for (const x of [-4.1, -3, -1.5, 0, 1.5, 3, 4.1]) wheel(x, 0.66, 0.42, BROWN);
+    }
+    box(TRACKS, [-2.3, 2.3], [0.7, 1.5], [-2.4, 2.4], BROWN);
+    part([0, 1.4, 0, TRACKS], [0, 2.2, 0, TRACKS], 1.5, 1.5, DARK, 1);
+    box(HOUSING, [-6.8, 1.8], [1.9, 2.3], [-1.9, 1.9], DARK);
+    box(HOUSING, [-6.4, 0.5], [2.3, 4.6], [-1.6, 1.6], RED);
+    for (const x of [-5.9, -4.3, -2.7, -1.1]) box(HOUSING, [x, x + 1.2], [2.6, 4.1], [-1.66, 1.66], BROWN);
+    box(HOUSING, [-8, -6.5], [1.8, 4.4], [-2.2, 2.2], BROWN);
+    // the cab, with light in its windows
+    box(HOUSING, [-0.3, 1.9], [2.1, 4.6], [-3.1, -1.7], PALE);
+    box(HOUSING, [-0.4, 2.1], [4.6, 4.75], [-3.2, -1.6], DARK);
+    for (const [x0, x1] of [[-0.1, 0.75], [0.9, 1.96]]) box(HOUSING, [x0, x1], [3.35, 4.4], [-3.16, -1.78], [0.86, 0.5, 0.2], 0.9);
+    for (const z of [-1.5, 1.5]) for (const y of [5.1, 5.6]) line([-6.3, y, z, HOUSING], [0.4, y, z, HOUSING], 0.03, RED);
+    for (const z of [-1.5, 1.5]) for (const x of [-6.3, -4, -1.8, 0.4]) line([x, 4.6, z, HOUSING], [x, 5.6, z, HOUSING], 0.03, RED);
+    for (const z of [-1.2, 1.2]) {
+      line([-1.2, 4.7, z, HOUSING], [-4.8, 10.8, z * 0.8, HOUSING], 0.12, RED);
+      line([-7.2, 4.5, z, HOUSING], [-4.8, 10.8, z * 0.8, HOUSING], 0.12, RED);
+    }
+    line([-4.8, 10.8, -1.1, HOUSING], [-4.8, 10.8, 1.1, HOUSING], 0.14, RED);
+    // the boom: four long tubes with a zigzag of thin ones between them, narrower at both ends
+    const wideAt = (x) => (x < 8 ? mix(0.5, 1.05, x / 8) : x > 45 ? mix(1.05, 0.4, (x - 45) / 9) : 1.05), paint = (x) => (x < 9 ? RED : x < 31 ? YELLOW : BROWN);
+    const corner = (x, i) => [x, wideAt(x) * (i & 1 ? 1 : -1), wideAt(x) * (i & 2 ? 1 : -1), BOOM], SIDES = [[0, 1], [1, 3], [3, 2], [2, 0]];
+    for (let i = 0; i < 4; i++) for (const [a, b] of [[0, 8], [8, 9], [9, 31], [31, 45], [45, 54]]) line(corner(a, i), corner(b, i), 0.11, paint((a + b) / 2));
+    for (let n = 0; n < 30; n++) for (const [i, j] of SIDES) line(corner(n * 1.8, n % 2 ? i : j), corner(n * 1.8 + 1.8, n % 2 ? j : i), 0.05, paint(n * 1.8 + 0.9));
+    for (const x of [0.2, 9, 20, 31, 45, 54]) for (const [i, j] of SIDES) line(corner(x, i), corner(x, j), 0.13, paint(x - 0.5));
+    part([54.2, 0, -0.5, BOOM], [54.2, 0, 0.5, BOOM], 0.6, 0.6, BROWN, 1);
+    box(BOOM, [54.5, 54.9], [0.5, 0.9], [-0.2, 0.2], [1, 0.1, 0.04], 1);
+    for (const z of [-0.45, 0.45]) {
+      line([-4.8, 10.8, z * 2, HOUSING], [53, 0.5, z, BOOM], 0.035, DARK);
+      for (const x of [-0.3, 0.3]) {
+        line([54.2 + x, 0, z * 0.7, BOOM], [x, 2.2, z * 0.7, HOOK], 0.028, DARK);
+        line([0, 0, 0, HOOK], [x * 21, -BLOCK.slings - 0.5, z * 2, LOAD], 0.045, DARK);
+      }
+    }
+    line([-3, 4.7, 0.3, HOUSING], [54, 0.9, 0.2, BOOM], 0.03, DARK);
+    for (const z of [-0.32, 0.14]) part([0, 1.75, z, HOOK], [0, 1.75, z + 0.18, HOOK], 0.85, 0.85, YELLOW, 1);
+    part([0, 1.75, -0.2, HOOK], [0, 1.75, 0.2, HOOK], 0.7, 0.7, DARK, 1);
+    box(HOOK, [-0.42, 0.42], [0.55, 1.4], [-0.3, 0.3], YELLOW);
+    for (const [a, b] of [[[0, 0.6], [0, 0.1]], [[0, 0.1], [0.3, -0.15]], [[0.3, -0.15], [0.05, -0.4]], [[0.05, -0.4], [-0.3, -0.15]]]) line([...a, 0, HOOK], [...b, 0, HOOK], 0.11, DARK);
+    return parts;
+  };
+
+  /** How the crane stands at a moment: a turn and a point in metres for each of its parts, how far the slings are
+   * open, and how far the block has come from its place on the ship. */
+  const craneAt = (k, go, time) => {
+    const come = k ? 1 : span(go, 0.03, 0.4), free = k ? 1 - span(go, 0.3, 0.44) : span(go, 0.66, 1); // free: it can swing
+    const base = add(CRANE.at, [0, 0, -46 * (1 - come)]), air = [SLIDES[1] + 2.5, 9.6, -6], ground = [34, BLOCK.row * -HIGH + 1.4, -20];
+    let way, yaw;
+    if (!k) {
+      way = [SLIDES[1] * ease((go - 0.6) / 0.36) + 2.5 * span(go, 0.66, 1), 9.6 * span(go, 0.62, 1), -6 * span(go, 0.64, 1)];
+      yaw = -0.2 * span(go, 0.66, 1);
+    } else if (k === 1 && go < 0.46) {
+      const out = span(go, 0, 0.34), down = span(go, 0.08, 0.46);
+      way = [mix(air[0], ground[0], out), mix(air[1], ground[1], down), mix(air[2], ground[2], out)];
+      yaw = mix(-0.2, -1.3, out);
+    } else {
+      way = ground;
+      yaw = -1.3;
+    }
+    yaw += 0.05 * sin(time * 0.55) * free;
+    const swing = [0.35 * sin(time * 0.8) * free, 0, 0.35 * sin(time * 0.63 + 1) * free], hang = add(way, swing);
+    // before it takes the block and after it has laid it down, the hook has its own way
+    const up = k ? (k === 1 ? span(go, 0.5, 0.95) : 1) : 0, hook = add(add(BLOCK.hook, hang), k ? [-34 * up, 25 * up, 12 * up] : [0, 7 * (1 - span(go, 0.32, 0.48)), -46 * (1 - come)]);
+    const to = sub(hook, base), round_ = about(Y, Math.atan2(-to[2], to[0])), lean = Math.acos(clamp((hypot(to[0], to[2]) - CRANE.foot[0]) / CRANE.long, 0.05, 0.95));
+    const sway = both(about(Y, yaw), about(Z, 0.025 * sin(time * 0.7 + 2) * free));
+    return {
+      turns: [about(Y, PI / 2), round_, both(round_, about(Z, lean)), round_, sway],
+      spots: [base, base, add(base, spin(round_, [...CRANE.foot, 0])), hook, hook],
+      open: k ? 1 - 0.93 * (k === 1 ? span(go, 0.46, 0.54) : 1) : mix(0.07, 1, span(go, 0.46, 0.54)), sway, hang, show: k ? 1 : span(go, 0.02, 0.1),
+    };
+  };
+
   /* ---------- the truck: its photograph, standing 30 metres in front of the camera ---------- */
 
   const TRUCK = { deep: 30, x: 2.1, low: 2, metre: 228, foot: 885, middle: 600 };
@@ -244,7 +350,7 @@
   const build = (covered) => {
     const pieces = buildShip(covered);
     const named = ({ kind, skin, j }) => kind === PAINT && j === 10 && skin[0] > 0.48 && skin[0] < 0.595;
-    // at dusk: plates come off in steps beside each cut and are laid on the sand
+    // at dusk: plates come off in steps beside each cut and are stored on the sand
     const edges = CUTS.map((x, k) => pieces.find((piece) => piece.kind === PAINT && piece.cut[0] === -1 && piece.cut[1] === k)?.i ?? 0);
     const lifted = [];
     for (const piece of pieces) {
@@ -252,13 +358,23 @@
       const k = piece.section, row = floor(piece.j / 2);
       const after = k > 0 ? floor((piece.i - edges[k - 1]) / 2) : 99, before = k < edges.length ? floor((edges[k] - 1 - piece.i) / 2) : 99;
       piece.gone = (after < 3.4 - (5 - row) * 1.1 || before < 2 - (5 - row)) && !named(piece);
-      if (piece.gone) lifted.push(piece);
+      piece.block = k === 1 && piece.j >= BLOCK.row && piece.i - edges[0] < BLOCK.wide;
+      if (piece.gone && !piece.block) lifted.push(piece);
+      // a torch goes down behind the block as well
+      if (k === 1 && piece.j >= BLOCK.row && abs(piece.i - edges[0] - BLOCK.wide + 0.5) < 1) piece.cut = [piece.block ? 1 : -1, CUTS.length];
     }
+    // the crane takes one block as a whole
+    const block = pieces.filter((piece) => piece.block), ends = block.filter((piece) => piece.j === BLOCK.row).map((piece) => piece.from);
+    cutAt[CUTS.length] = block.at(-1).to;
+    block.push(...frameBlock([...ends, block.at(-1).to]));
+    pieces.push(...block.filter((piece) => piece.kind === RUST));
+    const middleOf = (i) => (min(...block.map(({ ship }) => ship.p[i])) + max(...block.map(({ ship }) => ship.p[i]))) / 2;
+    BLOCK.hook = [middleOf(0), TOP + BLOCK.slings, middleOf(2)];
     lifted.sort((a, b) => b.j - a.j || a.i - b.i);
     const lying = (yaw) => both(about(Y, yaw), about(X, -PI / 2));
     lifted.forEach((piece, n) => {
       const pile = n % 16, level = floor(n / 16);
-      const x = -16 - pile * 8.2 + spread(0.5), z = -44 - ((pile * 5) % 4) * 4.5;
+      const x = -49 - pile * 6.4 + spread(0.5), z = -44 - ((pile * 5) % 4) * 4.5;
       piece.stack = place([x, 0.3 + level * 0.3, z + spread(0.4)], [1.45, 1.3, 0.16], {
         q: lying(spread(0.16) + 0.1), start: 0.5 + (0.3 * n) / lifted.length, length: 0.2, arc: 0.22 + 0.3 * random(),
       });
@@ -266,7 +382,7 @@
     // by day: the side of the ship follows, row by row, and everything goes onto the trucks
     const side = pieces.filter((piece) => piece.kind === PAINT && !piece.gone && !named(piece) && piece.section > 0 && piece.section < 5 && piece.j > 2);
     side.sort((a, b) => b.j - a.j + (b.section - a.section) * 0.9 + spread(1.2));
-    const load = [...lifted, ...side];
+    const half = floor(side.length * 0.42), load = [...lifted, ...side.slice(0, half), ...block, ...side.slice(half)];
     const TOPS = 130; // so many stay in sight, heaped above the edge of the body
     load.forEach((piece, n) => {
       const visible = n % floor(load.length / TOPS) === 0;
@@ -274,13 +390,13 @@
       const py = visible ? edge + 26 - (hump + 26) * share ** 0.8 : edge + mix(60, 150, random());
       const size = [mix(0.4, 0.62, random()), mix(0.3, 0.46, random()), 0.03].map((c) => c * SCALE * (visible ? mix(0.66, 1, clamp(f * 2)) : 0.6)); // smaller at the tail, so that nothing hangs over
       piece.truck = place(onTruck(px, py, 0.9 + random() * 1.5), size, {
-        q: both(both(about(Z, 0.42 + spread(0.5)), about(Y, spread(0.7))), about(X, -0.9 + spread(0.75))), at: ON, start: 0.2 + 0.5 * share, length: 0.24, arc: 0.12 + 0.16 * random(),
+        q: both(both(about(Z, 0.42 + spread(0.5)), about(Y, spread(0.7))), about(X, -0.9 + spread(0.75))), at: ON, start: piece.block ? 0.47 + 0.14 * random() : 0.2 + 0.5 * share, length: 0.24, arc: 0.12 + 0.16 * random(),
       });
       piece.share = share;
     });
     for (const piece of pieces) {
       const { ship } = piece;
-      const apart = piece.stack ?? { ...ship, p: add(ship.p, [SLIDES[piece.section], 0, 0]), start: 0.6, length: 0.36 };
+      const apart = piece.block ? { ...ship, at: HUNG, start: 0.5, length: 0.04 } : piece.stack ?? { ...ship, p: add(ship.p, [SLIDES[piece.section], 0, 0]), start: 0.6, length: 0.36 };
       const truck = piece.truck ?? { ...apart, start: NEVER };
       let steel = { ...truck, start: NEVER };
       if (piece.truck) {
@@ -379,7 +495,7 @@
 
   /* ---------- the drawing programs ---------- */
 
-  const NEAR = 0.25, FAR = 60, TORCHES = CUTS.length;
+  const NEAR = 0.25, FAR = 60, TORCHES = cutAt.length;
   const common = `#version 300 es
 precision highp float;
 precision highp int;
@@ -442,22 +558,29 @@ uniform float go, grown;
 uniform vec2 heating; // when the heat changes, as shares of the way
 uniform vec4 shot; // the turn of the camera round the beach
 uniform vec3 back, ride;
+uniform vec4 sway; // how the block turns on the hook,
+uniform vec3 pin, hang; // where the hook took it, and how far it has come from there
 vec4 q;
 vec3 size_, from, to;
 float round_, own, e, fly, home_;
-vec3 here(vec3 p, float at) { return at > 1.5 ? p : at > .5 ? p + ride : turn(shot, p) + back; }
+vec3 here(vec3 p, float at) {
+  if (at > .5 && at < 2.5) return at > 1.5 ? p : p + ride;
+  return turn(shot, at > 2.5 ? turn(sway, p - pin) + pin + hang : p) + back;
+}
+vec4 facing(vec4 q, float at) { return at > .5 && at < 2.5 ? q : both(shot, at > 2.5 ? both(sway, q) : q); }
+float whole(float at) { return at < -.5 || at > 2.5 ? 1. : 0.; }
 void whereIs() {
   float t = (go - b3.x) / max(b3.y, .001);
   e = ease(t);
   fly = sin(3.14159 * e) * b3.z;
   from = here(a0.xyz, a3.w) + vec3(0., fly, fly * .35);
   to = here(b0.xyz, b3.w) + vec3(0., fly, fly * .35);
-  vec4 u = a3.w > .5 ? a2 : both(shot, a2), v = b3.w > .5 ? b2 : both(shot, b2);
+  vec4 u = facing(a2, a3.w), v = facing(b2, b3.w);
   q = normalize(mix(u, dot(u, v) < 0. ? -v : v, b3.z > 0. ? ease(e * 1.25) : e));
   size_ = mix(a1.xyz, b1.xyz, e) * vec3(1., grown, grown);
   round_ = mix(a0.w, b0.w, e);
   own = mix(a1.w, b1.w, ease((t - heating.x) / heating.y));
-  home_ = mix(a3.w < -.5 ? 1. : 0., b3.w < -.5 ? 1. : 0., e);
+  home_ = mix(whole(a3.w), whole(b3.w), e);
 }
 vec3 shapeOf() {
   vec3 at = vec3(box.x, mix(box.yz, ring, round_));
@@ -511,7 +634,9 @@ out vec4 result;
 float bands(float x, float w) { return rise(1. - w, 1., abs(fract(x) * 2. - 1.)); }
 void main() {
   int kind = int(about.x + .5);
-  float cover = kind == ${PAINT} || kind == ${WALL} ? rise(.3, .7, texture(mask, skin).r) : 1.;
+  float pictured = kind == ${PAINT} || kind == ${WALL} ? rise(.3, .7, texture(mask, skin).r) : 1.;
+  // a plate that has left the ship is a whole one, even if the photograph shows only a part of it
+  float cover = kind == ${PAINT} ? max(pictured, 1. - home) : pictured;
   if (cover < .02) discard;
   float heat = hot;
   if (cut.x != 0. && cutting > 0. && home > .5) {
@@ -529,7 +654,7 @@ void main() {
   vec3 fire = glow(heat) * rise(.0, .12, heat);
   float shown = frame();
   if (onlyGlow > .5) { result = vec4(fire * rise(.1, .5, heat) * shown, cover); return; }
-  bool outside = kind == ${BAR} || (kind != ${RUST} && local.z > (home > .5 ? -.5 : .99));
+  bool outside = kind == ${BAR} || (kind != ${RUST} && pictured > .5 && local.z > (home > .5 ? -.5 : .99));
   float seed = about.y, direct = max(dot(n, toSun), 0.);
   if (direct > 0.) direct *= lit(at + n * .02, 1.2, .0006);
   vec3 day = mix(vec3(.5, .46, .4), vec3(.78, .84, .92), n.y * .5 + .5) * .62 + vec3(.82, .78, .7) * direct, albedo;
@@ -564,6 +689,75 @@ void main() {
   result = vec4(mix(page, c, shown), cover);
 }`;
 
+  // the crane: each part lies between two points that move with their own part of it
+  const craneLie = `
+layout(location=0) in vec3 box;
+layout(location=1) in vec2 ring;
+layout(location=2) in vec4 a0; layout(location=3) in vec4 a1; layout(location=4) in vec4 a2; layout(location=5) in vec4 a3;
+uniform vec4 turns[5];
+uniform vec3 spots[5];
+uniform float open;
+out vec3 off;
+vec3 pointOf(vec4 p) {
+  int i = int(p.w + .5);
+  if (i == ${LOAD}) p.xz *= open;
+  return turn(turns[i], p.xyz) + spots[i];
+}
+float across;
+vec3 lie(float least) {
+  vec3 from = pointOf(a0), to = pointOf(a1), x = normalize(to - from);
+  vec4 own = turns[int(a0.w + .5)];
+  vec3 up = turn(own, vec3(0., 1., 0.));
+  if (abs(dot(up, x)) > .9) up = turn(own, vec3(1., 0., 0.));
+  vec3 z = normalize(cross(x, up)), y = cross(z, x);
+  vec2 wide = max(a2.xy, least), at = mix(box.yz, ring, a2.z);
+  across = at.x * wide.y + at.y * wide.x;
+  off = x * box.x * length(to - from) * .5 + y * at.x * wide.y + z * at.y * wide.x;
+  return (from + to) * .5 + off;
+}
+`;
+  const craneShadowVertex = `${common}${craneLie}
+uniform mat4 sun;
+void main() { gl_Position = sun * vec4(lie(0.), 1.); }`;
+  const craneVertex = `${common}${craneLie}${project}
+uniform vec4 lens;
+uniform vec2 size;
+out vec3 at;
+out vec2 skin;
+out float thin;
+flat out vec4 tint;
+void main() {
+  // nothing gets thinner than a point of the screen: what should be thinner gets fainter
+  float least = -1.1 * spots[0].z / (lens.x * size.x);
+  at = lie(least);
+  thin = min(a2.x / least, 1.);
+  skin = vec2(box.x * length(pointOf(a1) - pointOf(a0)) * .5, across) / ${SCALE} + a2.w * 60.;
+  tint = a3;
+  gl_Position = through(lens, at);
+}`;
+  const craneFragment = `${common}${framed}${lights}
+in vec3 at, off;
+in vec2 skin;
+in float thin;
+flat in vec4 tint; // colour, and how much of it is a lamp
+uniform vec3 toSun;
+uniform float night, show, onlyGlow;
+out vec4 result;
+void main() {
+  float shown = frame(), cover = thin * show, lamp = tint.w * night * (.72 + .28 * noise(skin * 2.2));
+  if (onlyGlow > .5) { result = vec4(tint.rgb * lamp * shown, cover); return; }
+  vec3 n = normalize(cross(dFdx(off), dFdy(off)));
+  if (dot(n, at) > 0.) n = -n;
+  float direct = max(dot(n, toSun), 0.);
+  if (direct > 0.) direct *= lit(at + n * .02, 1.2, .0006);
+  vec3 day = mix(vec3(.5, .46, .4), vec3(.78, .84, .92), n.y * .5 + .5) * .62 + vec3(.82, .78, .7) * direct;
+  vec3 paint = tint.w > 0. ? vec3(.02, .03, .04) : mix(tint.rgb, vec3(.11, .042, .026), rise(.45, .8, noise(skin * .8)) * .7) * (.75 + .5 * noise(skin * vec2(1., 3.)));
+  vec3 c = paint * day * mix(vec3(1.), vec3(.3, .37, .48), night) + paint * torches(at, n) * 6.;
+  c = mix(pow(c, vec3(1. / 2.2)), vec3(.85, .88, .89), .14 * (1. - night)); // the air before it, by day
+  c = mix(c, min(tint.rgb * 1.25, 1.), lamp);
+  result = vec4(mix(page, c, shown), cover);
+}`;
+
   const screenVertex = `${common}
 out vec2 uv;
 void main() { uv = vec2(gl_VertexID == 1 ? 2. : 0., gl_VertexID == 2 ? 2. : 0.); gl_Position = vec4(uv * 2. - 1., 0., 1.); }`;
@@ -574,7 +768,7 @@ in vec2 uv;
 uniform vec4 lens, shot;
 uniform vec3 back;
 uniform sampler2D photo;
-uniform float night, show;
+uniform float night, show, end;
 out vec4 result;
 void main() {
   vec3 way = vec3((uv * 2. - 1. - lens.yw) / lens.xz, -1.);
@@ -585,6 +779,9 @@ void main() {
   vec3 p = ground ? o + d * far : d;
   vec2 px = vec2(${SHIP.u.toFixed(1)}, ${SHIP.v.toFixed(1)}) + ${SHIP.f.toFixed(1)} * vec2(p.x, -p.y) / max(-p.z, .01);
   vec2 at = vec2((px.x / 3.26087 + 252.) / 1000., (px.y / 3.26087 + 66.) / 550.);
+  // to the right the photograph goes on as its own mirror image, until the way to the mill begins
+  float over = rise(end, end - .12, at.x);
+  at.x = .9 - abs(at.x - .9);
   vec3 c = texture(photo, clamp(at, .002, .998)).rgb;
   float lift = normalize(d).y;
   if (ground) {
@@ -605,7 +802,7 @@ void main() {
     else dusk += vec3(.42, .2, .06) * exp(-abs(lift) * 17.) * rise(-.02, .01, lift);
     c = mix(c, dusk, night);
   }
-  result = vec4(mix(page, c, frame() * show * rise(1.02, .9, at.x)), 1.);
+  result = vec4(mix(page, c, frame() * show * over), 1.);
 }`;
 
   // a photograph as it is: the mill, the bars, the homes
@@ -825,7 +1022,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   /* ---------- set up ---------- */
 
   const SHADOW = 2048;
-  let pics, ship, bars, walls; // the pictures, and the three groups of pieces
+  let pics, ship, bars, walls, crane; // the pictures, the three groups of pieces, and the crane
   let passes, mesh, faces, empty, shadowMap, shadowFrame;
 
   /** Puts a group of pieces into the memory of the graphics chip. `first` is the step of its first place. */
@@ -834,7 +1031,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     const moving = new Float32Array(count * states * 16), fixed = new Float32Array(count * 20);
     pieces.forEach((piece, i) => {
       piece.places.forEach((at, k) => {
-        const own = at.at > 0; // already in the space of the camera
+        const own = at.at === ON || at.at === SEEN; // already in the space of the camera
         moving.set([...(own ? at.p : seen(at.p)), at.round, ...at.s.map((c) => c * (own ? 1 : SCALE)), at.heat, ...(own ? at.q : both(seenTurn, at.q)), at.start, at.length, at.arc, at.at], (k * count + i) * 16);
       });
       const [side = 0, which = 0] = piece.cut ?? [], [u = 0, v = 0, ru = 0, rv = 0, uu = 0, uv = 0, tu = 0, tv = 0] = piece.skin ?? [];
@@ -858,6 +1055,24 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     }
     return { pieces, count, first, array, places };
   };
+  const castCrane = (parts) => {
+    const values = parts.flatMap(({ from, to, wide, high, colour, round_, lamp }) => [from, to].flatMap(([x, y, z, on]) => [x * SCALE, y * SCALE, z * SCALE, on]).concat([wide * SCALE, high * SCALE, round_, random(), ...colour, lamp]));
+    const array = gl.createVertexArray();
+    gl.bindVertexArray(array);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.points);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
+    gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.faces);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(values), gl.STATIC_DRAW);
+    for (let i = 0; i < 6; i++) {
+      gl.enableVertexAttribArray(i);
+      if (i < 2) continue;
+      gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 64, (i - 2) * 16);
+      gl.vertexAttribDivisor(i, 1);
+    }
+    return { count: parts.length, array };
+  };
   /** Chooses the change from step `from` to the next for the following drawings of a group. */
   const choose = ({ count, first, array, places }, from) => {
     gl.bindVertexArray(array);
@@ -876,6 +1091,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     state = 11;
     passes = {
       shadow: program(shadowVertex, shadowFragment), piece: program(pieceVertex, pieceFragment), beach: program(screenVertex, beachFragment),
+      craneShadow: program(craneShadowVertex, shadowFragment), crane: program(craneVertex, craneFragment),
       sheet: program(screenVertex, sheetFragment), truck: program(truckVertex, truckFragment), spark: program(sparkVertex, sparkFragment),
       blur: program(screenVertex, blurFragment), add: program(screenVertex, addFragment),
     };
@@ -919,6 +1135,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     };
     ship = cast(build(covered), 0);
     await breath();
+    crane = castCrane(buildCrane());
     bars = cast(buildBars(), 3);
     walls = cast(buildWalls(), 4);
     await breath();
@@ -1071,19 +1288,20 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     if (k < 2) {
       const resting = k === 0 ? span(go, 0.9, 1) : 1 - span(go, 0, 0.14);
       cutting = k === 0 && go < 0.89 ? 1 - span(go, 0.8, 0.89) : resting;
-      CUTS.forEach((x, i) => {
-        const start = 0.14 + 0.045 * i, down = 1.05 - ((go - start) / 0.36) * 1.1, first = k === 0 && go < 0.89;
-        const at = first ? down : 0.5 + 0.3 * sin(time * 0.23 + i * 2.3), slide = first ? 0 : SLIDES[i + 1];
-        const on = first ? (go > start && down > 0 ? 1 : 0) : resting * (sin(time * 0.9 + i * 1.9) > -0.72 ? 1 : 0);
+      cutAt.forEach((column, i) => {
+        const behind = i === CUTS.length, start = behind ? 0.24 : 0.14 + 0.045 * i, down = 1.05 - ((go - start) / 0.36) * 1.1, first = k === 0 && go < 0.89;
+        const at = first ? down : (behind ? 0.34 : 0.5) + 0.3 * sin(time * 0.23 + i * 2.3), slide = first ? 0 : SLIDES[behind ? 1 : i + 1];
+        const on = first ? (go > start && down > (behind ? (BLOCK.row * HIGH) / TOP : 0) ? 1 : 0) : resting * (sin(time * 0.9 + i * 1.9) > -0.72 ? 1 : 0);
         low.push(first && go < start ? 9 : at);
-        torch.push(...through(shot, seen(add(skinAt(cutAt[i], clamp(at) * TOP), [slide, 0, 0]))), on * (0.85 + 0.15 * sin(time * 31 + i * 5)));
+        torch.push(...through(shot, seen(add(skinAt(column, clamp(at) * TOP), [slide, 0, 0]))), on * (0.85 + 0.15 * sin(time * 31 + i * 5)));
       });
     } else {
       // at the mill the line of steel lights what comes near it
       const on = k === 2 ? 7 * span(go, 0.5, 0.8) : 0;
-      for (const u of [40, 250, 460, 700, 980]) low.push(9) && torch.push(...flat(MILL, u, along(STRAND, u), DEEP - 0.5), on);
+      for (const u of [40, 250, 460, 700, 840, 980]) low.push(9) && torch.push(...flat(MILL, u, along(STRAND, u), DEEP - 0.5), on);
     }
 
+    const { turns, spots, open, sway, hang, show: machine } = craneAt(k, go, time);
     const truck = k === 1 || k === 2 ? truckAt(k, go) : null, ride = (truck?.by ?? [0, 0, 0]).map((c) => c * SCALE);
     const sunView = (() => {
       const centre = through(shot, seen([-150, 8, 0])), z = toSun, x = unit(cross(Y, z)), y = cross(z, x);
@@ -1101,7 +1319,8 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       for (const [name, value] of Object.entries(values)) {
         const where = at[name];
         if (where === undefined) continue;
-        if (name === 'torch' || name === 'source') gl.uniform4fv(where, value);
+        if (['torch', 'source', 'turns'].includes(name)) gl.uniform4fv(where, value);
+        else if (name === 'spots') gl.uniform3fv(where, value);
         else if (name === 'low') gl.uniform1fv(where, value);
         else if (name === 'sun') gl.uniformMatrix4fv(where, false, value);
         else if (value.length) gl[`uniform${value.length}fv`](where, value);
@@ -1111,11 +1330,17 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     };
     const sharp = k < 2 || k === 3 ? 1 : k === 2 ? 1 - span(go, 0, 0.16) + span(go, 0.84, 1) : 1 - span(go, 0, 0.2);
     const screen_ = (w, h, near = 0) => ({ size: [w, h], sides: [edges[0], mix(edges[1], min(edges[1], edges[0] + 0.03), near), 0, 0], ends: [edges[2], edges[3], edges[4], edges[5]], page });
-    const shared = { shade: 0, photo: 1, mask: 2, sun: sunView, torch, low, cutting, shot: shot.q, back: shot.t, ride, go, toSun, night, grown: 1, heating: [0.35, 0.6], shaded: onBeach ? 1 : 0 };
+    const shared = { shade: 0, photo: 1, mask: 2, sun: sunView, torch, low, cutting, shot: shot.q, back: shot.t, ride, go, toSun, night, grown: 1, heating: [0.35, 0.6], shaded: onBeach ? 1 : 0,
+      pin: seen(BLOCK.hook), hang: sub(seen(hang), seen([0, 0, 0])), sway: both(both(seenTurn, sway), [-seenTurn[0], -seenTurn[1], -seenTurn[2], seenTurn[3]]) };
     const pieces = (group, from, pass, values) => {
       choose(group, from);
       use(passes[pass], { ...shared, ...values });
       gl.drawElementsInstanced(gl.TRIANGLES, faces, gl.UNSIGNED_BYTE, 0, group.count);
+    };
+    const drawCrane = (pass, values) => {
+      gl.bindVertexArray(crane.array);
+      use(passes[pass], { ...shared, open, show: machine, turns: turns.flatMap((q) => both(shot.q, both(seenTurn, q))), spots: spots.flatMap((p) => through(shot, seen(p))), ...values });
+      gl.drawElementsInstanced(gl.TRIANGLES, faces, gl.UNSIGNED_BYTE, 0, crane.count);
     };
     const whole = (pass, values) => {
       gl.bindVertexArray(empty);
@@ -1130,6 +1355,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
         bind(1, pics.ship);
         bind(2, pics.shipMask);
         pieces(ship, k, 'piece', { ...look, lensFrom: beachLens, lensRide: lenses[2], lensTo: k === 2 ? millLens : beachLens });
+        if (onBeach && machine > 0) drawCrane('crane', { ...look, lens: beachLens });
       }
       if (k > 2) {
         bind(1, pics.bars);
@@ -1153,7 +1379,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     const sparks = (size_) => {
       const mill = k > 1, count = mill ? (millShow > 0 && lead > 0.5 ? 130 : 0) : cutting > 0 ? 520 : 0;
       if (!count) return;
-      const source = mill ? [[640, 560], [700, 566], [760, 570], [560, 540], [1090, 606], [1140, 606]].flatMap(([u, v]) => [...flat(MILL, u, v, DEEP - 0.4), 0.75 * strand * millShow * (u / 1200 < lead ? 1 : 0)]) : [...torch, 0, 0, 0, 0];
+      const source = mill ? [[640, 560], [700, 566], [760, 570], [560, 540], [1090, 606], [1140, 606]].flatMap(([u, v]) => [...flat(MILL, u, v, DEEP - 0.4), 0.75 * strand * millShow * (u / 1200 < lead ? 1 : 0)]) : torch;
       gl.bindVertexArray(empty);
       use(passes.spark, { ...screen_(...size_), lens: mill ? millLens : beachLens, source, time, flames: mill ? 0 : TORCHES, spread_: mill ? 0.5 : 0.34, fall: mill ? 1.5 : 0.55, big: 0.2 });
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
@@ -1182,6 +1408,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       gl.viewport(0, 0, SHADOW, SHADOW);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       pieces(ship, k, 'shadow', {});
+      if (machine > 0) drawCrane('craneShadow', {});
     }
     bind(0, shadowMap);
 
@@ -1220,7 +1447,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     gl.disable(gl.DEPTH_TEST);
     if (onBeach) {
       bind(1, pics.beach);
-      whole('beach', { ...shared, ...screen_(...full), lens: beachLens, show: k === 2 ? 1 - span(go, 0.5, 0.66) : 1 });
+      whole('beach', { ...shared, ...screen_(...full), lens: beachLens, end: k === 2 ? mix(1.5, 1.02, span(go, 0, 0.16)) : 9, show: k === 2 ? 1 - span(go, 0.5, 0.66) : 1 });
     }
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);

@@ -72,6 +72,11 @@ const part = (tools, p, flip) => {
       ${p.people && html`<ul class="helm">${p.people.map((x) => person(tools, x))}</ul>`}
       ${p.facts && facts(p.facts)}
       ${p.links && html`<ul class="part-links">${p.links.map((x) => link(to, x))}</ul>`}
+      ${p.also && html`<aside class="part-note">
+        <h3>${p.also.title}</h3>
+        <p>${p.also.text}</p>
+        <p>${out(p.also.source.url, p.also.source.label)}</p>
+      </aside>`}
     </div>
   </div>
   ${p.rows && rows(tools, p)}

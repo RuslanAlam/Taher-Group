@@ -17,6 +17,7 @@
  *   wide              true if the picture takes the whole width
  *   facts             short facts under the text
  *   links             [label, page of this site] or { url, label } for another website
+ *   also              a short note of its own at the end: title, text, source
  */
 import { imoList } from './companies.mjs';
 
@@ -47,21 +48,24 @@ export const industries = {
         text: [
           'She was a VLCC, a very large crude carrier: one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year.',
           'In 2019 Mohammed Shahin Alam, the ship’s agent, sold her for almost 25 million US dollars to Mohammad Manjur Alam. The ship stayed in the family: his H.M. yard took her apart.',
-          'In July 2021 H.M. Ship Breaking Industry brought in the EM Vitality, 340 metres long and built in Japan in 1996. With import duty she cost Tk223 crore, about 26 million US dollars. The yard counted her among the ten largest oil carriers in the world, and more than 500 people were at work on her.',
           'On our front page you can watch the Atban become steel, and the steel become homes.',
         ],
         facts: [
           ['Type', 'Very large crude carrier (VLCC)'],
+          ['Former name', 'Watban'],
           ['Built', '1996, Nagasaki, Japan'],
           ['Length', '340 metres'],
           ['Width', '56 metres'],
+          ['Could carry', 'About 300,000 tonnes'],
           ['Sold for', 'Almost 25 million US dollars, 2019'],
           ['Recycled by', 'H.M. Ship Breaking Industry'],
         ],
-        links: [
-          ['Watch: from ship to skyline', '#chain'],
-          { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The EM Vitality in The Business Standard, 15 July 2021' },
-        ],
+        links: [['Watch: from ship to skyline', '#chain']],
+        also: {
+          title: 'A second ship: the EM Vitality',
+          text: 'Two years later, in July 2021, another tanker of the same size came to H.M. Ship Breaking Industry. With import duty she cost Tk223 crore, about 26 million US dollars. The yard counted her among the ten largest oil carriers in the world.',
+          source: { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The Business Standard, 15 July 2021' },
+        },
       },
       {
         id: 'blocks',

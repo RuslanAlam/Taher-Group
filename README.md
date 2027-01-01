@@ -77,11 +77,11 @@ Google, set `searchEngines` to `true` in `source/content/site.mjs` and build onc
 ## How the moving pictures work
 
 * `assets/js/film.js` gives the photographs of the opening depth and movement.
-* `assets/js/chain.js` plays the film "From our ship to our skyline": the Atban is cut into
-  plates, a DAB truck carries them to H.M. Steel, the steel becomes Golden Ispat bar, and the
-  bar becomes Mostafa Hakim Valley. The photographs are laid over a model of about 4,000
-  plates. It runs by itself, can be paused, follows scrolling, and each of its six steps can
-  be opened by its name.
+* `assets/js/chain.js` plays the film "From our ship to our skyline": torches cut the Atban
+  into parts, a crane lifts a block off her, a DAB truck carries the plates to H.M. Steel, the
+  steel becomes Golden Ispat bar, and the bar becomes Mostafa Hakim Valley. The photographs
+  are laid over a model of about 4,000 plates. It runs by itself, can be paused, follows
+  scrolling, and each of its six steps can be opened by its name.
 * `assets/js/bar.js` rolls the glowing steel bar on Our Story: the years stand in the steel and
   cool down one after the other while the page is scrolled. Without it a line leads through
   the years.

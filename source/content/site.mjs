@@ -131,7 +131,7 @@ export const officialSites = [
     url: 'https://mostafahakim.com/',
     domain: 'mostafahakim.com',
     logo: 'logo-mostafa-hakim',
-    text: 'Our related family enterprise: its concerns, property projects and social work.',
+    text: 'The second group of our family: its companies, property projects and social work.',
     page: null,
   },
 ];

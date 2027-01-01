@@ -67,7 +67,7 @@ export const history = [
   {
     year: '2021',
     title: 'H.M. Steel',
-    text: 'H.M. Steel & Industry begins production at Juldha, Karnaphuli, in March. In July the EM Vitality, a tanker 340 metres long, reaches H.M. Ship Breaking Industry for recycling. In August the foundation opens a 50-bed Covid-19 isolation centre at Mostafa-Hakim College in North Kattali.',
+    text: 'H.M. Steel & Industry begins production at Juldha, Karnaphuli, in March. In July a second tanker of the Atban’s size, the EM Vitality, reaches H.M. Ship Breaking Industry for recycling. In August the foundation opens a 50-bed Covid-19 isolation centre at Mostafa-Hakim College in North Kattali.',
     link: { path: 'industries/hm-steel/', label: 'H.M. Steel' },
     photo: 'mill-hall',
     alt: 'Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar',

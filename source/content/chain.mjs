@@ -21,7 +21,7 @@ export const chain = [
     text: 'The yard cuts her down with machines and heavy equipment. Cranes gather the parts, and they are stored until they are loaded.',
     link: { path: 'industries/ship-recycling/#blocks', label: 'See it block by block' },
     photo: 'chain-yard',
-    alt: 'The Atban at dusk, cut into sections, with torches glowing at the cuts and plates lying on the sand',
+    alt: 'The Atban at dusk, cut into sections: a crane holds a block of her hull in the air, torches glow at the cuts, and plates are stacked on the sand',
     night: true,
   },
   {
@@ -31,7 +31,7 @@ export const chain = [
     text: 'DAB is our own carrier, with more than 200 trucks. They take the parts from the yard to the steel mills.',
     link: { path: 'industries/gas-logistics/#logistics', label: 'DAB logistics' },
     photo: 'chain-truck',
-    alt: 'A yellow DAB truck loaded with steel plates, in front of the half dismantled ship',
+    alt: 'A yellow DAB truck loaded with steel plates, in front of the half dismantled ship and a crane',
   },
   {
     id: 'steel',

@@ -986,6 +986,8 @@ html:not(.js) .sizes-form { display: none; }
 .part-facts dd { font-weight: 560; }
 .part-links { display: grid; gap: 0.35rem; justify-items: start; margin-top: 1.5rem; }
 .part-links a { display: inline-block; padding-block: 0.55rem; }
+.part-note { display: grid; gap: 0.6rem; margin-top: 2.25rem; padding: 1.35rem 1.35rem 1.1rem; background: var(--sheet); clip-path: var(--plate); }
+.part-note a { display: inline-block; padding-block: 0.55rem; }
 .part-cutout img { width: min(72%, 24rem); margin-inline: auto; }
 .part-cutout.several { display: grid; gap: 1.5rem; }
 .part-cutout.several img { width: min(100%, 38rem); }
@@ -1030,6 +1032,7 @@ html:not(.js) .sizes-form { display: none; }
   .helm img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
   .part.cutout-part { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
   .text-part .part-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .part-note { padding: 1.9rem 2rem 1.5rem; }
 }
 
 .firms { display: grid; gap: 2rem; }

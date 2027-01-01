@@ -59,7 +59,7 @@ export const sectors = [
         id: 'hm-ship-breaking',
         name: 'H.M. Ship Breaking Industry Limited',
         also: ['H. M Ship Breaking Industries Ltd.', 'HM Ship Breaking'],
-        text: 'Ship recycling. The tanker Atban came here in 2019, and the EM Vitality in 2021.',
+        text: 'Ship recycling. The Atban, a tanker 340 metres long, was taken apart here.',
         place: null,
         site: null,
         listed: hmSister,

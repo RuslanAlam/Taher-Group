@@ -96,11 +96,10 @@ export const story = ({ to, pic, plate, figure }) => ({
 
 <section class="band navy">
   <div class="wrap names-band">
-    <h2>Three names, one family</h2>
+    <h2>Two groups, one family</h2>
     <dl class="names-list">
-      <div><dt>Taher Group</dt><dd>The family enterprise that this website presents.</dd></div>
-      <div><dt>Mostafa-Hakim Group</dt><dd>Our related family enterprise. Many of the companies on this site also carry its name.</dd></div>
-      <div><dt>Taher &amp; Company Limited</dt><dd>One company: the ship recycling yard at Sitalpur, Sitakunda.</dd></div>
+      <div><dt>Taher Group</dt><dd>Our leading group, and the one this website presents.</dd></div>
+      <div><dt>Mostafa-Hakim Group</dt><dd>The second group of the same family. Many of the companies on this site carry its name.</dd></div>
     </dl>
   </div>
 </section>`,
