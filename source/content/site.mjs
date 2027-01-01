@@ -45,7 +45,7 @@ export const tabs = [
     label: 'Industries',
     title: 'Industries',
     parts: [
-      { name: 'From our ship to our skyline', path: '#chain', text: 'Watch how our companies work together', photo: 'model-city', menu: false, lead: true },
+      { name: 'From our ship to our skyline', path: '#chain', text: 'Watch how our companies work together', photo: 'chain-truck', menu: false, lead: true },
       { name: 'Ship recycling', path: 'industries/ship-recycling/', text: 'Taher & Company, H.M. Shipping Lines, H.M. Ship Breaking', photo: 'cut-atban' },
       { name: 'Gas and logistics', path: 'industries/gas-logistics/', text: 'Golden Oxygen, H.M. Oxygen, DAB', photo: 'cut-truck' },
       { name: 'Steel', path: 'industries/steel/', text: 'H.M. Steel, Golden Ispat, Golden Iron Works', photo: 'cut-golden-ispat' },

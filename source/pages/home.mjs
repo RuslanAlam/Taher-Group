@@ -40,6 +40,7 @@ const opening = ({ to }) => {
   <div class="film-text">
     <h1 id="hello"><span>A legacy of</span> <span>enterprise</span> <span>and service</span></h1>
     <p class="large">Rooted in Chattogram, Bangladesh, since 1960.</p>
+    <p><a class="button watch" href="#chain">Watch: from ship to skyline</a></p>
   </div>
   <ol class="film-scenes" aria-label="Places in the pictures">
     ${film.map((scene, i) => html`<li${!i && html` class="on"`}><a href="${to(scene.path)}" data-scene="${sceneData(scene, to)}">${scene.place}</a></li>`)}
@@ -55,34 +56,38 @@ export const home = (tools) => {
     scripts: ['film', 'chain', 'bar'],
     body: html`${opening(tools)}
 
+<section class="chain" id="chain" data-chain aria-labelledby="chain-title">
+  <div class="chain-stage">
+    <div class="chain-head">
+      <div>
+        <h2 id="chain-title">From our ship to our skyline</h2>
+        <p>Our vertical integration, step by step<span>: what one company makes, the next one works with</span>.</p>
+      </div>
+      <nav class="chain-nav" aria-label="From our ship to our skyline: the six steps">
+        <ol>
+          ${chain.map((step) => html`<li><a href="#step-${step.id}">${step.name}</a></li>`)}
+        </ol>
+      </nav>
+    </div>
+    <ol class="chain-steps">
+      ${chain.map((step) => html`
+      <li class="chain-step${step.night && ' navy'}" id="step-${step.id}">
+        <div class="chain-still">${pic(step.photo, step.alt, { sizes: '(min-width: 60rem) 60vw, 100vw' })}</div>
+        <div class="chain-text">
+          <h3>${step.title}</h3>
+          <p>${step.text}</p>
+          <p class="chain-more"><a class="link" href="${to(step.link.path)}">${step.link.label}</a></p>
+        </div>
+      </li>`)}
+    </ol>
+  </div>
+</section>
+
 <section class="band wrap about">
   <h2>A family business from Chattogram</h2>
   <div>
     <p class="huge" data-words>Our family enterprise brings together industrial businesses and long-standing community initiatives. The late Abdul Hakim began it as a construction firm. His sons took it into ships and steel.</p>
     <p><a class="button" href="${to('story/')}">Our story</a></p>
-  </div>
-</section>
-
-<section class="chain" id="chain" data-chain aria-labelledby="chain-title">
-  <div class="chain-stage">
-    <div class="chain-head">
-      <h2 id="chain-title">From our ship to our skyline</h2>
-      <p class="chain-bar" aria-hidden="true">${chain.map(() => html`<i></i>`)}</p>
-    </div>
-    <ol class="chain-steps">
-      ${chain.map((step) => html`
-      <li class="chain-step${step.night && ' navy'}">
-        <div class="chain-still">${pic(step.photo, step.alt, { sizes: '(min-width: 60rem) 60vw, 100vw' })}</div>
-        <div class="chain-text">
-          <h3>${step.title}</h3>
-          <p>${step.text}</p>
-          <div class="chain-more">
-            <p><a class="link" href="${to(step.link.path)}">${step.link.label}</a></p>
-            ${step.real && html`<figure>${pic(step.real[0], step.real[1], { sizes: '15rem' })}<figcaption>${step.real[2]}</figcaption></figure>`}
-          </div>
-        </div>
-      </li>`)}
-    </ol>
   </div>
 </section>
 

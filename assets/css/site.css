@@ -184,6 +184,8 @@ h4 > a { display: inline-block; padding-block: 0.62em; margin-block: -0.62em; }
 }
 .button:hover { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.6rem), calc(100% - 1.6rem) 100%, 0 100%); }
 .button:focus-visible { clip-path: none; }
+.button.watch { gap: 0.6em; }
+.button.watch::before { content: ""; width: 0.62em; height: 0.74em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .button.line { background: none; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); clip-path: none; }
 .button.line:hover { box-shadow: inset 0 0 0 3px var(--fg); }
 .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: none; }
@@ -428,6 +430,7 @@ header.top { position: sticky; z-index: 30; top: 0; transition: transform 0.35s 
   color: var(--paper);
   overflow: hidden;
   --fg: var(--paper);
+  --bg: var(--navy);
 }
 .film-stage { overflow: hidden; }
 .film-stage img,
@@ -480,6 +483,7 @@ header.top { position: sticky; z-index: 30; top: 0; transition: transform 0.35s 
   .film-text { grid-area: 1 / 1; margin: 0; padding-top: 1rem; }
   .film-text h1 { font-size: clamp(2rem, 4.6vw, 2.5rem); }
   .film-text p { margin-top: 0.5rem; font-size: 1.0625rem; }
+  .film-text p:has(.watch) { display: none; } /* no room, and the film follows right below */
   .film-controls { grid-area: 2 / 1; }
   .film-scenes { grid-area: 3 / 1; align-content: start; }
 }
@@ -537,65 +541,82 @@ header.top { position: sticky; z-index: 30; top: 0; transition: transform 0.35s 
 /* ---------- from ship to skyline ---------- */
 
 .chain { --night: 0; position: relative; background: var(--paper); }
-.chain-head { padding: var(--band) var(--gut) 0; }
-.chain-bar { display: none; }
+.chain-head { padding: var(--band) var(--gut) 1.5rem; }
+.chain-head p { max-width: 32rem; margin: 0.6rem 0 0; }
+.chain-nav { margin-top: 1.25rem; }
+.chain-nav ol { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+.chain-nav li { flex: 1 1 auto; }
+.chain-nav a { position: relative; display: block; min-height: 2.75rem; padding-top: 0.6rem; color: inherit; font-weight: 560; letter-spacing: -0.01em; text-decoration: none; }
+.chain-nav a::before, .chain-nav a::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: currentColor; }
+.chain-nav a::before { opacity: 0.3; }
+.chain-nav a::after { transform: scaleX(var(--done, 0)); transform-origin: left; }
+@media (hover: hover) { .chain-nav a:hover::before { opacity: 0.65; } }
 .chain-step { display: grid; align-items: center; background: var(--bg); color: var(--fg); }
-.chain-text { padding: 0 var(--gut) var(--band); }
+.chain-text { padding: 1.4rem var(--gut) var(--band); }
 .chain-text h3 { font-size: clamp(1.75rem, 1.3rem + 1.9vw, 3.1rem); line-height: 1.05; letter-spacing: -0.024em; }
 .chain-text p { max-width: 27rem; margin-top: 0.9rem; margin-bottom: 0; }
 @media (min-width: 60rem) {
   .chain-step { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .chain-text { padding-block: 3rem; }
-  .chain-more img { aspect-ratio: 2 / 1; object-fit: cover; }
-}
-.chain-more { margin-top: 0.9rem; }
-.chain-more p { margin-top: 0; }
-.chain-more figure { margin-top: 1.25rem; }
-.chain-more img { width: 15rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 0 100%); }
-.chain-more figcaption { margin-top: 0.4rem; color: var(--soft); font-size: 1rem; }
-@media (max-width: 59.99rem) { /* beside the link, so that it takes no height from the ship */
-  .live .chain-more { display: flex; gap: 1rem; max-width: 27rem; align-items: flex-end; justify-content: space-between; }
-  .live .chain-more figure { margin-top: 0; }
-  .live .chain-more img { width: 8.5rem; }
-  .live .chain-more figcaption { display: none; }
 }
 .chain.live {
-  height: 680vh;
-  height: 680svh;
+  height: 420vh;
+  height: 420svh;
+  overflow-anchor: none;
+  scroll-margin-top: -5.6rem; /* links lead to where the picture fills the screen */
   background: rgb(calc(245 - 227 * var(--night)) calc(243 - 204 * var(--night)) calc(236 - 172 * var(--night)));
-  color: rgb(calc(18 + 227 * var(--night)) calc(39 + 204 * var(--night)) calc(64 + 172 * var(--night)));
-  --fg: currentColor;
+  color: var(--navy);
 }
-.live .chain-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; touch-action: pan-y; cursor: grab; }
-.live .chain-stage:active { cursor: grabbing; }
+.chain.dark { color: var(--paper); }
+.live .chain-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .chain canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.live .chain-still { display: none; }
-.live .chain-head { position: absolute; z-index: 2; inset: 0 var(--gut) auto; padding: 1.35rem 0 0; transition: transform 0.35s var(--ease); }
+.live .chain-head { position: absolute; z-index: 2; inset: 0 0 auto; padding: 1rem var(--gut) 0; transition: transform 0.35s var(--ease); }
 html:not(.away) .live .chain-head { transform: translateY(var(--bar)); }
-.live .chain-head h2 { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem); letter-spacing: -0.02em; }
-.live .chain-bar { display: flex; gap: 0.3rem; max-width: 22rem; margin-top: 0.85rem; }
-.chain-bar i { position: relative; flex: 1; height: 3px; overflow: hidden; background: rgb(128 138 150 / 0.4); }
-.chain-bar i::after { content: ""; position: absolute; inset: 0; background: currentColor; transform: translateX(calc((clamp(0, var(--part, 0) * 5 - var(--n), 1) - 1) * 101%)); }
-.chain-bar i:nth-child(1) { --n: 0; }
-.chain-bar i:nth-child(2) { --n: 1; }
-.chain-bar i:nth-child(3) { --n: 2; }
-.chain-bar i:nth-child(4) { --n: 3; }
-.chain-bar i:nth-child(5) { --n: 4; }
-.live .chain-step { position: absolute; display: block; left: 0; right: 0; bottom: 0; background: none; color: inherit; opacity: 0; }
-.live .chain-step:not(.on) { pointer-events: none; }
-.live .chain-text { padding: 0 var(--gut) calc(var(--under) + 1.75rem); }
-.live .chain-text p { font-size: 1.0625rem; line-height: 1.5; }
+.live .chain-head h2 { font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.65rem); letter-spacing: -0.02em; }
+.live .chain-head p { max-width: 42rem; margin-top: 0.25rem; font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+@media (max-height: 45rem) and (max-width: 59.99rem) { .live .chain-head p span { display: none; } }
+.live .chain-nav { margin-top: 0.75rem; }
+.live .chain-step { position: absolute; display: block; left: 0; right: 0; bottom: 0; background: none; color: inherit; }
+.live .chain-text { padding: 0 var(--gut) calc(var(--under) + 1rem); opacity: 0; transform: translateY(0.6rem); transition: opacity 0.3s, transform 0.5s var(--ease); }
+.live .on .chain-text { opacity: 1; transform: none; transition-delay: 0.15s; }
+.live .chain-step { pointer-events: none; }
+.live .on .chain-text { pointer-events: auto; }
+/* its buttons stand still on the screen: nothing has to scroll when the keyboard gets to them */
+html.away.filled { scroll-padding-top: 1rem; }
+.live .chain-stage :is(a, button) { scroll-margin-bottom: -1rem; }
+.live .chain-text h3 { font-size: clamp(1.5rem, 1.2rem + 1.7vw, 3.1rem); }
+.live .chain-text p { margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.45; }
+.live .chain-text .chain-more { display: flex; align-items: center; min-height: 2.75rem; margin-top: 0.2rem; }
+.live .chain-still { display: none; }
+/* until the film is there, and while it comes: the photograph, with the soft edges of the film */
+.live .chain-step:first-child .chain-still { position: absolute; display: block; inset: auto 0 calc(100% + 1rem); -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+.live.ready .chain-step:first-child .chain-still { animation: chain-leave 0.6s both; }
+@keyframes chain-leave { to { opacity: 0; visibility: hidden; } }
+.live.turning canvas,
+.live.turning .chain-text { opacity: 0; }
+.live canvas { transition: opacity 0.2s; }
+.chain-play { position: absolute; z-index: 2; right: calc(var(--gut) - 0.5rem); bottom: calc(var(--under) + 1rem); display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; padding: 0 0.5rem; background: none; border: 0; color: inherit; font: inherit; font-weight: 560; cursor: pointer; }
+.chain-play svg { width: 0.85em; height: 0.85em; fill: currentColor; }
 @media (min-aspect-ratio: 1/1) {
+  .live .chain-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(28.5rem, 3fr); gap: 2.5rem; padding-top: 1.5rem; }
+  .live .chain-head > div { max-width: 24rem; }
+  .live .chain-nav { margin: 0.3rem 7.5rem 0 0; }
   .live .chain-step { top: 0; right: auto; display: flex; align-items: center; width: 40%; }
   .live .chain-text { padding-bottom: 0; }
-  .live .chain-text p { font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3rem); }
+  .live .chain-text p { margin-top: 0.8rem; font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3rem); line-height: 1.5; }
+  .live .chain-step:first-child .chain-still { inset: 50% -150% auto 102%; transform: translateY(-50%); -webkit-mask: linear-gradient(transparent, #000 16%, #000 84%, transparent), linear-gradient(90deg, transparent, #000 16%); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 16%, #000 84%, transparent) intersect, linear-gradient(90deg, transparent, #000 16%); }
+  .chain-play { top: 1.5rem; bottom: auto; transition: transform 0.35s var(--ease); }
+  html:not(.away) .chain-play { transform: translateY(var(--bar)); }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 32rem) {
+  .live .chain-head { grid-template-columns: minmax(0, 1fr) minmax(27rem, 1.5fr); gap: 1.25rem; padding-top: 0.5rem; }
   .live .chain-head h2 { font-size: 1.0625rem; }
-  .live .chain-bar { margin-top: 0.5rem; }
-  .live .chain-step { align-items: flex-start; width: 46%; padding-top: 4.25rem; }
+  .live .chain-head p { display: none; }
+  .live .chain-step { align-items: flex-start; width: 46%; padding-top: 4rem; }
+  .live .chain-step:first-child .chain-still { inset: 3.4rem -117% auto 110%; transform: none; }
   .live .chain-text h3 { font-size: 1.35rem; }
   .live .chain-text p { margin-top: 0.4rem; font-size: 1rem; line-height: 1.4; }
+  .chain-play { top: 0.5rem; }
 }
 
 /* ---------- front page: industries, a stack of plates ---------- */

@@ -55,7 +55,7 @@ export const industries = {
           ['Sold for', 'Almost 25 million US dollars, 2019'],
           ['Recycled by', 'H.M. Ship Breaking Industry'],
         ],
-        links: [['From our ship to our skyline', '#chain']],
+        links: [['Watch: from ship to skyline', '#chain']],
       },
       {
         id: 'yard',

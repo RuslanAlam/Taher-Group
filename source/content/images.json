@@ -24,11 +24,6 @@
  {"name": "view-golden-oxygen", "w": 2000, "h": 1020, "widths": [2000, 1400, 900, 560]},
  {"name": "view-cylinders", "w": 1200, "h": 1513, "widths": [1200, 800, 480]},
  {"name": "view-valley", "w": 2000, "h": 1592, "widths": [2000, 1400, 900, 560]},
- {"name": "model-ship", "w": 1500, "h": 1000, "widths": [1500, 900, 560]},
- {"name": "model-cut", "w": 1500, "h": 1000, "widths": [1500, 900, 560]},
- {"name": "model-cast", "w": 1500, "h": 1000, "widths": [1500, 900, 560]},
- {"name": "model-bars", "w": 1500, "h": 1000, "widths": [1500, 900, 560]},
- {"name": "model-city", "w": 1500, "h": 1000, "widths": [1500, 900, 560]},
  {"name": "director-didarul-alam", "w": 353, "h": 441, "widths": [353]},
  {"name": "director-nizamul-alam", "w": 354, "h": 442, "widths": [354]},
  {"name": "director-shahin-alam", "w": 353, "h": 441, "widths": [353]},
@@ -53,5 +48,8 @@
  {"name": "cut-golden-ispat", "w": 1200, "h": 900, "widths": [1200, 800, 480], "credit": ["Google Street View", "Golden Ispat"]},
  {"name": "cut-cement-bricks", "w": 1200, "h": 900, "widths": [1200, 800, 480]},
  {"name": "cut-home", "w": 1200, "h": 900, "widths": [1200, 800, 480], "credit": ["Google Street View", "the white apartment building"]},
- {"name": "cut-trailer", "w": 800, "h": 600, "widths": [800, 480], "credit": ["NeonVids", "the DAB trucks"]}
+ {"name": "cut-trailer", "w": 800, "h": 600, "widths": [800, 480], "credit": ["NeonVids", "the DAB trucks"]},
+ {"name": "valley", "w": 2000, "h": 1601, "widths": [2000, 1400, 900, 560], "credit": ["Google Street View", "Mostafa Hakim Valley"]},
+ {"name": "chain-yard", "w": 1600, "h": 1000, "widths": [1600, 1000, 600]},
+ {"name": "chain-truck", "w": 1600, "h": 1200, "widths": [1600, 1000, 600]}
 ]

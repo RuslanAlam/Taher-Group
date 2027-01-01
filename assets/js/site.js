@@ -155,9 +155,12 @@
     if (stack) {
       let width;
       const level = () => {
+        const { bottom } = stack.getBoundingClientRect();
         stack.classList.remove('level');
         stack.style.setProperty('--h', `${Math.max(...[...stack.children].map((plate) => Math.ceil(plate.getBoundingClientRect().height)))}px`);
         stack.classList.add('level');
+        // a reader who is further down the page stays there
+        if (bottom < 0) scrollBy({ top: stack.getBoundingClientRect().bottom - bottom, behavior: 'instant' });
       };
       new ResizeObserver(() => {
         if (width === stack.clientWidth) return;

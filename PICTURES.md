@@ -21,6 +21,12 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 | `cement-bag` | A bag of Mostafa-Hakim cement, cut out of an advertisement |
 | `college` | Al-Haj Mostafa Hakim Degree College, North Kattali |
 
+## From Google Street View
+
+| Picture | Shows |
+| --- | --- |
+| `valley` | Mostafa Hakim Valley, seen from the railway line. Poles, wires and litter were taken out. The site names Google Street View at the foot of each page that shows it, until a photograph taken by the family takes its place |
+
 ## From the companies' websites
 
 | Picture | Shows | Published at |
@@ -63,7 +69,8 @@ new picture under the same name, and take `credit` out of its line in
 | --- | --- |
 | `view-golden-ispat`, `view-golden-oxygen`, `view-iron-works`, `view-cylinders`, `view-valley` | 3D views, not photographs. They follow photographs of the places, tidied up; Golden Iron Works is drawn as a two-storey brick factory. Each page with such a view says so |
 | `film/…` | The opening: six of the photographs above, as `…-wide` for laptops and whole for phones. Round the Atban, the sky and the sand were continued to fill a laptop's screen. The files called `…-map` say how near each part of a picture is; the movement is added on the screen |
-| `model-…` | Still pictures of the ship that becomes a city: a drawing. The ship follows the Atban, the two blue-grey towers follow Mostafa Hakim Valley, the rest is no real place |
+| `chain/…` | What the film "From our ship to our skyline" is made of, all cut from real photographs: the Atban and the beach, the rolling line of H.M. Steel (from `rolling-line`), the Golden Ispat bars (from `golden-ispat-bars`), and Mostafa Hakim Valley with its plot (from `valley`; the plot without the building was painted in). The DAB truck is `cut-truck`. The steel frames inside the hull and the building are drawn |
+| `chain-yard`, `chain-truck` | Two still pictures from that film: the Atban being cut, and a DAB truck loaded with her plates. They are composed from photographs, they are not photographs of the real work |
 | `bar-…` | Still pictures of the drawn steel bar |
 | `mark-hkc`, `mark-irs`, `mark-classnk` | Round symbols for the authorised yards on the Sustainability page. They name the scheme or the society and are **not** the official marks. When the certificates or the official mark files are at hand, those can take their place, within the rules of each society |
 | `share` | The H.M. Steel mill and the logo, for shared links |

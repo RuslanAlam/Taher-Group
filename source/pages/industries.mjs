@@ -41,7 +41,8 @@ ${opening({
 <section class="navy way-band" aria-labelledby="way-title">
   <div class="wrap way-head">
     <h2 id="way-title">From our ship to our skyline</h2>
-    <p class="large">One company’s work is the next one’s raw material. Choose a step to see it.</p>
+    <p class="large">One company’s work is the next one’s raw material. Choose a step to see it, or watch the whole way as a film.</p>
+    <p><a class="button watch" href="${to('#chain')}">Watch the film</a></p>
   </div>
   <div class="wrap">${waySteps(tools)}</div>
 </section>

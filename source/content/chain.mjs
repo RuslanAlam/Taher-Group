@@ -1,46 +1,65 @@
 /**
- * The five steps of "From our ship to our skyline" on the front page.
- * photo   a still picture of the 3D model, for readers without 3D graphics
- * real    a photograph of the same thing, shown small beside the words
+ * The six steps of "From our ship to our skyline" on the front page: how one company's work
+ * becomes the raw material of the next (vertical integration).
+ * name    the short name on the button
+ * photo   a still picture for readers without 3D graphics
  */
 export const chain = [
   {
-    title: 'Our ship: the Atban',
-    text: 'A very large crude carrier, 340 metres long. She carried oil for more than twenty years. In 2019 she came to Chattogram, and our H.M. yard recycled her.',
+    id: 'ship',
+    name: 'Ship',
+    title: 'Our ship, the Atban',
+    text: 'Our example: a very large crude carrier, 340 metres long. In 2019 she came to Chattogram, and our H.M. yard recycled her.',
     link: { path: 'industries/ship-recycling/', label: 'Ship recycling' },
-    photo: 'model-ship',
-    alt: 'Drawing of the tanker Atban built up from several thousand steel plates: deep blue above, pale grey below, her name at the bow',
-    real: ['atban', 'The Atban on the beach', 'The Atban'],
+    photo: 'atban',
+    alt: 'The bow of the tanker Atban on the beach, with a deep blue band above a pale grey hull and two anchor chains',
   },
   {
+    id: 'yard',
+    name: 'Yard',
     title: 'Our yard takes her apart',
     text: 'Torches fed with oxygen cut the hull into sections, and the sections into plates. Golden Oxygen makes oxygen for cutting metal.',
-    link: { path: 'industries/gas-logistics/', label: 'Gas and logistics' },
-    photo: 'model-cut',
-    alt: 'Drawing of the same ship cut into sections, with glowing edges and stacks of plate beside it',
+    link: { path: 'industries/gas-logistics/#oxygen', label: 'Golden Oxygen' },
+    photo: 'chain-yard',
+    alt: 'The Atban at dusk, cut into sections, with torches glowing at the cuts and plates lying on the sand',
     night: true,
   },
   {
-    title: 'Our mills melt the steel',
-    text: 'H.M. Steel melts steel in induction furnaces and casts it into billets. Salvaged iron goes to H.M. Steel and Golden Ispat, a group director said in 2021.',
+    id: 'trucks',
+    name: 'Trucks',
+    title: 'DAB carries the steel',
+    text: 'DAB is our own carrier, with more than 200 trucks. They take the plates from the beach to the mills.',
+    link: { path: 'industries/gas-logistics/#logistics', label: 'DAB logistics' },
+    photo: 'chain-truck',
+    alt: 'A yellow DAB truck loaded with plates from the Atban, her name on top, in front of the half dismantled ship',
+  },
+  {
+    id: 'steel',
+    name: 'Steel',
+    title: 'H.M. Steel melts it',
+    text: 'Induction furnaces melt the steel, and it is cast into billets: long blocks that are ready for rolling.',
     link: { path: 'industries/steel/', label: 'Our steel mills' },
-    photo: 'model-cast',
-    alt: 'Drawing of glowing steel that runs down from a caster and cools into billets',
+    photo: 'rolling-line',
+    alt: 'A glowing line of steel runs between the blue and green machines of the mill, with sparks below it',
     night: true,
   },
   {
-    title: 'Rolled into bar',
-    text: 'Billets go in, ribbed bar comes out. Golden Ispat rolls it straight after casting, while the steel is still hot, in sizes from 8 to 32 millimetres.',
+    id: 'bars',
+    name: 'Bars',
+    title: 'Golden Ispat rolls it into bar',
+    text: 'Billets go in, ribbed bar comes out, with the name rolled into the steel. The sizes run from 8 to 32 millimetres.',
     link: { path: 'products/#bar', label: 'Reinforcing bar' },
-    photo: 'model-bars',
-    alt: 'Drawing of a stack of ribbed steel bars, still glowing at one end',
+    photo: 'golden-ispat-bars',
+    alt: 'Ribbed steel bars side by side, one with the words Golden Ispat B400DWR G60 12 rolled into it',
     night: true,
   },
   {
-    title: 'Built into our homes',
-    text: 'With cement and bricks, bar becomes homes. The two blue-grey towers are Mostafa Hakim Valley at Bagan Bari, by Mostafa-Hakim Housing.',
+    id: 'homes',
+    name: 'Homes',
+    title: 'It is built into our homes',
+    text: 'With cement and bricks, the bar becomes a building. This one is Mostafa Hakim Valley, by Mostafa-Hakim Housing.',
     link: { path: 'industries/mostafa-hakim-housing/', label: 'Mostafa-Hakim Housing' },
-    photo: 'model-city',
-    alt: 'Drawing of a city: the two towers of Mostafa Hakim Valley in the middle, other towers, brick houses, a school and a bridge around them',
+    photo: 'valley',
+    alt: 'Mostafa Hakim Valley: a long blue-grey apartment building of ten floors with yellow stair towers, behind trees and a railway line',
   },
 ];

@@ -18,7 +18,7 @@ node source/build.mjs
 | To change | Open |
 | --- | --- |
 | Pictures and place names of the opening | `source/content/film.mjs` |
-| The five steps from ship to skyline | `source/content/chain.mjs` |
+| The words of the film "From our ship to our skyline" | `source/content/chain.mjs` |
 | History on Our Story | `source/content/history.mjs` |
 | Vision and purpose | `source/content/purpose.mjs` |
 | Chairman, directors and boards | `source/content/leadership.mjs` |
@@ -77,7 +77,11 @@ Google, set `searchEngines` to `true` in `source/content/site.mjs` and build onc
 ## How the moving pictures work
 
 * `assets/js/film.js` gives the photographs of the opening depth and movement.
-* `assets/js/chain.js` draws the ship that becomes a city, from 4,600 pieces of steel.
+* `assets/js/chain.js` plays the film "From our ship to our skyline": the Atban is cut into
+  plates, a DAB truck carries them to H.M. Steel, the steel becomes Golden Ispat bar, and the
+  bar becomes Mostafa Hakim Valley. The photographs are laid over a model of about 4,000
+  plates. It runs by itself, can be paused, follows scrolling, and each of its six steps can
+  be opened by its name.
 * `assets/js/bar.js` draws the steel bar on Our Story, Products and the front page.
 
 They are drawn live on the visitor's own phone or computer, without any outside library.

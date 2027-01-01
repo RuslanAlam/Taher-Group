@@ -204,8 +204,8 @@ void main() {
     const wake = () => {
       if (!frame && seen && !document.hidden) frame = requestAnimationFrame(loop);
     };
-    new IntersectionObserver(([entry]) => {
-      seen = entry.isIntersecting;
+    new IntersectionObserver((entries) => {
+      seen = entries.at(-1).isIntersecting;
       last = 0;
       wake();
     }, { rootMargin: '10% 0px' }).observe(element);
@@ -215,8 +215,8 @@ void main() {
   /** Waits until the element is a screen away or nearer. */
   const near = (element) =>
     new Promise((go) => {
-      const watch = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
+      const watch = new IntersectionObserver((entries) => {
+        if (!entries.at(-1).isIntersecting) return;
         watch.disconnect();
         go();
       }, { rootMargin: '100% 0px' });

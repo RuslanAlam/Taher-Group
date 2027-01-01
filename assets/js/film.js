@@ -465,8 +465,8 @@ void main() {
       },
       plain,
     });
-  new IntersectionObserver(([entry]) => {
-    seen = entry.isIntersecting;
+  new IntersectionObserver((entries) => {
+    seen = entries.at(-1).isIntersecting;
     last = 0;
     wake();
   }).observe(film);
