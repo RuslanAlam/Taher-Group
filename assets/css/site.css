@@ -29,6 +29,7 @@
 :root {
   --navy: #122740;
   --deep: #0d1d31;
+  --steel: linear-gradient(90deg, #5d6f86, #75859a 72%, #a8432a 86%, #f2822e 95%, #ffd27a); /* a bar that leaves the mill, still glowing at its end */
   --paper: #f5f3ec;
   --sheet: #eae7dc;
   --green: #173c30;
@@ -303,7 +304,7 @@ header.top { position: sticky; z-index: 30; top: 0; transition: transform 0.35s 
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, #5d6f86, #75859a 72%, #a8432a 86%, #f2822e 95%, #ffd27a);
+  background: var(--steel);
   transform: scaleX(0);
   transform-origin: 0 0;
 }
@@ -923,7 +924,9 @@ html.away.filled { scroll-padding-top: 1rem; }
 }
 .jump li:first-child a { padding-left: var(--gut); }
 @media (hover: hover) { .jump a:hover { background: rgb(245 243 236 / 0.12); } }
-.jump a[aria-current] { background: rgb(245 243 236 / 0.17); box-shadow: inset 0 -3px 0 var(--paper); }
+.jump a[aria-current] { position: relative; background: rgb(245 243 236 / 0.17); }
+.jump a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--steel); }
+.jump li:has([aria-current])::before, .jump li:has([aria-current]) + li::before { opacity: 0; }
 .jump a:focus-visible { outline-offset: -5px; }
 html:has(.jump.stays) { scroll-padding-top: calc(var(--bar) + var(--strip) + 0.75rem); }
 html.away:has(.jump.stays) main > section { scroll-margin-top: calc(0px - var(--bar) - 0.75rem); } /* a part begins right under the bar */
