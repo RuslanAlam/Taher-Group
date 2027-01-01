@@ -20,7 +20,7 @@
     item: link.closest('li'),
   }));
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const tall = matchMedia('(max-aspect-ratio: 9/10)');
+  const phone = matchMedia('not all and (min-aspect-ratio: 9/10) and (min-height: 32.01rem)'); // shows the photographs whole
   const HOLD = 7200;
   const TURN = 1900;
   const LIMIT = 40; // milliseconds: a device that needs longer for one frame gets less to draw
@@ -74,7 +74,7 @@
   });
 
   const url = (file) => new URL(file, document.baseURI).href;
-  const pictureOf = (scene) => (tall.matches ? scene.tall : scene.wide);
+  const pictureOf = (scene) => (phone.matches ? scene.whole : scene.wide);
 
   /* ---------- plainly: one photograph fades into the next ---------- */
 
@@ -87,7 +87,7 @@
     if (playing && seen && !document.hidden) timer = setTimeout(() => swap((now + 1) % scenes.length), HOLD);
   };
   const approach = () => {
-    if (calm.matches || !shown.animate) return;
+    if (calm.matches || phone.matches || !shown.animate) return;
     const steps = [{ transform: 'none' }, { transform: 'scale(1.07)' }];
     drift = shown.animate(steps, { duration: HOLD + TURN, fill: 'forwards' });
     if (!playing) drift.pause();
@@ -134,6 +134,8 @@ uniform float time, mixed, shape;
 uniform sampler2D picA, mapA, picB, mapB;
 uniform vec4 fitA, rectA, camA, flowA, liveA, fitB, rectB, camB, flowB, liveB;
 uniform vec2 sideA, sideB; // width/height of the whole photograph, time of the scene
+uniform vec2 plate; // on a phone: the corner cut off a photograph and the size of a dot, in widths of the stage
+const vec3 navy = vec3(18., 39., 64.) / 255.;
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -151,6 +153,7 @@ vec3 scene(sampler2D pic, sampler2D map, vec4 fit, vec4 rect, vec4 cam, vec4 flo
     float d = field(map, rect.xy + q * rect.zw, vec2(0)) - cam.w;
     q = p - cam.xy * d - (p - .5) * cam.z * d;
   }
+  q = 1. - abs(1. - abs(q)); // what moves in from beyond the edge is a mirror image
   vec2 m = rect.xy + q * rect.zw;
   float run = field(map, m, vec2(1, 0)), sway = field(map, m, vec2(0, 1)), sky = field(map, m, vec2(1, 1));
   vec2 g = vec2(m.x * side.x, m.y);
@@ -172,6 +175,11 @@ vec3 scene(sampler2D pic, sampler2D map, vec4 fit, vec4 rect, vec4 cam, vec4 flo
   c *= 1. + red * flow.y * 2.4 * (noise(vec2(time * 1.7, m.x * 3.)) - .45);
   // shadows of clouds
   c *= 1. - live.w * smoothstep(.5, .85, noise(vec2(g.x * 1.6 - time * .045, g.y * 3.2 + time * .012)));
+  c += (hash(gl_FragCoord.xy * .37 + fract(time) * 61.) - .5) * .022;
+  if (plate.y > 0.) { // the whole photograph ends with its own corner, and the page goes on in navy
+    float low = (1. / fit.w - v.y) / shape;
+    c = mix(navy, c, clamp(min(low, (1. - v.x + low - plate.x) * .707) / plate.y + .5, 0., 1.));
+  }
   return c;
 }
 
@@ -195,7 +203,6 @@ void main() {
     float h = glow * (x < 0. ? .62 + .5 * light : .5) + near * .55;
     c = mix(c, heat(h), clamp(glow * 1.25, 0., 1.)) + heat(h * .8) * near * .35;
   }
-  c += (hash(gl_FragCoord.xy * .37 + fract(time) * 61.) - .5) * .022;
   gl_FragColor = vec4(c, 1.);
 }`;
 
@@ -249,7 +256,7 @@ void main() {
   };
   /** Loads a scene once for each shape of screen. */
   const ready = (scene, first) => {
-    const kind = tall.matches ? 'tall' : 'wide';
+    const kind = phone.matches ? 'whole' : 'wide';
     scene.made ??= {};
     scene.made[kind] ??= (async () => {
       const cut = scene[kind];
@@ -264,6 +271,7 @@ void main() {
   let width = 0;
   let height = 0;
   let quality = 1;
+  let corner = 0; // as cut off the other photographs of the page
   const fit = () => {
     const box = stage.getBoundingClientRect();
     const density = Math.min(devicePixelRatio || 1, 2) * quality;
@@ -273,6 +281,7 @@ void main() {
       canvas.width = width;
       canvas.height = height;
       gl.viewport(0, 0, width, height);
+      corner = Math.min(36, Math.max(17.6, innerWidth * 0.024)) * 1.6;
     }
   };
 
@@ -284,19 +293,22 @@ void main() {
     gl.bindTexture(gl.TEXTURE_2D, pic);
     gl.activeTexture(gl.TEXTURE0 + unit + 1);
     gl.bindTexture(gl.TEXTURE_2D, map);
-    // cover the stage, with a margin for the camera
-    const [fx, fy] = cut.focus ?? [0.5, 0.5];
     const own = size[0] / size[1];
     const box = width / height;
     const ease = seconds / (HOLD + TURN * 2);
-    const zoom = 0.945 - ease * (scene.push ?? 0.05) - scrolled * 0.05;
-    const w = (own > box ? box / own : 1) * zoom;
-    const h = (own > box ? 1 : own / box) * zoom;
     const [px, py, dolly, middle] = scene.camera;
     const swing = ease * 2 - 1;
-    const x = Math.min(1 - w - 0.015, Math.max(0.015, fx - w / 2 + pointer.x * 0.006));
-    const y = Math.min(1 - h - 0.02, Math.max(0.02, fy - h / 2 + pointer.y * 0.004));
-    gl.uniform4f(at[`fit${letter}`], x, y, w, h);
+    if (phone.matches) gl.uniform4f(at[`fit${letter}`], 0, 0, 1, own / box); // the whole photograph, from the top
+    else {
+      // cover the stage, with a margin for the camera
+      const [fx, fy] = cut.focus ?? [0.5, 0.5];
+      const zoom = 0.945 - ease * (scene.push ?? 0.05) - scrolled * 0.05;
+      const w = (own > box ? box / own : 1) * zoom;
+      const h = (own > box ? 1 : own / box) * zoom;
+      const x = Math.min(1 - w - 0.015, Math.max(0.015, fx - w / 2 + pointer.x * 0.006));
+      const y = Math.min(1 - h - 0.02, Math.max(0.02, fy - h / 2 + pointer.y * 0.004));
+      gl.uniform4f(at[`fit${letter}`], x, y, w, h);
+    }
     gl.uniform4fv(at[`rect${letter}`], cut.rect);
     gl.uniform4f(
       at[`cam${letter}`],
@@ -322,6 +334,7 @@ void main() {
     gl.uniform1f(at.mixed, b ? Math.max(t, 0.0001) : 0);
     gl.uniform1f(at.time, clock);
     gl.uniform1f(at.shape, width / height);
+    gl.uniform2f(at.plate, corner / stage.clientWidth, phone.matches ? 1 / width : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -467,10 +480,10 @@ void main() {
       pointer.tx = event.clientX / innerWidth - 0.5;
       pointer.ty = event.clientY / innerHeight - 0.5;
     });
-  tall.addEventListener('change', () => {
+  phone.addEventListener('change', () => {
     if (simple && shown !== still) return swap(now);
     if (!lively) return;
-    for (const scene of scenes) scene.now = scene.made?.[tall.matches ? 'tall' : 'wide'] ? scene.now : null;
+    for (const scene of scenes) scene.now = null;
     next = -1;
     ready(scenes[now]).then(draw, plain);
   });

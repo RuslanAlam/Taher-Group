@@ -61,15 +61,19 @@ export function toolsFor(path) {
   const plate = (name, alt, options = {}) =>
     html`<div class="cut${options.plate && ` ${options.plate}`}" data-in>${pic(name, alt, options)}</div>`;
 
-  const figure = (name, alt, caption, options = {}) =>
-    html`<figure class="${options.figure ?? 'figure'}">${plate(name, alt, options)}${caption && html`<figcaption>${caption}</figcaption>`}</figure>`;
+  /** A 3D view. It has no background of its own and stands on the page. */
+  const view = (name, alt, options = {}) =>
+    html`<div class="view${options.plate && ` ${options.plate}`}" data-in>${pic(name, alt, options)}</div>`;
 
-  return { path, root, to, pic, plate, figure };
+  const figure = (name, alt, caption, options = {}) =>
+    html`<figure class="${options.figure ?? 'figure'}">${(options.view ? view : plate)(name, alt, options)}${caption && html`<figcaption>${caption}</figcaption>`}</figure>`;
+
+  return { path, root, to, pic, plate, view, figure };
 }
 
 /** The opening of every inner page: a large title, a sentence beside it, a photograph below. */
-export const opening = ({ title, text, crumbs, picture, extra, tone = '' }) => html`
-<section class="opening${tone && ` ${tone}`}${picture && ' with-photo'}">
+export const opening = ({ title, text, crumbs, picture, extra, tone = '', stands }) => html`
+<section class="opening${tone && ` ${tone}`}${picture && ' with-photo'}${stands && ' stands'}">
   <div class="wrap opening-text">
     ${crumbs && html`<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([label, link]) => html`<li><a href="${link}">${label}</a></li>`)}</ol></nav>`}
     <h1 data-roll>${title}</h1>
@@ -171,7 +175,10 @@ ${html`<footer class="foot navy" id="all-pages">
       <ul>${officialSites.map((s) => html`<li>${out(s.url, s.domain, '')}</li>`)}<li>${out('https://www.mhdc.edu.bd/', 'mhdc.edu.bd', '')}</li></ul>
     </nav>
   </div>
-  <p class="wrap foot-end">© ${site.year} Taher Group</p>
+  <div class="wrap foot-end">
+    ${/\/view-/.test(body.text) && html`<p>Buildings, lorries and cylinders without a background are 3D views, drawn for this website.</p>`}
+    <p>© ${site.year} Taher Group</p>
+  </div>
 </footer>`}
 </body>
 </html>

@@ -1,5 +1,7 @@
 /**
  * The companies that have a page of their own (industries/<id>/).
+ * photo   the large picture at the top; "view" in its place for a 3D view
+ * real    a photograph beside the history
  * next    the two companies shown at the end of the page
  */
 import { imoList } from './companies.mjs';
@@ -76,8 +78,9 @@ export const profiles = {
     next: ['hm-steel', 'taher-and-company'],
     title: 'Golden Ispat',
     lead: 'Reinforcing bar and billets from Kumira, Sitakunda, since 2017.',
-    photo: 'golden-ispat-mill',
-    alt: 'The Golden Ispat mill at Kumira: the office building, a chimney and a long blue hall, with trucks in the yard',
+    view: 'view-golden-ispat',
+    alt: 'The front of Golden Ispat: the white office with its name board, a tall chimney, the blue mill hall and a straight blue gate with the red company sign',
+    caption: 'The front of Golden Ispat at Kumira. 3D view, drawn for this website.',
     logo: 'logo-golden-ispat',
     website: { url: 'https://goldenispat.com/', label: 'goldenispat.com' },
     facts: [
@@ -90,6 +93,11 @@ export const profiles = {
       'Golden Ispat was founded in 2017. The automatic mill at Kumira stands on 12 acres. Trial production began that August, and the mill opened in October.',
       'The billets are rolled straight after casting, while they are still hot, so they do not have to be heated again. The company says it was the first in Bangladesh to use this method, called direct hot rolling.',
     ],
+    real: {
+      photo: 'golden-ispat-mill',
+      alt: 'The Golden Ispat mill at Kumira: the office building, a chimney and a long blue hall, with trucks in the yard',
+      caption: 'The mill at work, Kumira',
+    },
     wide: {
       photo: 'golden-ispat-bars',
       alt: 'Ribbed steel bars with the name Golden Ispat rolled into them',
@@ -150,10 +158,9 @@ export const profiles = {
     ],
     heading: 'The yard',
     wide: {
-      photo: 'yard-engraving',
-      alt: 'Two ships on the beach behind a yard, drawn in lines',
-      caption: 'Two ships ashore behind one of the family’s yards, drawn from a photograph',
-      drawn: true,
+      photo: 'yard-front',
+      alt: 'A wide paved court in front of a ship recycling yard, with two ships on the beach behind it',
+      caption: 'The front of one of the family’s yards, with ships on the beach behind it',
     },
     history: [
       'The family has worked in ship recycling since 1984. At the yard, ships at the end of their working lives are taken apart, and their steel goes back into use.',
@@ -170,15 +177,16 @@ export const profiles = {
       { url: imoList, label: 'List of authorised yards, International Maritime Organization (PDF)' },
       { url: 'https://bsrb.gov.bd/', label: 'Bangladesh Ship Recycling Board' },
     ],
-    more: { path: 'sustainability/', label: 'More about our yards' },
+    more: { path: 'industries/ship-recycling/', label: 'More about ship recycling' },
   },
 
   'mostafa-hakim-housing': {
     next: ['hm-steel', 'taher-and-company'],
     title: 'Mostafa-Hakim Housing & Real Estate',
-    lead: 'Apartment buildings and land projects in Chattogram.',
-    photo: 'model-skyline',
-    alt: 'Drawing of a city with towers, brick houses and a bridge',
+    lead: 'Apartment buildings and residential areas in Chattogram.',
+    view: 'view-valley',
+    alt: 'Mostafa Hakim Valley: two nine-storey apartment blocks in blue-grey and cream with a red recess down the middle, behind a garden wall',
+    caption: 'Mostafa Hakim Valley at Bagan Bari, North Kattali. 3D view, drawn for this website.',
     logo: 'logo-mostafa-hakim',
     website: { url: 'https://mostafahakim.com/', label: 'mostafahakim.com' },
     facts: [
@@ -188,13 +196,13 @@ export const profiles = {
     ],
     heading: 'The company',
     history: [
-      'The family business began in 1960 as a construction firm, and property is still one of its fields. Its projects include apartment buildings at City Gate, on North Ice Factory Road and on P.C. Road, and building plots in North Kattali.',
+      'The family business began in 1960 as a construction firm, and property is still one of its fields.',
+      'The company developed the Mostafa-Hakim Bagan Bari Residential Area in North Kattali, where Mostafa Hakim Valley stands. It also builds on North Ice Factory Road and on P.C. Road.',
     ],
     projects: [
-      { name: 'Mostafa Hakim Valley', place: 'Bagan Bari, City Gate', text: '90 apartments.', photo: 'project-valley', status: 'Ongoing' },
+      { name: 'Mostafa Hakim Valley', place: 'Bagan Bari, North Kattali', text: '90 apartments.', photo: 'project-valley', status: 'Ongoing' },
       { name: 'T.M. Tower', place: 'North Ice Factory Road', text: 'Apartments.', photo: 'project-tm-tower', status: 'Handed over' },
-      { name: 'Mostafa Hakim Bagan Bari', place: 'North Kattali', text: 'Building plots.', photo: 'project-bagan-bari', status: 'Handed over' },
-      { name: 'Mostafa Hakim Garden View', place: 'Chattogram', text: 'An apartment building.', photo: 'project-garden-view', status: 'Upcoming' },
+      { name: 'Mostafa Hakim Garden View', place: 'Bagan Bari, North Kattali', text: 'An apartment building.', photo: 'project-garden-view', status: 'Upcoming' },
       { name: 'Mostafa Hakim City Heights', place: 'P.C. Road, Saraipara', text: 'Two buildings of ten storeys and one of eighteen.', photo: 'project-city-heights', status: 'Upcoming' },
     ],
     links: [

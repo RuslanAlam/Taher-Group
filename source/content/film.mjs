@@ -1,12 +1,14 @@
 /**
  * The scenes of the opening on the front page. The pictures lie in assets/img/film/:
- * a wide cut, a tall cut for phones, and a small map that gives the picture depth.
+ * a wide cut for laptops, the whole photograph for phones, and a small map that gives
+ * the picture depth.
  *
  * size    width and height of the whole photograph
  * camera  how far the camera moves sideways, up and forward, and the depth it turns about
  * flow    things that run: speed, reach, and the slope of their way
  * live    shimmer of what runs, sway of palms and loads, drift of clouds, cloud shadows
  * wide    widths of the files, the part of the photograph in the cut, the point to keep in view
+ * whole   the same for phones, where nothing is cropped
  */
 export const film = [
   {
@@ -19,7 +21,19 @@ export const film = [
     live: [0, 0, 0, 0.3],
     push: 0.07,
     wide: { widths: [2000, 1400], rect: [0, 0.0284, 1, 0.9716], focus: [0.44, 0.52] },
-    tall: { widths: [1000, 760], rect: [0.244, 0, 0.478, 1], focus: [0.5, 0.5] },
+    whole: { widths: [1200, 1700, 800], rect: [0, 0, 1, 1] },
+  },
+  {
+    id: 'atban',
+    place: 'The Atban, recycled at our yard',
+    path: 'industries/ship-recycling/',
+    alt: 'The bow of the tanker Atban on the beach, with a deep blue band above a pale grey hull and two anchor chains',
+    size: [2070, 1104],
+    camera: [0.022, 0.005, 0.1, 0.55],
+    live: [0, 0, 0.035, 0],
+    push: 0.05,
+    wide: { widths: [2000], rect: [0, 0.2373, 0.8551, 0.7627], focus: [0.43, 0.45] },
+    whole: { widths: [1200], rect: [0.2271, 0, 0.7729, 1] },
   },
   {
     id: 'line',
@@ -32,7 +46,7 @@ export const film = [
     live: [0.9, 0, 0, 0],
     push: 0.03,
     wide: { widths: [1200], rect: [0, 0.0733, 1, 0.8913], focus: [0.5, 0.5] },
-    tall: { widths: [696], rect: [0.1, 0, 0.58, 1], focus: [0.5, 0.55] },
+    whole: { widths: [1200], rect: [0, 0, 1, 1] },
   },
   {
     id: 'hall',
@@ -44,7 +58,7 @@ export const film = [
     live: [0, 0.0035, 0, 0],
     push: 0.05,
     wide: { widths: [1700], rect: [0, 0.0617, 1, 0.8899], focus: [0.55, 0.5] },
-    tall: { widths: [900], rect: [0.4324, 0, 0.5676, 1], focus: [0.5, 0.5] },
+    whole: { widths: [1200], rect: [0, 0, 1, 1] },
   },
   {
     id: 'drill',
@@ -57,7 +71,7 @@ export const film = [
     live: [0.5, 0.0045, 0.03, 0],
     push: 0.05,
     wide: { widths: [1600], rect: [0, 0.1792, 1, 0.7792], focus: [0.55, 0.6] },
-    tall: { widths: [765], rect: [0.205, 0.25, 0.4781, 0.75], focus: [0.5, 0.5] },
+    whole: { widths: [1200], rect: [0, 0.0808, 1, 0.9192] },
   },
   {
     id: 'college',
@@ -69,6 +83,6 @@ export const film = [
     live: [0, 0, 0, 0.18],
     push: 0.06,
     wide: { widths: [1800], rect: [0, 0, 1, 0.9311], focus: [0.6, 0.4] },
-    tall: { widths: [950], rect: [0.425, 0, 0.543, 1], focus: [0.55, 0.35] },
+    whole: { widths: [1200], rect: [0, 0, 1, 1] },
   },
 ];

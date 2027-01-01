@@ -22,7 +22,8 @@ node source/build.mjs
 | History on Our Story | `source/content/history.mjs` |
 | Vision and purpose | `source/content/purpose.mjs` |
 | Chairman, directors and boards | `source/content/leadership.mjs` |
-| Industries and companies | `source/content/companies.mjs` |
+| Companies, grouped by industry | `source/content/companies.mjs` |
+| The pages of ship recycling, gas and logistics, steel, and construction materials | `source/content/industries.mjs` |
 | The four company pages | `source/content/profiles.mjs` |
 | Products and bar sizes | `source/content/products.mjs` |
 | The foundation, its areas of work and relief work | `source/content/impact.mjs` |

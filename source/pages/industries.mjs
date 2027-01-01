@@ -1,5 +1,8 @@
 import { html, opening, out } from '../layout.mjs';
 import { sectors } from '../content/companies.mjs';
+import { industryPath, waySteps } from './industry.mjs';
+
+const isView = (name) => name.startsWith('view-');
 
 const entry = ({ to, pic }, sector) => (c) => {
   const [photo, alt, cutout] = c.photo ?? [];
@@ -19,22 +22,32 @@ const entry = ({ to, pic }, sector) => (c) => {
             ${!link && !c.site && c.listed && html`<li>${out(c.listed.url, c.listed.label)}</li>`}
           </ul>
         </div>
-        ${own && html`<div class="company-photo${cutout && ' cutout'}">${picture}</div>`}
+        ${own && html`<div class="company-photo${cutout ? ' cutout' : isView(photo) ? ' stands' : ''}">${picture}</div>`}
       </article>`;
 };
 
 export const industries = (tools) => {
-  const { plate } = tools;
+  const { to, plate, view } = tools;
   return {
     title: 'Industries',
     description:
-      'The family’s companies in steel, ship recycling, construction materials, industrial gases, real estate, textiles and jute, with their places of work and official links.',
+      'The family’s companies in ship recycling, gas and logistics, steel, construction materials, real estate, textiles and jute, with their places of work and official links.',
     body: html`
 ${opening({
   title: 'Industries',
-  text: 'Six fields of work and the companies in each, with their places and official links.',
-  extra: html`<ul class="jump">${sectors.map((s) => html`<li><a href="#${s.id}">${s.name}</a></li>`)}</ul>`,
+  text: 'Six fields of work. Five of them join into one chain, from a ship on the beach to a finished home.',
+  extra: html`<ul class="jump">${sectors.map((s) => html`<li><a href="${to(industryPath(s.id))}">${s.name}</a></li>`)}</ul>`,
 })}
+<section class="navy way-band" aria-labelledby="way-title">
+  <div class="wrap way-head">
+    <h2 id="way-title">From our ship to our skyline</h2>
+    <p class="large">One company’s work is the next one’s raw material. Choose a step to see it.</p>
+  </div>
+  <div class="wrap">${waySteps(tools)}</div>
+</section>
+<div class="wrap firms-head" id="find">
+  <h2>All companies</h2>
+</div>
 <form class="wrap finder" data-directory="companies" role="search">
   <label class="finder-text">Find a company
     <input type="search" name="q" autocomplete="off" enterkeyhint="search">
@@ -48,12 +61,15 @@ ${opening({
   ${sectors.map((sector, i) => {
     const [photo, alt, cutout] = sector.photo;
     return html`
-  <section class="sector ${['', 'sheet'][i % 2]}" id="${sector.id}" data-group>
+  <section class="sector ${['', 'sheet'][i % 2]}" id="${sector.id}" data-group>${sector.was && html`<span id="${sector.was}"></span>`}
     <div class="wrap">
       <header>
         <h2>${sector.name}</h2>
         <p class="large">${sector.text}</p>
-        ${plate(photo, alt, { sizes: '(min-width: 60rem) 42vw, 100vw', plate: `sector-photo${cutout ? ' cutout navy' : ''}` })}
+        ${industryPath(sector.id).includes('#') ? '' : html`<p><a class="button" href="${to(industryPath(sector.id))}">More about ${sector.name.toLowerCase()}</a></p>`}
+        ${isView(photo)
+          ? view(photo, alt, { sizes: '(min-width: 60rem) 42vw, 100vw', plate: 'sector-photo' })
+          : plate(photo, alt, { sizes: '(min-width: 60rem) 42vw, 100vw', plate: `sector-photo${cutout ? ' cutout navy' : ''}` })}
       </header>
       <div class="companies">${sector.companies.map(entry(tools, sector))}
       </div>

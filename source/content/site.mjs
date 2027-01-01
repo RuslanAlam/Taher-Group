@@ -2,7 +2,7 @@
 export const site = {
   name: 'Taher Group',
   description:
-    'Taher Group is a family enterprise from Chattogram, Bangladesh, with roots in 1960: steel, ship recycling, cement and bricks, industrial gases, real estate, textiles and jute.',
+    'Taher Group is a family enterprise from Chattogram, Bangladesh, with roots in 1960: steel, ship recycling, cement and bricks, industrial gas and logistics, real estate, textiles and jute.',
 
   /**
    * Set this to true once the family has approved the site. Until then every
@@ -17,7 +17,7 @@ export const site = {
    */
   address: 'https://ruslanalam.github.io/Taher-Group/',
 
-  year: 2026,
+  year: 2027,
 };
 
 /** The five tabs at the bottom of the screen, the same on a phone and on a laptop. */
@@ -46,11 +46,11 @@ export const menu = [
     path: 'industries/',
     label: 'Industries',
     parts: [
-      ['Steel', 'industries/#steel'],
-      ['Ship recycling', 'industries/#ship-recycling'],
-      ['Construction materials', 'industries/#construction-materials'],
-      ['Industrial gases and energy', 'industries/#gases-energy'],
-      ['Real estate', 'industries/#real-estate'],
+      ['Ship recycling', 'industries/ship-recycling/'],
+      ['Gas and logistics', 'industries/gas-logistics/'],
+      ['Steel', 'industries/steel/'],
+      ['Construction materials', 'industries/construction-materials/'],
+      ['Real estate', 'industries/mostafa-hakim-housing/'],
       ['Textiles and jute', 'industries/#textiles-jute'],
     ],
   },
@@ -60,6 +60,7 @@ export const menu = [
     parts: [
       ['Reinforcing bar', 'products/#bar'],
       ['Cement and bricks', 'products/#cement-bricks'],
+      ['Oxygen', 'products/#oxygen'],
       ['More products', 'products/#more'],
     ],
   },

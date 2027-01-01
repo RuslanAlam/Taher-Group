@@ -79,7 +79,7 @@
    * A piece is { p: centre, s: half its size, q: its turn, round, heat, tone, late }.
    * tone picks a colour from the list in the shader; late says when it arrives. */
 
-  const NAVY = 0, KEEL = 1, IVORY = 2, STEEL = 3, DECK = 4, GLASS = 5, BRICK = 6, GREEN = 7, SIGNAL = 8, DARK = 9;
+  const NAVY = 0, KEEL = 1, IVORY = 2, STEEL = 3, DECK = 4, GLASS = 5, BRICK = 6, GREEN = 7, SIGNAL = 8, DARK = 9, HULL = 10, WORN = 11, RUST = 12, HOME = 13, RED = 14, OCHRE = 15, STAIN = 16, WHITE = 17;
   const piece = (p, s, more = {}) => ({ p, s, q: still, round: 0, heat: 0, tone: STEEL, late: random(), ...more });
 
   /** A plate between four corners. */
@@ -96,28 +96,55 @@
     );
   };
 
-  const LENGTH = 22, BREADTH = 1.95, DEPTH = 3.05;
-  const sheer = (u) => 0.95 * clamp((u - 0.8) / 0.2) ** 2 + 0.2 * clamp((0.12 - u) / 0.12) ** 2;
+  // the Atban, 340 metres long: a tanker with a full round bow, deep blue above and pale grey below
+  const LENGTH = 22, BREADTH = 1.95, DEPTH = 2.72;
+  const SHOULDER = 0.86; // from here on the sides close to the bow
+  const sheer = (u) => 0.1 * clamp((u - 0.88) / 0.12) ** 2;
   const sternAt = (v) => mix(0.1, 0, ease(v * 1.75));
-  const bowAt = (v) => mix(0.955, 1, v ** 1.5);
+  const bowAt = (v) => mix(0.962, 1, v ** 1.25);
   const halfBreadth = (u, v) => {
-    const from = mix(0.7, 0.845, v);
+    const from = mix(0.77, SHOULDER, v);
     const t = clamp((u - from) / (bowAt(v) - from));
-    let w = (1 - t ** mix(1.7, 2.5, v)) ** mix(1, 0.62, v);
+    let w = (1 - t ** mix(1.9, 2.15, v)) ** mix(0.84, 0.52, v);
     const start = mix(0.36, 0.1, v);
     const s = clamp((start - u) / (start - sternAt(v)));
     w *= 1 - s ** 1.7 * mix(1, 0.14, ease(v * 1.6 - 0.2));
     return w * mix(0.8, 1, Math.sqrt(1 - (1 - clamp(v / 0.17)) ** 2));
   };
+  /** A point of the hull: i runs from the stern to the bow, v from the keel to the deck. */
   const hullPoint = (i, v, side) => {
-    const u = mix(sternAt(v), bowAt(v), i);
+    const a = i < 0.84 ? (i / 0.84) * SHOULDER : mix(SHOULDER, 1, sin(((min(i, 1) - 0.84) / 0.16) * (PI / 2)));
+    const u = mix(sternAt(v), bowAt(v), a);
     return [(u - 0.5) * LENGTH, v * (DEPTH + sheer(u)), side * halfBreadth(u, v) * BREADTH];
+  };
+  /** The same point with the directions along the hull (as one reads there), up it and out of it. */
+  const onHull = (i, v, side) => {
+    const x = unit(sub(hullPoint(i + 0.002, v, side), hullPoint(i - 0.002, v, side))).map((c) => c * side);
+    const out = unit(cross(x, sub(hullPoint(i, v + 0.01, side), hullPoint(i, v - 0.01, side))));
+    return { p: hullPoint(i, v, side), x, y: cross(out, x), out };
   };
   const cuts = [-6.35, -3.1, 0.15, 3.4, 6.9];
 
+  // how worn the paint is: streaks under the anchors, a patch by the shoulder, a line along the water
+  const grain = (x, y) => {
+    const at = (a, b) => (((sin(a * 127.1 + b * 311.7) * 43758.5453) % 1) + 1) % 1;
+    const [a, b] = [floor(x), floor(y)], [f, g] = [ease(x - a), ease(y - b)];
+    return mix(mix(at(a, b), at(a + 1, b), f), mix(at(a, b + 1), at(a + 1, b + 1), f), g);
+  };
+  const paint = (x, v, side) => {
+    const spot = (cx, cv, rx, rv) => max(0, 1 - ((x - cx) / rx) ** 2 - ((v - cv) / rv) ** 2);
+    const rust =
+      0.95 * spot(4.6, 0.63, 1.6, 0.15) + 0.9 * spot(4.0, 0.37, 2.1, 0.1) + 0.72 * spot(-0.8, 0.4, 2.8, 0.08) + 0.66 * spot(-4.9, 0.6, 1.7, 0.12) +
+      0.7 * spot(9.95, 0.66, 0.4, 0.13) + 0.92 * spot(9.72, 0.4, 0.4, 0.3) + 0.5 * spot(-7.8, 0.4, 1.9, 0.11) +
+      0.62 * (grain(x * 1.3 + side * 9, v * 9) - 0.5) + 0.34 * (grain(x * 3.1, v * 17 + side * 5) - 0.5) + 0.14 * (random() - 0.5);
+    if (rust > 0.74) return RUST;
+    if (v > 0.59) return rust > 0.5 ? STAIN : NAVY;
+    return rust > 0.5 ? OCHRE : rust > 0.22 || v < 0.1 ? WORN : HULL;
+  };
+
   const ship = () => {
     const parts = [];
-    const strakes = [0, 0.09, 0.18, 0.27, 0.355, 0.385, 0.48, 0.585, 0.69, 0.795, 0.9, 1];
+    const strakes = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.59, 0.675, 0.76, 0.845, 0.925, 1];
     const n = 74;
     for (const side of [-1, 1])
       for (let j = 0; j < strakes.length - 1; j++)
@@ -126,8 +153,15 @@
           const shift = j % 2 ? 0.5 / n : 0;
           const a = clamp(i / n - shift), b = clamp((i + 1) / n - shift);
           const corners = [hullPoint(a, v, side), hullPoint(b, v, side), hullPoint(a, w, side), hullPoint(b, w, side)];
-          parts.push(plate(...corners, 0.03, { tone: j < 4 ? KEEL : j === 4 ? IVORY : NAVY, side, strake: j }));
+          parts.push(plate(...corners, 0.03, { tone: paint((corners[0][0] + corners[1][0]) / 2, (v + w) / 2, side), side, strake: j }));
         }
+    // the raised forecastle
+    for (const side of [-1, 1])
+      for (let i = 65; i < n; i++) {
+        const [a, b] = [i / n, (i + 1) / n].map((t) => hullPoint(t, 1, side));
+        const up = ([x, y, z]) => [x + 0.02, y + 0.3, z * 1.01];
+        parts.push(plate(a, b, up(a), up(b), 0.03, { tone: NAVY }));
+      }
     // the flat transom at the stern
     for (let j = 4; j < strakes.length - 1; j++)
       for (let i = 0; i < 4; i++) {
@@ -135,7 +169,7 @@
           const [x, y, z] = hullPoint(0, v, 1);
           return [x - 0.02, y, mix(-z, z, k / 4)];
         };
-        parts.push(plate(at(i, strakes[j]), at(i + 1, strakes[j]), at(i, strakes[j + 1]), at(i + 1, strakes[j + 1]), 0.03, { tone: j === 4 ? IVORY : NAVY }));
+        parts.push(plate(at(i, strakes[j]), at(i + 1, strakes[j]), at(i, strakes[j + 1]), at(i + 1, strakes[j + 1]), 0.03, { tone: j < 6 ? WORN : NAVY }));
       }
     const level = (count, across, v, y, tone, top, share = 1) => {
       for (let i = 0; i < count; i++)
@@ -147,29 +181,74 @@
           parts.push(plate(at(i, k), at(i + 1, k), at(i, k + 1), at(i + 1, k + 1), 0.03, { tone }));
         }
     };
-    level(58, 6, 1, -0.12, DECK, true);
-    level(46, 5, 0.012, 0.02, KEEL, false);
-    level(40, 4, 0.12, 0.5, STEEL, false, 0.93); // the floor of the holds
+    level(58, 6, 0.95, 0.076, KEEL, true, 0.965); // as broad as the hull a little lower down, so that it stays inside the bow
+    level(46, 5, 0.012, 0.02, WORN, false);
+    level(40, 4, 0.12, 0.5, STEEL, false, 0.93); // the floor of the tanks
     for (const x of cuts)
-      for (const d of [-0.42, 0.42])
-        for (let j = 0; j < 5; j++)
+      for (const d of [-0.42, 0.42]) {
+        const wide = (v) => halfBreadth((x + d) / LENGTH + 0.5, v) * BREADTH * 0.95;
+        for (let j = 0; j < 5; j++) {
+          const [v, w] = [0.05 + j * 0.186, 0.236 + j * 0.186];
           for (let k = 0; k < 7; k++) {
-            const u = (x + d) / LENGTH + 0.5;
-            const at = (jj, kk) => {
-              const v = 0.05 + jj * 0.186;
-              return [x + d, v * DEPTH, mix(-1, 1, kk / 7) * halfBreadth(u, v) * BREADTH * 0.95];
-            };
-            parts.push(plate(at(j, k), at(j, k + 1), at(j + 1, k), at(j + 1, k + 1), 0.03, { tone: STEEL, wall: true }));
+            const at = (t, kk) => [x + d, t * DEPTH, mix(-1, 1, kk / 7) * wide(t)];
+            parts.push(plate(at(v, k), at(v, k + 1), at(w, k), at(w, k + 1), 0.03, { tone: STEEL, wall: true }));
           }
-    // bulb under the bow
-    for (let i = 0; i < 4; i++)
-      for (let k = 0; k < 10; k++) {
-        const at = (ii, kk) => {
-          const t = ii / 4, r = 0.56 * Math.sqrt(1 - t * t * 0.98), g = (kk / 10) * 2 * PI;
-          return [9.4 + t * 1.45, 0.68 + r * sin(g), r * 0.72 * cos(g)];
-        };
-        parts.push(plate(at(i, k), at(i + 1, k), at(i, k + 1), at(i + 1, k + 1), 0.03, { tone: KEEL }));
+          // walls lengthwise part the cargo tanks
+          if (j)
+            for (const s of [-0.34, 0.34])
+              parts.push(plate([x, v * DEPTH, s * BREADTH], [x + d, v * DEPTH, s * BREADTH], [x, w * DEPTH, s * BREADTH], [x + d, w * DEPTH, s * BREADTH], 0.03, { tone: STEEL, wall: true }));
+        }
       }
+    // bulb under the bow
+    for (let i = 0; i < 6; i++)
+      for (let k = 0; k < 14; k++) {
+        const at = (ii, kk) => {
+          const t = (ii / 6) * 0.985 * (PI / 2), g = (kk / 14) * 2 * PI;
+          return [9.5 + 1.45 * sin(t), 0.72 + 0.6 * cos(t) * sin(g), 0.46 * cos(t) * cos(g)];
+        };
+        parts.push(plate(at(i, k), at(i + 1, k), at(i, k + 1), at(i + 1, k + 1), 0.03, { tone: i > 1 && i < 4 && sin((k / 7) * PI) > -0.2 ? (k % 3 ? RUST : OCHRE) : WORN }));
+      }
+
+    // her name on both sides of the bow, in white
+    const letters = {
+      A: [[0, 0, 0.5, 1], [0.5, 1, 1, 0], [0.2, 0.34, 0.8, 0.34]],
+      T: [[0, 1, 1, 1], [0.5, 0, 0.5, 1]],
+      B: [[0, 0, 0, 1], [0, 1, 0.8, 1], [0, 0.53, 0.9, 0.53], [0, 0, 0.9, 0], [0.84, 0.96, 0.84, 0.57], [1, 0.48, 1, 0.05]],
+      N: [[0, 0, 0, 1], [0, 1, 1, 0], [1, 0, 1, 1]],
+    };
+    const tall = 0.48, broad = 0.33, step = 0.5;
+    for (const side of [-1, 1]) {
+      // the place on the hull so many units further along
+      const walk = (way) => {
+        let i = 0.9, gone = 0;
+        const d = 0.001 * (way < 0 ? -1 : 1) * side;
+        while (gone < abs(way)) {
+          gone += hypot(...sub(hullPoint(i + d, 0.83, side), hullPoint(i, 0.83, side)));
+          i += d;
+        }
+        return i;
+      };
+      [...'ATBAN'].forEach((letter, k) => {
+        const { p, x, y, out } = onHull(walk((k - 2.6) * step + broad / 2), 0.75 + tall / 2 / DEPTH, side);
+        for (const [x0, y0, x1, y1] of letters[letter]) {
+          const dx = (x1 - x0) * broad, dy = (y1 - y0) * tall, l = hypot(dx, dy);
+          const on = ((x0 + x1 - 1) / 2) * broad, up = ((y0 + y1 - 1) / 2) * tall;
+          const way = [0, 1, 2].map((i) => (x[i] * dx + y[i] * dy) / l);
+          parts.push(piece([0, 1, 2].map((i) => p[i] + x[i] * on + y[i] * up + out[i] * 0.05), [l / 2 + 0.04, 0.042, 0.016], { q: turnTo(way, cross(out, way), out), tone: WHITE }));
+        }
+      });
+      // anchor chain, from the hawse pipe down to the beach
+      const { p, y, out } = onHull(0.958, 0.8, side);
+      parts.push(piece([0, 1, 2].map((i) => p[i] + out[i] * 0.05), [0.07, 0.15, 0.15], { round: 1, q: turnTo(out, y, cross(out, y)), tone: DARK }));
+      const [x0, y0, z0] = [0, 1, 2].map((i) => p[i] + out[i] * 0.16);
+      for (let k = 0; k < 19; k++) parts.push(piece([x0, y0 - 0.06 - k * 0.113, z0], [0.072, 0.034, 0.014], { q: both(about(Y, (k % 2) * (PI / 2) + 0.5), about(Z, PI / 2)), tone: k % 5 === 2 ? RUST : DARK }));
+      // fairleads along the rail
+      for (let k = 0; k < 6; k++) {
+        const { p: r, y: up, out: o } = onHull(0.885 + k * 0.021, 0.975, side);
+        parts.push(piece([0, 1, 2].map((i) => r[i] + o[i] * 0.04 + up[i] * 0.16), [0.02, 0.062, 0.062], { round: 1, q: turnTo(o, up, cross(o, up)), tone: IVORY }));
+      }
+    }
+
     // the house: walls with windows, a wide bridge, funnel, mast and boats
     const deck = DEPTH;
     const house = (x0, x1, z, y0, y1, columns, rows, tone = IVORY) => {
@@ -190,40 +269,53 @@
         parts.push(piece([(x0 + x1) / 2, b, 0], [(x1 - x0) / 2 + 0.14, 0.022, z + 0.14], { tone, house: true }));
       }
     };
-    house(-9.7, -7.35, 1.42, deck, deck + 2.75, 8, 5);
-    house(-9.2, -7.2, 1.95, deck + 2.75, deck + 3.3, 11, 1);
+    house(-9.6, -7.5, 1.36, deck, deck + 2.7, 8, 5);
+    house(-9.2, -7.35, 1.95, deck + 2.7, deck + 3.22, 11, 1);
     for (let k = 0; k < 14; k++)
       for (let r = 0; r < 3; r++) {
         const g = ((k + 0.5) / 14) * 2 * PI;
-        const c = [-10.1 + 0.42 * cos(g), deck + 1.5 + r * 0.72, 0.56 * sin(g)];
-        const out = unit([cos(g) / 0.42, 0, sin(g) / 0.56]);
+        const c = [-10.05 + 0.4 * cos(g), deck + 1.5 + r * 0.72, 0.54 * sin(g)];
+        const out = unit([cos(g) / 0.4, 0, sin(g) / 0.54]);
         parts.push(piece(c, [0.11, 0.35, 0.03], { q: turnTo(cross(Y, out), Y, out), tone: r === 1 ? GREEN : NAVY, house: true }));
       }
-    parts.push(piece([-8.4, deck + 4.2, 0], [0.9, 0.05, 0.05], { q: about(Z, PI / 2), round: 1, tone: IVORY, house: true }));
-    parts.push(piece([-8.4, deck + 4.3, 0], [0.03, 0.03, 0.7], { tone: IVORY, house: true }));
-    parts.push(piece([-8.4, deck + 4.75, 0], [0.03, 0.03, 0.42], { tone: IVORY, house: true }));
-    for (const s of [-1, 1]) parts.push(piece([-9.0, deck + 1.35, s * 1.72], [0.62, 0.2, 0.2], { round: 1, tone: SIGNAL, house: true }));
-    // hatches and deck cranes
-    for (let h = 0; h < 6; h++) {
-      const x = -5.35 + h * 2.42;
-      for (const s of [-1, 1]) parts.push(piece([x, deck + 0.12, s * 1.12], [0.88, 0.24, 0.035], { tone: DECK }));
-      for (const s of [-1, 1]) parts.push(piece([x + s * 0.88, deck + 0.12, 0], [0.035, 0.24, 1.12], { tone: DECK }));
-      for (let i = 0; i < 6; i++) parts.push(piece([x - 0.75 + i * 0.3, deck + 0.4, 0], [0.144, 0.06, 1.2], { tone: i % 2 ? KEEL : STEEL }));
-      if (h % 2 === 0 && h < 6) {
-        const post = x + 1.21;
-        parts.push(piece([post, deck + 0.95, 0], [1.05, 0.19, 0.19], { q: about(Z, PI / 2), round: 1, tone: IVORY }));
-        parts.push(piece([post, deck + 2.1, 0], [0.24, 0.26, 0.24], { tone: IVORY }));
-        parts.push(piece([post - 1.5, deck + 2.42, 0.1], [1.5, 0.045, 0.07], { q: about(Z, -0.12), tone: IVORY }));
-        parts.push(piece([post - 1.5, deck + 2.42, -0.1], [1.5, 0.045, 0.07], { q: about(Z, -0.12), tone: IVORY }));
+    const post = (x, z, h, r = 0.05, more = {}) => parts.push(piece([x, deck + h / 2, z], [h / 2, r, r], { q: about(Z, PI / 2), round: 1, tone: IVORY, ...more }));
+    parts.push(piece([-8.3, deck + 4.05, 0], [0.85, 0.05, 0.05], { q: about(Z, PI / 2), round: 1, tone: IVORY, house: true }));
+    parts.push(piece([-8.3, deck + 4.15, 0], [0.03, 0.03, 0.7], { tone: IVORY, house: true }));
+    parts.push(piece([-8.3, deck + 4.55, 0], [0.03, 0.03, 0.42], { tone: IVORY, house: true }));
+    for (const s of [-1, 1]) parts.push(piece([-9.0, deck + 1.35, s * 1.66], [0.58, 0.19, 0.19], { round: 1, tone: SIGNAL, house: true }));
+
+    // on deck: pipes along the middle and across, hatches of the tanks, two cranes for the hoses, a walkway
+    for (let i = 0; i < 20; i++) {
+      const x = -6.95 + i * 0.77;
+      for (let k = 0; k < 4; k++) parts.push(piece([x, deck + 0.17, -0.1 + k * 0.17], [0.386, 0.055, 0.055], { round: 1, tone: k === 2 ? WORN : STEEL }));
+      parts.push(piece([x, deck + 0.34, -0.46], [0.38, 0.018, 0.13], { tone: IVORY }));
+      if (i % 2) parts.push(piece([x, deck + 0.08, 0], [0.03, 0.07, 0.62], { tone: DARK }));
+    }
+    for (let k = 0; k < 4; k++)
+      for (const s of [-1, 1]) {
+        const x = 1.15 + k * 0.26;
+        parts.push(piece([x, deck + 0.3, s * 0.87], [0.8, 0.05, 0.05], { q: about(Y, PI / 2), round: 1, tone: STEEL }));
+        parts.push(piece([x, deck + 0.3, s * 1.68], [0.03, 0.09, 0.09], { q: about(Y, PI / 2), round: 1, tone: SIGNAL }));
       }
-    }
-    parts.push(piece([9.9, deck + 1.75, 0], [0.85, 0.04, 0.04], { q: about(Z, PI / 2), round: 1, tone: IVORY }));
     for (const s of [-1, 1]) {
-      parts.push(piece([9.55, deck + 0.05, s * 0.93], [0.16, 0.2, 0.06], { tone: DARK, q: about(Y, s * 0.55) }));
-      parts.push(piece([9.0, deck + 0.85, s * 0.4], [0.2, 0.16, 0.16], { round: 1, tone: STEEL, q: about(Y, PI / 2) }));
+      parts.push(piece([1.54, deck + 0.07, s * 1.66], [0.62, 0.06, 0.15], { tone: DARK }));
+      post(2.5, s * 1.1, 1.05, 0.11);
+      parts.push(piece([2.5, deck + 1.12, s * 1.1], [0.17, 0.15, 0.15], { tone: IVORY }));
+      parts.push(piece([1.35, deck + 1.2, s * 1.1], [1.2, 0.045, 0.055], { q: about(Z, 0.05), tone: IVORY }));
+      for (let i = 0; i < 9; i++) {
+        const x = -6.2 + i * 1.72;
+        if (abs(x - 1.6) < 1) continue;
+        post(x, s * 1.2, 0.16, 0.14, { tone: WORN });
+        post(x + 0.5, s * 1.42, 0.42, 0.028);
+      }
+      for (const x of [8.35, -7.05]) parts.push(piece([x, deck + 0.2, s * 0.85], [0.3, 0.14, 0.14], { round: 1, tone: DARK, q: about(Y, PI / 2) }));
     }
+    // the mast on the forecastle, with its platform
+    post(9.35, 0, 1.75, 0.075);
+    parts.push(piece([9.35, deck + 1.28, 0], [0.16, 0.03, 0.34], { tone: IVORY }));
+    parts.push(piece([9.35, deck + 1.98, 0], [0.24, 0.035, 0.035], { q: about(Z, PI / 2), round: 1, tone: DARK }));
     parts.push(piece([-10.35, 0.75, 0], [0.05, 0.66, 0.1], { tone: SIGNAL }), piece([-10.35, 0.75, 0], [0.05, 0.1, 0.66], { tone: SIGNAL }));
-    parts.push(piece([-10.75, 1.05, 0], [0.26, 0.95, 0.05], { tone: KEEL }));
+    parts.push(piece([-10.75, 1.0, 0], [0.26, 0.9, 0.05], { tone: WORN }));
     return parts.sort((a, b) => a.p[0] - b.p[0]);
   };
 
@@ -395,14 +487,46 @@
         set(w * 0.25, roof + 0.3, 0, [w * 0.34, 0.26, d * 0.42], { tone: skin === 'brick' ? BRICK : IVORY });
       }
     };
-    tower({ x: 0.4, z: -0.6, w: 1.25, d: 1.25, floors: 17, bays: [3, 3] });
-    tower({ x: 3.7, z: 0.3, w: 1.15, d: 1.0, floors: 11, skin: 'brick', open: 3 });
-    tower({ x: -3.1, z: -0.9, w: 1.1, d: 1.0, floors: 12, skin: 'ivory' });
-    tower({ x: -5.9, z: 0.6, w: 1.0, d: 0.9, floors: 8, skin: 'brick', bays: [3, 2] });
-    tower({ x: 6.6, z: -0.8, w: 1.05, d: 0.95, floors: 9, bays: [3, 2] });
-    tower({ x: 9.1, z: 0.5, w: 0.85, d: 0.85, floors: 6, skin: 'ivory', bays: [2, 2] });
-    tower({ x: 1.5, z: -4.2, w: 1.3, d: 0.8, floors: 9, skin: 'ivory', bays: [3, 2] });
-    tower({ x: -8.7, z: -1.0, w: 0.85, d: 0.85, floors: 5, bays: [2, 2] });
+    // Mostafa Hakim Valley, built by Mostafa-Hakim Housing: blue-grey walls, cream strips, a red recess between the balconies
+    const valley = (x, z, floors) => {
+      const w = 1.42, d = 0.84, tall = 0.58;
+      const strips = [[HOME, -0.85, 0.15, 0], [IVORY, -0.6, 0.1, 0.07], [GLASS, -0.32, 0.18, -0.08], [RED, 0, 0.14, -0.1], [GLASS, 0.32, 0.18, -0.08], [IVORY, 0.6, 0.1, 0.07], [HOME, 0.85, 0.15, 0]];
+      const set = (px, py, pz, s, tone) => put([x + px, py, z + pz], s, { tone });
+      for (let f = 0; f < floors; f++) {
+        const y = (f + 0.5) * tall;
+        set(0, f * tall, 0, [w, 0.03, d], IVORY);
+        for (const s of [-1, 1]) {
+          for (const [tone, at, half, out] of strips) {
+            set(at * w, y, s * (d + out), [half * w - 0.005, tall / 2 - 0.006, 0.035], tone);
+            if (tone === GLASS) set(at * w, y - 0.15, s * (d + 0.06), [half * w, 0.12, 0.015], WHITE);
+            if (tone === HOME) set(at * w, y + 0.03, s * (d + 0.04), [0.1, 0.14, 0.012], GLASS);
+          }
+          for (const k of [-0.5, 0.5]) {
+            set(s * w, y, k * d, [0.035, tall / 2 - 0.006, d / 2 - 0.005], HOME);
+            set(s * (w + 0.04), y + 0.03, k * d, [0.012, 0.14, 0.11], GLASS);
+          }
+        }
+      }
+      const roof = floors * tall;
+      set(0, roof, 0, [w + 0.05, 0.05, d + 0.08], IVORY);
+      for (const s of [-1, 1]) {
+        set(0, roof + 0.13, s * d, [w, 0.09, 0.03], HOME);
+        set(s * w, roof + 0.13, 0, [0.03, 0.09, d], HOME);
+        set(s * 0.62, roof + 0.34, 0, [0.34, 0.3, 0.36], HOME);
+        set(s * 0.62, roof + 0.66, 0, [0.42, 0.03, 0.44], IVORY);
+      }
+    };
+    valley(-1.72, 0.7, 10);
+    valley(1.72, 0.7, 10);
+    for (let i = 0; i < 10; i++) put([-3.25 + i * 0.72, 0.14, 2.35], [0.345, 0.14, 0.035], { tone: i % 2 ? WHITE : BRICK }); // the garden wall
+    tower({ x: 0.1, z: -3.0, w: 1.2, d: 1.1, floors: 15, bays: [3, 3] });
+    tower({ x: 5.1, z: 0.1, w: 1.1, d: 1.0, floors: 11, skin: 'brick', open: 3 });
+    tower({ x: -4.9, z: -0.9, w: 1.05, d: 0.95, floors: 12, skin: 'ivory' });
+    tower({ x: -7.4, z: 0.5, w: 0.95, d: 0.85, floors: 7, skin: 'brick', bays: [3, 2] });
+    tower({ x: 7.9, z: -0.9, w: 1.0, d: 0.9, floors: 8, bays: [3, 2] });
+    tower({ x: 10.1, z: 0.6, w: 0.75, d: 0.8, floors: 5, skin: 'ivory', bays: [2, 2] });
+    tower({ x: 3.5, z: -4.0, w: 1.2, d: 0.8, floors: 9, skin: 'ivory', bays: [3, 2] });
+    tower({ x: -9.9, z: -1.1, w: 0.8, d: 0.8, floors: 5, bays: [2, 2] });
     // the school: open galleries round a yard
     const gallery = (x, z, w, turn) => tower({ x, z, w, d: 0.42, floors: 4, tall: 0.46, bays: [9, 1], rail: true, turn });
     gallery(-3.0, 3.1, 2.5, 0);
@@ -416,7 +540,7 @@
         put([x + out[0], tall + out[1] + 0.03, z + out[2]], [0.36, 0.012, 0.055], { q, tone: GREEN });
       }
     };
-    for (const [x, z, h] of [[-4.6, 5.0, 1.2], [-3.4, 5.6, 1.5], [-2.2, 5.1, 1.1], [-1.0, 5.7, 1.35], [-4.3, 6.3, 1.0], [0.1, 2.0, 1.3], [2.1, 2.1, 1.1], [5.9, 2.5, 1.4], [7.6, 2.3, 1.15], [8.4, 4.6, 1.3], [-8.2, 1.6, 1.5], [-9.4, 2.6, 1.2], [-8.0, 3.7, 1.05], [9.6, 2.9, 1.0], [-7.5, 6.1, 1.3]]) palm(x, z, h);
+    for (const [x, z, h] of [[-4.6, 5.0, 1.2], [-3.4, 5.6, 1.5], [-2.2, 5.1, 1.1], [-1.0, 5.7, 1.35], [-4.3, 6.3, 1.0], [-3.3, 2.0, 1.3], [0, 2.0, 1.45], [3.5, 2.1, 1.3], [7.9, 2.3, 1.15], [8.4, 4.6, 1.3], [-8.2, 1.6, 1.5], [-9.4, 2.6, 1.2], [-8.0, 3.7, 1.05], [9.6, 2.9, 1.0], [-7.5, 6.1, 1.3]]) palm(x, z, h);
     // small houses with brick walls
     for (let i = 0; i < 7; i++) {
       const x = 1.3 + (i % 4) * 1.8 + (i > 3 ? 0.9 : 0), z = i > 3 ? 5.7 : 3.9, h = 0.42 + (i % 3) * 0.1;
@@ -440,7 +564,7 @@
           }
     }
     // a site crane over the unfinished tower
-    const cx = 5.25, cz = 1.7;
+    const cx = 6.6, cz = 1.5;
     for (let j = 0; j < 22; j++) put([cx, 0.25 + j * 0.44, cz], [0.075, 0.2, 0.075], { tone: SIGNAL });
     for (let j = 0; j < 16; j++) put([cx - 3.4 + j * 0.34, 9.95, cz], [0.155, 0.045, 0.045], { tone: SIGNAL });
     put([cx + 1.6, 9.7, cz], [0.3, 0.24, 0.16], { tone: DARK });
@@ -612,7 +736,7 @@ void main() {}`;
 
   const steelVertex = `${common}${move}
 uniform mat4 view;
-uniform vec3 tones[10];
+uniform vec3 tones[18];
 out vec3 world, local, radial;
 out float hot, bar;
 flat out vec3 axis, colour, span;
@@ -794,11 +918,11 @@ void main() {
   /* ---------- light, camera and movement for each shape ---------- */
 
   const linear = (hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
-  const tones = ['#1a2f4e', '#6d382c', '#d8d2c2', '#74859a', '#4b5c70', '#13263f', '#94503a', '#35604a', '#cf6d2c', '#27313d'].flatMap(linear);
+  const tones = ['#1a2f4e', '#6d382c', '#d8d2c2', '#74859a', '#4b5c70', '#13263f', '#94503a', '#35604a', '#cf6d2c', '#27313d', '#b9bdb9', '#9a9588', '#7c4429', '#7e8ea4', '#a5402f', '#a07f62', '#35323d', '#f6f3ea'].flatMap(linear);
   // per shape: camera [turn, height, distance, centre x y z] for a wide and a tall screen, the share of the free
   // room it may fill (across and up, wide and tall; more than 1 runs out of the picture), and the light
   const views = [
-    { wide: [0.72, 0.2, 43, 0.2, 2.5, 0], tall: [1.02, 0.2, 52, 0.7, 2.7, 0], fill: [1.02, 0.86, 0.94, 0.98], sun: 2.05, sky: 0.86, rim: 0, night: 0, fire: [0, 2, 0, 0], sparks: 0 },
+    { wide: [0.84, 0.16, 43, 0.2, 2.2, 0], tall: [1.06, 0.17, 52, 0.7, 2.4, 0], fill: [1.02, 0.86, 0.94, 0.98], sun: 2.05, sky: 0.86, rim: 0, night: 0, fire: [0, 2, 0, 0], sparks: 0 },
     { wide: [0.62, 0.32, 52, 0.4, 1.9, 1.2], tall: [1.0, 0.32, 63, 0.6, 2.4, 1.0], fill: [1.05, 0.9, 0.98, 0.98], sun: 0.95, sky: 0.42, rim: 0.42, night: 1, fire: [0, 1.6, 1.5, 0.7], sparks: 1 },
     { wide: [0.62, 0.42, 45, 0.6, 3.6, 0], tall: [0.98, 0.4, 58, 0.3, 4.2, 0], fill: [1.1, 1.03, 1.06, 1], sun: 0.6, sky: 0.3, rim: 0.36, night: 1, fire: [-3.5, 4.2, 0, 1.1], sparks: 0.35 },
     { wide: [1.2, 0.3, 40, 0.4, 2.2, 0], tall: [0.98, 0.3, 50, 0.4, 2.2, 0], fill: [1, 0.94, 1.5, 0.98], aside: 0.36, sun: 1.35, sky: 0.46, rim: 0.4, night: 1, fire: [-10, 3, 0, 1.0], sparks: 0 },

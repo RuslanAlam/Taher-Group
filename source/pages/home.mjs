@@ -6,6 +6,7 @@ import { history } from '../content/history.mjs';
 import { leads } from '../content/leadership.mjs';
 import { news } from '../content/news.mjs';
 import { purpose } from '../content/purpose.mjs';
+import { industryPath } from './industry.mjs';
 
 export const shortName = (name) => name.replace(/ Limited$/, '').replace(/^Alhaj /, '');
 export const nameLink = (to, c) =>
@@ -23,7 +24,7 @@ const sceneData = (scene, to) => {
   const { size, camera, flow, live, push, alt } = scene;
   return JSON.stringify({
     map: to(`assets/img/film/${scene.id}-map.webp`), size, camera, flow, live, push, alt,
-    wide: cut('wide'), tall: cut('tall'),
+    wide: cut('wide'), whole: cut('whole'),
   });
 };
 
@@ -33,7 +34,7 @@ const opening = ({ to }) => {
   return html`
 <section class="film" data-film aria-labelledby="hello">
   <div class="film-stage"><picture>
-    <source media="(max-aspect-ratio: 9/10)" srcset="${set('tall')}" sizes="100vw">
+    <source media="not all and (min-aspect-ratio: 9/10) and (min-height: 32.01rem)" srcset="${set('whole')}" sizes="(min-aspect-ratio: 9/10) 60vw, 100vw" width="1200" height="675">
     <img src="${to(filmFile(first, 'wide', first.wide.widths[0]))}" srcset="${set('wide')}" sizes="100vw" width="2000" height="1093" alt="${first.alt}" fetchpriority="high">
   </picture></div>
   <div class="film-text">
@@ -62,10 +63,10 @@ export const home = (tools) => {
   </div>
 </section>
 
-<section class="chain" data-chain aria-labelledby="chain-title">
+<section class="chain" id="chain" data-chain aria-labelledby="chain-title">
   <div class="chain-stage">
     <div class="chain-head">
-      <h2 id="chain-title">From ship to skyline</h2>
+      <h2 id="chain-title">From our ship to our skyline</h2>
       <p class="chain-bar" aria-hidden="true">${chain.map(() => html`<i></i>`)}</p>
     </div>
     <ol class="chain-steps">
@@ -75,7 +76,10 @@ export const home = (tools) => {
         <div class="chain-text">
           <h3>${step.title}</h3>
           <p>${step.text}</p>
-          <p><a class="link" href="${to(step.link.path)}">${step.link.label}</a></p>
+          <div class="chain-more">
+            <p><a class="link" href="${to(step.link.path)}">${step.link.label}</a></p>
+            ${step.real && html`<figure>${pic(step.real[0], step.real[1], { sizes: '15rem' })}<figcaption>${step.real[2]}</figcaption></figure>`}
+          </div>
         </div>
       </li>`)}
     </ol>
@@ -91,13 +95,13 @@ export const home = (tools) => {
     ${sectors.map((sector, i) => {
       const [photo, alt, cutout] = sector.photo;
       return html`
-    <article class="plate ${['navy', 'sheet', 'green', 'navy', 'sheet', 'navy'][i]}">
+    <article class="plate ${['navy', 'sheet', 'navy', 'green', 'sheet', 'navy'][i]}">
       <div class="plate-text">
-        <h3><a href="${to(`industries/#${sector.id}`)}">${sector.name}</a></h3>
+        <h3><a href="${to(industryPath(sector.id))}">${sector.name}</a></h3>
         <p>${sector.text}</p>
         <ul class="names">${sector.companies.map((c) => nameLink(to, c))}</ul>
       </div>
-      <div class="plate-photo${cutout && ' cutout'}">${pic(photo, alt, { sizes: '(min-width: 60rem) 60vw, 100vw' })}</div>
+      <div class="plate-photo${cutout ? ' cutout' : photo.startsWith('view-') ? ' stands' : ''}">${pic(photo, alt, { sizes: '(min-width: 60rem) 60vw, 100vw' })}</div>
     </article>`;
     })}
   </div>
@@ -119,6 +123,13 @@ export const home = (tools) => {
       ${pic('cement-bag', 'A green, red and white bag of Mostafa-Hakim cement, Taj Mahal brand', { sizes: '(min-width: 60rem) 20vw, 45vw', className: 'build-bag' })}
       <h3><a href="${to('products/#cement-bricks')}">Cement and bricks</a></h3>
       <p>Mostafa-Hakim cement, sold as the Taj Mahal brand, and machine-made bricks from the Golden Bricks factory.</p>
+    </article>
+    <article class="good air navy">
+      <div class="air-photo">${pic('view-cylinders', '3D view of seven oxygen cylinders from small to large, bright metal with green shoulders', { sizes: '(min-width: 60rem) 34vw, 80vw' })}</div>
+      <div>
+        <h3><a href="${to('products/#oxygen')}">Oxygen</a></h3>
+        <p>For hospitals, for industry and for cutting metal, from Golden Oxygen and H.M. Oxygen.</p>
+      </div>
     </article>
   </div>
 </section>

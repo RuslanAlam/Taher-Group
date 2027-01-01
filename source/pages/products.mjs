@@ -19,7 +19,7 @@ export const products = ({ to, pic, plate }) => ({
 ${opening({
   title: 'Products',
   text: 'Steel that holds buildings up, and the cement and bricks that go round it.',
-  extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#more">More products</a></li></ul>`,
+  extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#oxygen">Oxygen</a></li><li><a href="#more">More products</a></li></ul>`,
 })}
 
 <section class="sizes" id="bar" data-sizes data-mark="GOLDEN ISPAT B500CWR">
@@ -86,6 +86,17 @@ ${opening({
         <ul class="names">${['golden-bricks-works', 'mostafa-hakim-bricks'].map((id) => nameLink(to, company(id)))}</ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="air-band navy" id="oxygen">
+  <div class="air-photo">${pic('view-cylinders', 'Seven oxygen cylinders from small to large, bright metal with green shoulders', { sizes: '(min-width: 60rem) 45vw, 90vw' })}</div>
+  <div class="air-text">
+    <h2 data-roll>Oxygen</h2>
+    <p class="large">In cylinders, for hospitals, for industry and for cutting metal.</p>
+    <ul class="names">${['golden-oxygen', 'hm-oxygen'].map((id) => nameLink(to, company(id)))}</ul>
+    <p><a class="button" href="${to('industries/gas-logistics/')}">Gas and logistics</a></p>
+    <p class="meta">3D view, drawn for this website.</p>
   </div>
 </section>
 

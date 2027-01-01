@@ -3,10 +3,12 @@ import { companyPage } from './company.mjs';
 import { contact } from './contact.mjs';
 import { home } from './home.mjs';
 import { industries } from './industries.mjs';
+import { industryPage } from './industry.mjs';
 import { newsPage } from './news.mjs';
 import { products } from './products.mjs';
 import { story } from './story.mjs';
 import { sustainability } from './sustainability.mjs';
+import { industries as fields } from '../content/industries.mjs';
 import { profiles } from '../content/profiles.mjs';
 
 /** Every page: its folder, and the function that writes it. */
@@ -14,6 +16,7 @@ export const pages = new Map([
   ['', home],
   ['story/', story],
   ['industries/', industries],
+  ...Object.keys(fields).map((id) => [`industries/${id}/`, industryPage(id)]),
   ...Object.keys(profiles).map((id) => [`industries/${id}/`, companyPage(id)]),
   ['products/', products],
   ['community/', community],

@@ -102,6 +102,23 @@
     const headings = [...document.querySelectorAll('[data-roll]')];
     (document.fonts?.ready ?? Promise.resolve()).then(() => once(headings, { rootMargin: '0px 0px -14% 0px' }, roll));
 
+    // on a phone the industries cover each other like plates in a stack, so all are made equally tall
+    const stack = document.querySelector('.plates-stack');
+    if (stack) {
+      let width;
+      const level = () => {
+        stack.classList.remove('level');
+        stack.style.setProperty('--h', `${Math.max(...[...stack.children].map((plate) => Math.ceil(plate.getBoundingClientRect().height)))}px`);
+        stack.classList.add('level');
+      };
+      new ResizeObserver(() => {
+        if (width === stack.clientWidth) return;
+        width = stack.clientWidth;
+        level();
+      }).observe(stack);
+      document.fonts?.ready.then(level);
+    }
+
     // a long sentence that lights up word by word
     for (const text of document.querySelectorAll('[data-words]')) {
       const words = text.textContent.trim().split(/\s+/);

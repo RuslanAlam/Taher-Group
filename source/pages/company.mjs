@@ -2,10 +2,13 @@ import { html, opening, out } from '../layout.mjs';
 import { company } from '../content/companies.mjs';
 import { profiles } from '../content/profiles.mjs';
 import { shortName } from './home.mjs';
+import { industryPath, waySteps } from './industry.mjs';
 
+const path = (c) => industryPath(c.sector.id);
 const plainLink = ({ url, label }) => html`<a class="link" href="${url}">${label}</a>`;
 
-export const companyPage = (id) => ({ to, pic, plate, figure }) => {
+export const companyPage = (id) => (tools) => {
+  const { to, pic, plate, view, figure } = tools;
   const c = company(id);
   const p = profiles[id];
   return {
@@ -13,11 +16,14 @@ export const companyPage = (id) => ({ to, pic, plate, figure }) => {
     description: `${c.name}: ${p.lead}`,
     body: html`
 ${opening({
-  crumbs: [['Industries', to('industries/')], [c.sector.name, to(`industries/#${c.sector.id}`)]],
+  crumbs: [['Industries', to('industries/')], !path(c).endsWith(`/${id}/`) && [c.sector.name, to(path(c))]].filter(Boolean),
   title: p.title,
   text: p.lead,
   extra: p.website && html`<p>${out(p.website.url, p.website.label, 'button')}</p>`,
-  picture: p.photo && plate(p.photo, p.alt, { sizes: '100vw', eager: true }),
+  stands: Boolean(p.view),
+  picture: p.view
+    ? html`<figure>${view(p.view, p.alt, { sizes: '100vw', eager: true })}<figcaption class="wrap">${p.caption}</figcaption></figure>`
+    : plate(p.photo, p.alt, { sizes: '100vw', eager: true }),
 })}
 
 <section class="band wrap profile">
@@ -25,6 +31,7 @@ ${opening({
     <h2>${p.heading}</h2>
     ${p.history.map((text, i) => html`<p${!i && html` class="large"`}>${text}</p>`)}
     ${p.more && html`<p><a class="link" href="${to(p.more.path)}">${p.more.label}</a></p>`}
+    ${p.real && figure(p.real.photo, p.real.alt, p.real.caption, { sizes: '(min-width: 60rem) 55vw, 100vw' })}
   </div>
   <aside class="facts sheet">
     ${p.logo && pic(p.logo, `${p.title} logo`)}
@@ -32,7 +39,7 @@ ${opening({
   </aside>
 </section>
 
-${p.wide && html`<div class="wide">${figure(p.wide.photo, p.wide.alt, p.wide.caption, { sizes: '100vw', plate: p.wide.drawn ? 'drawn' : '' })}</div>`}
+${p.wide && html`<div class="wide">${figure(p.wide.photo, p.wide.alt, p.wide.caption, { sizes: '100vw' })}</div>`}
 
 ${p.quote && html`
 <section class="band navy">
@@ -92,6 +99,15 @@ ${p.quality && html`
   <h2>Links</h2>
   <ul class="link-list">${p.links.map((x) => html`<li>${out(x.url, x.label)}</li>`)}</ul>
 </section>
+
+${c.sector.id === 'real-estate' && html`
+<section class="band sheet" aria-labelledby="way-title">
+  <div class="wrap way-head">
+    <h2 id="way-title">From our ship to our skyline</h2>
+    <p class="large">The last step of the way: steel, cement and bricks become homes.</p>
+  </div>
+  <div class="wrap">${waySteps(tools, 'real-estate')}</div>
+</section>`}
 
 <section class="band navy">
   <div class="wrap">

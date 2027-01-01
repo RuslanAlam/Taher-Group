@@ -46,9 +46,8 @@ export const steelProducts = [
 ];
 
 export const moreProducts = [
-  { name: 'Oxygen', text: 'For hospitals, for industry and for cutting metal.', makers: ['golden-oxygen', 'hm-oxygen'] },
   { name: 'Liquefied petroleum gas', text: null, makers: ['golden-lpg'] },
   { name: 'Yarn, polyester and towels', text: null, makers: ['eagle-star-textile'], photo: ['yarn', 'Three cones of white yarn'] },
   { name: 'Spun jute', text: null, makers: ['mutual-jute-spinners'] },
-  { name: 'Apartments and building plots', text: null, makers: ['mostafa-hakim-housing'] },
+  { name: 'Apartments', text: null, makers: ['mostafa-hakim-housing'] },
 ];

@@ -103,6 +103,14 @@ export const news = [
     url: 'https://www.tbsnews.net/coronavirus-chronicle/covid-19-bangladesh/chattograms-mostafa-hakim-covid-19-isolation-centre',
   },
   {
+    date: '2021-07-15',
+    source: 'The Business Standard',
+    title: 'The EM Vitality, a tanker of 340 metres, reaches Chattogram',
+    text: 'H.M. Ship Breaking Industry brings her in for recycling, and a group director says where the iron goes.',
+    topics: ['ship-recycling', 'business'],
+    url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437',
+  },
+  {
     date: '2021-05-06',
     source: 'The Business Standard',
     title: 'Chattogram companies step in with oxygen',
