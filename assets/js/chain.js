@@ -922,11 +922,11 @@ void main() {
   // per shape: camera [turn, height, distance, centre x y z] for a wide and a tall screen, the share of the free
   // room it may fill (across and up, wide and tall; more than 1 runs out of the picture), and the light
   const views = [
-    { wide: [0.84, 0.16, 43, 0.2, 2.2, 0], tall: [1.06, 0.17, 52, 0.7, 2.4, 0], fill: [1.02, 0.86, 0.94, 0.98], sun: 2.05, sky: 0.86, rim: 0, night: 0, fire: [0, 2, 0, 0], sparks: 0 },
-    { wide: [0.62, 0.32, 52, 0.4, 1.9, 1.2], tall: [1.0, 0.32, 63, 0.6, 2.4, 1.0], fill: [1.05, 0.9, 0.98, 0.98], sun: 0.95, sky: 0.42, rim: 0.42, night: 1, fire: [0, 1.6, 1.5, 0.7], sparks: 1 },
-    { wide: [0.62, 0.42, 45, 0.6, 3.6, 0], tall: [0.98, 0.4, 58, 0.3, 4.2, 0], fill: [1.1, 1.03, 1.06, 1], sun: 0.6, sky: 0.3, rim: 0.36, night: 1, fire: [-3.5, 4.2, 0, 1.1], sparks: 0.35 },
-    { wide: [1.2, 0.3, 40, 0.4, 2.2, 0], tall: [0.98, 0.3, 50, 0.4, 2.2, 0], fill: [1, 0.94, 1.5, 0.98], aside: 0.36, sun: 1.35, sky: 0.46, rim: 0.4, night: 1, fire: [-10, 3, 0, 1.0], sparks: 0 },
-    { wide: [0.5, 0.26, 46, 0.4, 4.0, 0.6], tall: [0.62, 0.26, 54, 0.4, 4.5, 0], fill: [1.38, 0.99, 1.5, 1], sun: 2.1, sky: 0.88, rim: 0, night: 0, fire: [0, 3, 0, 0], sparks: 0 },
+    { wide: [0.84, 0.16, 43, 0.2, 2.2, 0], tall: [1.06, 0.17, 60, 0.7, 2.4, 0], fill: [1.02, 0.86, 0.86, 0.98], sun: 2.05, sky: 0.86, rim: 0, night: 0, fire: [0, 2, 0, 0], sparks: 0 },
+    { wide: [0.62, 0.32, 52, 0.4, 1.9, 1.2], tall: [1.0, 0.32, 76, 0.6, 2.4, 1.0], fill: [1.05, 0.9, 0.88, 0.98], sun: 0.95, sky: 0.42, rim: 0.42, night: 1, fire: [0, 1.6, 1.5, 0.7], sparks: 1 },
+    { wide: [0.62, 0.42, 45, 0.6, 3.6, 0], tall: [0.98, 0.4, 72, 0.3, 4.2, 0], fill: [1.1, 1.03, 0.92, 1], sun: 0.6, sky: 0.3, rim: 0.36, night: 1, fire: [-3.5, 4.2, 0, 1.1], sparks: 0.35 },
+    { wide: [1.2, 0.3, 40, 0.4, 2.2, 0], tall: [0.98, 0.3, 92, 0.4, 2.2, 0], fill: [1, 0.94, 0.9, 0.98], aside: 0.36, sun: 1.35, sky: 0.46, rim: 0.4, night: 1, fire: [-10, 3, 0, 1.0], sparks: 0 },
+    { wide: [0.5, 0.26, 46, 0.4, 4.0, 0.6], tall: [0.68, 0.5, 106, 0.4, 3.4, 0], fill: [1.38, 0.99, 0.94, 1], sun: 2.1, sky: 0.88, rim: 0, night: 0, fire: [0, 3, 0, 0], sparks: 0 },
   ];
 
   const perspective = (angle, ratio, near, far, dx, dy) => {
