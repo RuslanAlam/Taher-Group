@@ -37,7 +37,7 @@ export const industries = (tools) => {
 ${opening({
   title: 'Industries',
   text: 'Eight industries. Five of them join into one chain, from a ship on the beach to a finished home.',
-  extra: html`<ul class="jump">${sectors.map((s) => html`<li><a href="${to(industryPath(s.id))}">${s.name}</a></li>`)}</ul>`,
+  parts: sectors.map((s) => [s.name, to(industryPath(s.id))]),
 })}
 <section class="navy way-band" aria-labelledby="way-title">
   <div class="wrap way-head">

@@ -1,4 +1,4 @@
-import { html, out } from '../layout.mjs';
+import { html, opening, out } from '../layout.mjs';
 import { history } from '../content/history.mjs';
 import { purpose } from '../content/purpose.mjs';
 import { boards, directors, leads } from '../content/leadership.mjs';
@@ -9,20 +9,17 @@ export const story = ({ to, pic, plate, figure }) => ({
   description:
     'The family enterprise from Chattogram since 1960: the chairman and directors who lead it, its history, and its vision and purpose.',
   body: html`
-<section class="opening navy story-opening">
-  <div class="wrap opening-text">
-    <h1 data-roll>Our story</h1>
-    <div class="opening-side">
-      <p class="large">Our roots date to 1960, when the late Abdul Hakim founded the family’s construction firm in Chattogram. His sons carried it into ships and steel.</p>
-      <ul class="jump">
-        <li><a href="#leadership">Chairman and directors</a></li>
-        <li><a href="#history">History</a></li>
-        <li><a href="#purpose">Vision</a></li>
-        <li><a href="#boards">Boards</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
+${opening({
+  tone: 'navy',
+  title: 'Our story',
+  text: 'Our roots date to 1960, when the late Abdul Hakim founded the family’s construction firm in Chattogram. His sons carried it into ships and steel.',
+  parts: [
+    ['Chairman and directors', '#leadership'],
+    ['History', '#history'],
+    ['Vision', '#purpose'],
+    ['Boards', '#boards'],
+  ],
+})}
 
 <section class="band sheet" id="leadership">
   <div class="wrap">

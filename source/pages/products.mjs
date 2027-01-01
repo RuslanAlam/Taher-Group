@@ -21,7 +21,14 @@ export const products = (tools) => {
 ${opening({
   title: 'Products',
   text: 'Steel that holds buildings up, and the cement and bricks that go round it.',
-  extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#steel">Other steel</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#industrial-gases">Industrial gases</a></li><li><a href="#more">More products</a></li><li><a href="#real-estate">Real estate</a></li></ul>`,
+  parts: [
+    ['Reinforcing bar', '#bar'],
+    ['Other steel', '#steel'],
+    ['Cement and bricks', '#cement-bricks'],
+    ['Industrial gases', '#industrial-gases'],
+    ['More products', '#more'],
+    ['Real estate', '#real-estate'],
+  ],
   picture: plate('mill-hall', 'Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar', { sizes: '100vw', eager: true }),
 })}
 

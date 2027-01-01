@@ -101,16 +101,29 @@ export function toolsFor(path) {
   return { path, root, to, pic, plate, view, figure, row };
 }
 
-/** The opening of every inner page: a large title, a sentence beside it, a photograph below. */
-export const opening = ({ title, text, crumbs, picture, extra, tone = '' }) => html`
-<section class="opening${tone && ` ${tone}`}${picture && ' with-photo'}">
+/**
+ * The parts of a page, [name, link] each, joined in one bar. Where they stand on the page itself, the bar stays
+ * at the top of the screen and marks the part that is being read (site.js).
+ */
+const jump = (parts, title) => {
+  const stays = parts.some(([, link]) => link.startsWith('#'));
+  return html`
+<nav class="jump${stays ? ' stays' : ' many'}" aria-label="${stays ? 'On this page' : title}">
+  <ul>${parts.map(([name, link]) => html`<li><a href="${link}">${name}</a></li>`)}</ul>
+</nav>`;
+};
+
+/** The opening of every inner page: a large title, a sentence beside it, then the parts of the page and a photograph. */
+export const opening = ({ title, text, crumbs, picture, extra, parts, tone = '' }) => html`
+<section class="opening${tone && ` ${tone}`}">
   <div class="wrap opening-text">
     ${crumbs && html`<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([label, link]) => html`<li><a href="${link}">${label}</a></li>`)}</ol></nav>`}
     <h1 data-roll>${title}</h1>
     ${(text || extra) && html`<div class="opening-side">${text && html`<p class="large">${text}</p>`}${extra}</div>`}
   </div>
-  ${picture && html`<div class="opening-photo">${picture}</div>`}
-</section>`;
+</section>
+${parts && jump(parts, title)}
+${picture && html`<div class="opening-photo">${picture}</div>`}`;
 
 /** The check for 3D graphics, short enough to stand in the page itself. */
 const graphics = readFileSync(new URL('./graphics.js', import.meta.url), 'utf8')

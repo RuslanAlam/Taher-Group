@@ -37,7 +37,7 @@ export const tabs = [
     all: 'The whole story',
     parts: [
       { name: 'Chairman and directors', path: 'story/#leadership', text: 'The family members who lead the companies', photo: 'chairman' },
-      { name: 'History since 1960', path: 'story/#history', text: 'From a construction firm to ships and steel', photo: 'yard-front' },
+      { name: 'History since 1960', path: 'story/#history', text: 'From a construction firm to ships and steel', photo: 'ispat-gate' },
       { name: 'Vision and purpose', path: 'story/#purpose', text: 'What our companies work for', photo: 'mill-hall' },
       { name: 'Boards by company', path: 'story/#boards', text: 'Who sits on which board', photo: 'managing-director' },
     ],

@@ -40,7 +40,12 @@ ${opening({
   tone: 'green',
   title: 'Sustainability',
   text: 'Recycled ships give their steel back. Two of our yards at Sitalpur are authorised under the Hong Kong Convention, the international treaty on ship recycling.',
-  extra: html`<ul class="jump"><li><a href="#ship-to-steel">From ship to steel</a></li><li><a href="#training">Training and health</a></li><li><a href="#authorised">Our authorised yards</a></li><li><a href="#documents">Official documents</a></li></ul>`,
+  parts: [
+    ['From ship to steel', '#ship-to-steel'],
+    ['Training and health', '#training'],
+    ['Our authorised yards', '#authorised'],
+    ['Official documents', '#documents'],
+  ],
   picture: plate('yard-drill', 'Workers in helmets and orange suits train with a fire hose at Taher & Company’s ship recycling yard', { sizes: '100vw', eager: true }),
 })}
 

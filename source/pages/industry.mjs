@@ -54,7 +54,8 @@ const part = (tools, p, flip) => {
   const [name, alt, words, source] = p.view ?? p.photo ?? [];
   const caption = source ? html`${words} ${out(source.url, source.label)}` : words;
   const sizes = p.wide ? '(min-width: 60rem) 100vw, 98vw' : '(min-width: 60rem) 60vw, 90vw';
-  const kind = p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? (p.cutouts.length > 1 ? 'cutouts-part' : 'cutout-part') : name ? 'photo-part' : 'text-part';
+  // (a ship: her photograph on one side, and all there is to know about her on one sheet beside it)
+  const kind = p.ship ? 'photo-part ship' : p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? (p.cutouts.length > 1 ? 'cutouts-part' : 'cutout-part') : name ? 'photo-part' : 'text-part';
   return html`
 <section class="part ${kind}${flip && ' flip'}${p.tone && ` ${p.tone}`}" id="${p.id}" aria-labelledby="${p.id}-title">
   ${name && html`<div class="part-pictures">
@@ -66,7 +67,7 @@ const part = (tools, p, flip) => {
   <div class="part-text">
     <h2 id="${p.id}-title">${p.title}</h2>
     <div>
-      ${p.text?.map((text, i) => html`<p${!i && html` class="large"`}>${text}</p>`)}
+      ${p.text?.map((text, i) => html`<p${!i && !p.ship && html` class="large"`}>${text}</p>`)}
       ${p.people && html`<ul class="helm">${p.people.map((x) => person(tools, x))}</ul>`}
       ${p.facts && facts(p.facts)}
       ${p.links && html`<ul class="part-links">${p.links.map((x) => link(to, x))}</ul>`}
@@ -96,7 +97,7 @@ ${opening({
   crumbs: [['Industries', to('industries/')]],
   title: page.title,
   text: page.lead,
-  extra: html`<ul class="jump">${page.parts.map((p) => html`<li><a href="#${p.id}">${p.tab ?? p.title}</a></li>`)}${ours && html`<li><a href="#companies">${ours}</a></li>`}</ul>`,
+  parts: [...page.parts.map((p) => [p.tab ?? p.title, `#${p.id}`]), ...(ours ? [[ours, '#companies']] : [])],
   picture: plate(first.photo, first.alt, { sizes: '100vw', eager: true, cut: 'wide' }),
 })}
 ${page.numbers && html`
@@ -104,7 +105,7 @@ ${page.numbers && html`
   <dl>${page.numbers.list.map(([value, label]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
   <p class="meta">${page.numbers.note}</p>
 </section>`}
-${page.parts.map((p, i) => part(tools, p, i % 2 === 1))}
+${page.parts.map((p, i) => part(tools, p, i % 2 === 1 && !p.ship))}
 
 ${ours && html`<section class="band wrap firms" id="companies" aria-labelledby="firms-title">
   <h2 id="firms-title">${ours}</h2>
@@ -123,6 +124,7 @@ ${ours && html`<section class="band wrap firms" id="companies" aria-labelledby="
   <div class="wrap way-head">
     <h2 id="way-title">From our ship to our skyline</h2>
     <p class="large">One company’s work is the next one’s raw material.</p>
+    <p><a class="button watch" href="${to('#chain')}">Watch the film</a></p>
   </div>
   <div class="wrap">${waySteps(tools, id)}</div>
 </section>`,

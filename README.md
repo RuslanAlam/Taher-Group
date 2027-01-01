@@ -52,6 +52,17 @@ and directors, the film from our ship to our skyline, the industries, the produc
 community, the news and the contact. Each section in `source/pages/home.mjs` names the tab
 it belongs to (`data-tab`). The line above the tabs follows the part that is being read.
 
+### The bar with the parts of a page
+
+Under its title a page names its parts in one bar (`parts` in `opening()`, in the page's file).
+The bar stays at the top while the page is read and marks the part one is in. On a phone it
+slides sideways.
+
+### A ship on the ship recycling page
+
+`ship: true` in `source/content/industries.mjs` puts a ship on one sheet: her photograph, a few
+lines, six facts and the links to articles. Every ship looks the same.
+
 ## Putting it online
 
 GitHub Pages serves this repository (Settings, Pages, deploy from the branch `main`,
@@ -96,8 +107,8 @@ Google, set `searchEngines` to `true` in `source/content/site.mjs` and build onc
 * `assets/js/bar.js` rolls the glowing steel bar on Our Story: the years stand in the steel and
   cool down one after the other while the page is scrolled. Without it a line leads through
   the years.
-* `assets/js/site.js` opens the menu and the panels above the tabs, searches the lists, and
-  moves the line above the tabs.
+* `assets/js/site.js` opens the menu and the panels above the tabs, searches the lists, moves
+  the line above the tabs, and marks the part one is in on the bar under the title of a page.
 * The other small movements need no script.
 
 They are drawn live on the visitor's own phone or computer, without any outside library.

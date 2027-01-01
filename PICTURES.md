@@ -16,6 +16,7 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 | `yard-drill` | A drill with the water hose at Taher & Company's yard |
 | `shahin-yard`, `shahin-office` | Two photographs with Mohammed Shahin Alam. Made brighter and a little clearer; the faces were not changed |
 | `atban` | The tanker Atban on the beach. The picture had been pressed flat; it has its true proportions again. Round the ship the sky and the sand were continued: `atban-wide` and `atban-tall` are the cuts for laptops |
+| `atban-stern` | The Atban from behind, with her name, her home port and her number on the stern. Enlarged from 720 by 397 pixels |
 | `em-vitality` | The tanker EM Vitality from her bow, photographed in front of the ship recycling yard. By the family's word, the photographer works for their company and the picture is theirs. Enlarged from 600 by 450 pixels. It is also published at shipspotting.com/photos/3245983 |
 | `ship-hook`, `ship-cut`, `ship-lift`, `ship-block` | A crane lifts the first block off the bow of a ship, October 2023. Four photographs out of one picture; the time stamps were taken out |
 | `ship-hold`, `ship-side`, `ship-stern` | Ships at later stages of recycling. Three photographs out of one picture; a time stamp was taken out |

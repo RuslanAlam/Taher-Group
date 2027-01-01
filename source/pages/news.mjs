@@ -11,7 +11,11 @@ export const newsPage = () => {
 ${opening({
   title: 'News',
   text: 'Press coverage of our companies and the foundation, with films, brochures and official documents.',
-  extra: html`<ul class="jump"><li><a href="#news">Press</a></li><li><a href="#documents">Documents</a></li><li><a href="#films">Films</a></li></ul>`,
+  parts: [
+    ['Press', '#news'],
+    ['Documents', '#documents'],
+    ['Films', '#films'],
+  ],
 })}
 <section class="wrap press">
   <h2 class="sr">In the news</h2>

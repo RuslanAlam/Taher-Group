@@ -141,6 +141,58 @@
     learn();
   }
 
+  /* ---------- the bar with the parts of the page: it marks the part that is being read ---------- */
+
+  const jump = document.querySelector('.jump.stays');
+  let held = 0; // until then a jump is under way, and the header stays aside
+  if (jump) {
+    const list = jump.firstElementChild;
+    const parts = [...jump.querySelectorAll('a[href^="#"]')]
+      .map((link) => ({ link, place: document.getElementById(link.hash.slice(1)) }))
+      .filter(({ place }) => place);
+    let now = null, due = 0, chosen = location.hash;
+    // on a phone the bar is wider than the screen: this brings a name to its middle
+    const show = (link, behavior = calm ? 'instant' : 'smooth') => {
+      const cell = link?.parentElement;
+      list.scrollTo({ left: cell ? cell.offsetLeft - (list.clientWidth - cell.offsetWidth) / 2 : 0, behavior });
+    };
+    // with the keyboard only: under a finger the bar must stay where it is, or the tap is lost
+    jump.addEventListener('focusin', ({ target }) => target.matches(':focus-visible') && show(target, 'instant'));
+    const mark = () => {
+      due = 0;
+      const line = jump.offsetHeight + innerHeight / 4;
+      const tops = parts.map(({ place }) => place.getBoundingClientRect().top);
+      let i = tops.findLastIndex((top) => top <= line);
+      const at = parts[i];
+      if (at) {
+        // where two parts stand side by side, the one that was asked for counts, or else the first
+        const beside = parts.filter((_, k) => Math.abs(tops[k] - tops[i]) < 2);
+        i = parts.indexOf(beside.find(({ link }) => link.hash === chosen) ?? beside[0]);
+      }
+      const next = at && (at.place.closest('section') ?? at.place).getBoundingClientRect().bottom > line ? parts[i].link : null;
+      if (next === now) return;
+      now?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'location');
+      now = next;
+      // unless somebody is in the bar with the keyboard
+      if ((now || !at) && !jump.querySelector(':focus-visible')) show(now);
+    };
+    const soon = () => (due ||= requestAnimationFrame(mark));
+    addEventListener('scroll', soon, { passive: true });
+    addEventListener('resize', soon);
+    mark();
+    // after a jump the part begins right under the bar, so the header does not come back for it
+    const jumps = ({ hash }) => parts.some(({ link }) => link.hash === hash);
+    if (jumps(location)) root.classList.add('away');
+    jump.addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link || !jumps(link)) return;
+      held = event.timeStamp + 1500;
+      chosen = link.hash;
+      root.classList.add('away');
+    });
+  }
+
   /* ---------- the header steps aside while reading on, and returns on the way up ---------- */
 
   let last = scrollY, way = 0;
@@ -152,7 +204,7 @@
       last = now;
       if (now < 90) root.classList.remove('away');
       else if (way > 24) root.classList.add('away');
-      else if (way < -48) root.classList.remove('away');
+      else if (way < -48 && performance.now() > held) root.classList.remove('away');
     },
     { passive: true },
   );

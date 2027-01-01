@@ -24,6 +24,7 @@
  {"name": "safety-extinguisher", "w": 865, "h": 509, "widths": [865, 560]},
  {"name": "safety-classroom", "w": 1148, "h": 596, "widths": [1148, 640]},
  {"name": "atban", "w": 2400, "h": 1350, "widths": [2400, 1600, 1100, 700, 480], "wide": {"name": "atban-wide", "w": 2400, "h": 960, "widths": [2400, 1600]}, "tall": {"name": "atban-tall", "w": 1600, "h": 1675, "widths": [1600, 1100]}},
+ {"name": "atban-stern", "w": 1440, "h": 794, "widths": [1440, 960, 600]},
  {"name": "em-vitality", "w": 1600, "h": 1200, "widths": [1600, 1100, 700, 480]},
  {"name": "golden-bricks", "w": 2000, "h": 1334, "widths": [2000, 1400, 900, 560]},
  {"name": "cement-bag", "w": 935, "h": 1093, "widths": [935, 520]},
