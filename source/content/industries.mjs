@@ -7,6 +7,7 @@
  * numbers  large figures under the opening, and the line that says whose figures they are
  * parts    what follows, from top to bottom:
  *   id, title, text   one or more paragraphs
+ *   tab               a shorter name for the list of parts at the top
  *   photo or view     name in images.json, description, and a line below the picture
  *   cutouts           pictures cut out of photographs: name and description
  *   tone              navy, green or sheet; without it the part stands on off-white
@@ -40,6 +41,7 @@ export const industries = {
       {
         id: 'atban',
         title: 'Our ship: the Atban',
+        tab: 'The Atban',
         text: [
           'She was a VLCC, a very large crude carrier: one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year.',
           'In 2019 Mohammed Shahin Alam, the ship’s agent, sold her for almost 25 million US dollars to Mohammad Manjur Alam. The ship stayed in the family: his H.M. yard took her apart.',
@@ -58,6 +60,7 @@ export const industries = {
       {
         id: 'yard',
         title: 'Taher & Company’s yard',
+        tab: 'The yard',
         text: [
           'A wide paved court leads to the beach where the ships lie. Walkways and safety lines are marked on the ground.',
           'Two of our yards at Sitalpur, Taher & Company and H.M. Shipping Lines, are authorised under the Hong Kong Convention, the international treaty on safe ship recycling.',
@@ -70,6 +73,7 @@ export const industries = {
       {
         id: 'drill',
         title: 'Water drill at the yard',
+        tab: 'Water drill',
         text: ['Workers in helmets and orange suits train together with the fire hose at Taher & Company’s yard.'],
         photo: ['yard-drill', 'Workers in helmets and orange suits aim a fire hose across Taher & Company’s ship recycling yard', null],
         wide: true,
@@ -78,6 +82,7 @@ export const industries = {
       {
         id: 'leadership',
         title: 'Leadership at the yards',
+        tab: 'Leadership',
         people: [
           {
             name: 'Mohammed Shahin Alam',
@@ -115,6 +120,7 @@ export const industries = {
       {
         id: 'em-vitality',
         title: 'The next giant: EM Vitality',
+        tab: 'EM Vitality',
         text: [
           'In July 2021 H.M. Ship Breaking Industry brought in a second tanker of the same length, 340 metres, built in Japan in 1996. The Business Standard reported that more than 500 people were at work on her.',
         ],
@@ -133,6 +139,7 @@ export const industries = {
       {
         id: 'golden-iron-works',
         title: 'Golden Iron Works, 1984',
+        tab: 'Golden Iron Works',
         text: ['Our first steel mill stands at Sitakunda and makes mild steel bar.', 'A second mill, Golden Steel Alloy Works, followed in 1987.'],
         view: ['view-iron-works', 'Golden Iron Works: a grey gate with the name in blue Bengali letters, and beside it a two-storey works of red brick with a clean yard in front', `Golden Iron Works, Sitakunda. ${drawn}`],
         links: [{ url: 'https://mostafahakim.com/concern/', label: 'Listing on mostafahakim.com' }],
@@ -140,6 +147,7 @@ export const industries = {
       {
         id: 'golden-ispat',
         title: 'Golden Ispat, 2017',
+        tab: 'Golden Ispat',
         text: ['At Kumira the billets are rolled straight after casting, while they are still hot. They leave the mill as ribbed bar with the name Golden Ispat in the steel.'],
         view: ['view-golden-ispat', ispatView, `Golden Ispat, Kumira. ${drawn}`],
         tone: 'sheet',
@@ -148,6 +156,7 @@ export const industries = {
       {
         id: 'hm-steel',
         title: 'H.M. Steel, 2021',
+        tab: 'H.M. Steel',
         text: ['Our newest mill stands on 25 acres at Juldha, Karnaphuli. It melts steel, casts it into billets and rolls them into bar. A laboratory in the mill tests the steel.'],
         photo: ['mill-aerial', 'The H.M. Steel mill from the air: a long blue hall among fields and trees', 'H.M. Steel, Juldha, Karnaphuli'],
         wide: true,
@@ -182,6 +191,7 @@ export const industries = {
       {
         id: 'logistics',
         title: 'DAB, more than 200 trucks',
+        tab: 'DAB trucks',
         text: ['DAB is our own logistics and distribution company. Its fleet of more than 200 trucks, tippers and long trailers, carries our steel and our materials by road.'],
         cutouts: [['cut-truck', 'A yellow tipper truck with the name DAB on its front and door'], ['cut-trailer', 'A yellow tractor unit with the name DAB on its front and door, and a long trailer behind it']],
         tone: 'sheet',
@@ -189,6 +199,7 @@ export const industries = {
       {
         id: 'filling-station',
         title: 'DAB Filling Station',
+        tab: 'Filling station',
         text: ['Our gas filling station stands at Kumira, on the highway between Dhaka and Chattogram.'],
       },
     ],

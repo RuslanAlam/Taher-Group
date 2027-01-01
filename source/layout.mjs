@@ -111,11 +111,24 @@ const credits = (text) => {
 const lines = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"/></svg>');
 const cross = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>');
 
+/** The panel of a tab: every part of its section, with a picture. It stays hidden without JavaScript. */
+const tray = ({ to, pic }, { path, label, title, parts, sites }) => html`
+    <div class="tray" id="tab-${label.toLowerCase()}" role="group" aria-label="${title}" hidden>
+      <p class="tray-title"><a href="${to(path)}">${title} <span>Open the page</span></a></p>
+      <ul>
+        ${parts.map((p) => html`
+        <li${p.lead && html` class="lead"`}><a href="${to(p.path)}">${pic(p.photo, '', { sizes: p.lead ? '12rem' : '5.5rem', className: p.photo.startsWith('cut-') || p.photo.startsWith('view-') || p.photo === 'yarn' ? 'whole' : '' })}<span><b>${p.name}</b> <span>${p.text}</span></span></a></li>`)}
+        ${sites && officialSites.map((s) => html`
+        <li><a href="${s.url}" target="_blank" rel="noopener">${pic(s.logo, '', { sizes: '5.5rem', className: 'whole' })}<span><b>${s.name}${outIcon}</b> <span>${s.domain}</span></span><span class="sr"> (opens in a new tab)</span></a></li>`)}
+      </ul>
+    </div>`;
+
 export function layout({ path, title, description, body, tools, page = '', scripts = [] }) {
   const { to } = tools;
   const current = (target) =>
     path === target ? raw(' aria-current="page"') : target && path.startsWith(target) ? raw(' aria-current="true"') : '';
   const address = site.address?.replace(/\/?$/, '/');
+  const trays = html`${tabs.map((tab) => tray(tools, tab))}`;
   const logo = (extra = '') =>
     html`<img src="${to('assets/img/logo-wide.svg')}" width="477" height="94" alt="Taher Group, since 1960"${raw(extra)}>`;
   return `<!doctype html>
@@ -142,7 +155,7 @@ ${site.searchEngines ? '' : '<meta name="robots" content="noindex, nofollow">\n'
 <script src="${to('assets/js/site.js')}" defer></script>${scripts
     .map((name) => `\n<script src="${to(`assets/js/${name}.js`)}" defer></script>`)
     .join('')}
-<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".dock a, .menu a:not([target])"},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".tabs a:not([target]), .menu a:not([target])"},"eagerness":"moderate"}]}</script>
 </head>
 <body${page && ` class="${page}"`}>
 ${html`<a class="skip" href="#main">Skip to content</a>
@@ -150,9 +163,12 @@ ${html`<a class="skip" href="#main">Skip to content</a>
   <a class="brand" href="${to()}"${current('')}>${logo()}</a>
   <a class="menu-button" href="#all-pages"><span>Menu</span>${lines}</a>
 </header>
-<nav class="dock" aria-label="Main">
-  <ul>${tabs.map((tab) => html`<li><a href="${to(tab.path)}"${current(tab.path)}><span>${tab.label}</span></a></li>`)}</ul>
-  <i class="dock-progress" aria-hidden="true"></i>
+<nav class="tabs" aria-label="Main">
+  <div class="dock">
+    <ul>${tabs.map((tab) => html`<li><a href="${to(tab.path)}"${current(tab.path)}><span>${tab.label}</span></a></li>`)}</ul>
+    <i class="dock-progress" aria-hidden="true"></i>
+  </div>
+  <div class="trays">${trays}</div>
 </nav>
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="top">
@@ -196,7 +212,7 @@ ${html`<footer class="foot navy" id="all-pages">
   </div>
   <div class="wrap foot-end">
     ${/\/view-/.test(body.text) && html`<p>Pictures marked “3D view” were drawn for this website.</p>`}
-    ${credits(body.text)}
+    ${credits(body.text + trays.text)}
     <p>© ${site.year} Taher Group</p>
   </div>
 </footer>`}

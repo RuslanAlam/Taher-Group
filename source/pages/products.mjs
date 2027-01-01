@@ -19,7 +19,7 @@ export const products = ({ to, pic, plate }) => ({
 ${opening({
   title: 'Products',
   text: 'Steel that holds buildings up, and the cement and bricks that go round it.',
-  extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#oxygen">Oxygen</a></li><li><a href="#more">More products</a></li></ul>`,
+  extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#steel">Billets and other steel</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#oxygen">Oxygen</a></li><li><a href="#more">More products</a></li></ul>`,
 })}
 
 <section class="sizes" id="bar" data-sizes data-mark="GOLDEN ISPAT B500CWR">
@@ -52,7 +52,7 @@ ${opening({
   <p class="wrap note">The bar above is a drawing. Weights are worked out from the size, for steel of 7,850 kg per cubic metre; delivered bar varies within the limits of its standard.</p>
 </section>
 
-<section class="band sheet">
+<section class="band sheet" id="steel">
   <div class="wrap">
     <h2 data-roll>Steel from our mills</h2>
     <ul class="products steel">

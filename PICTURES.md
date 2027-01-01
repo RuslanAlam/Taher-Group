@@ -65,6 +65,7 @@ new picture under the same name, and take `credit` out of its line in
 | `film/…` | The opening: six of the photographs above, as `…-wide` for laptops and whole for phones. Round the Atban, the sky and the sand were continued to fill a laptop's screen. The files called `…-map` say how near each part of a picture is; the movement is added on the screen |
 | `model-…` | Still pictures of the ship that becomes a city: a drawing. The ship follows the Atban, the two blue-grey towers follow Mostafa Hakim Valley, the rest is no real place |
 | `bar-…` | Still pictures of the drawn steel bar |
+| `mark-hkc`, `mark-irs`, `mark-classnk` | Round symbols for the authorised yards on the Sustainability page. They name the scheme or the society and are **not** the official marks. When the certificates or the official mark files are at hand, those can take their place, within the rules of each society |
 | `share` | The H.M. Steel mill and the logo, for shared links |
 | `logo`, `logo-wide`, `favicon`, `apple-touch-icon` | The Taher Group logo, redrawn from the group's logo with the year 1960 |
 

@@ -11,7 +11,7 @@ ${opening({
   tone: 'green',
   title: 'Our philanthropic initiatives',
   text: 'The family’s welfare foundation has worked in Chattogram since 1977: in schools, hospitals, places of worship and relief.',
-  extra: html`<p><a class="button" href="${to('community/institutions/')}">Find an institution</a></p>`,
+  extra: html`<ul class="jump"><li><a href="#college">The college</a></li><li><a href="#areas">Areas of work</a></li><li><a href="#relief">In times of need</a></li><li><a href="${to('community/institutions/')}">Find an institution</a></li></ul>`,
   picture: plate('college', college.alt, { sizes: '100vw', eager: true }),
 })}
 
@@ -45,7 +45,7 @@ ${opening({
   <p><a class="button" href="${to('community/institutions/')}">All institutions and projects</a></p>
 </section>
 
-<section class="band green">
+<section class="band green" id="relief">
   <div class="wrap relief">
     <h2 data-roll>In times of need</h2>
     <div class="relief-photos">

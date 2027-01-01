@@ -80,6 +80,7 @@ ${opening({
   crumbs: [['Industries', to('industries/')]],
   title: page.title,
   text: page.lead,
+  extra: html`<ul class="jump">${page.parts.map((p) => html`<li><a href="#${p.id}">${p.tab ?? p.title}</a></li>`)}<li><a href="#companies">Our companies</a></li></ul>`,
   stands: Boolean(first.view),
   picture: first.view
     ? html`<figure>${view(first.view, first.alt, { sizes: '100vw', eager: true })}<figcaption class="wrap">${first.caption}</figcaption></figure>`
@@ -92,7 +93,7 @@ ${page.numbers && html`
 </section>`}
 ${page.parts.map((p, i) => part(tools, p, i % 2 === 1))}
 
-<section class="band wrap firms" aria-labelledby="firms-title">
+<section class="band wrap firms" id="companies" aria-labelledby="firms-title">
   <h2 id="firms-title">Our companies</h2>
   <ul>
     ${sector.companies.map((c) => html`

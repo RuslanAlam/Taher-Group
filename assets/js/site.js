@@ -26,6 +26,54 @@
     addEventListener('pagehide', () => menu.open && menu.close());
   }
 
+  /* ---------- tabs: each opens a panel with the parts of its section ---------- */
+
+  const tabs = document.querySelector('.tabs');
+  if (tabs) {
+    const trays = tabs.querySelector('.trays');
+    const links = [...tabs.querySelectorAll('.dock a')];
+    let open = null;
+    const show = (link) => {
+      if (open) {
+        open.setAttribute('aria-expanded', 'false');
+        trays.children[links.indexOf(open)].hidden = true;
+      }
+      open = link;
+      tabs.classList.toggle('open', Boolean(open));
+      if (!open) return;
+      open.setAttribute('aria-expanded', 'true');
+      const tray = trays.children[links.indexOf(open)];
+      tray.hidden = false;
+      tray.scrollTop = 0;
+    };
+    links.forEach((link, i) => {
+      link.setAttribute('role', 'button');
+      link.setAttribute('aria-expanded', 'false');
+      link.setAttribute('aria-controls', trays.children[i].id);
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return; // opens the page beside this one
+        event.preventDefault();
+        show(open === link ? null : link);
+        // with the keyboard the next stop is the first entry of the panel
+        if (open && event.detail === 0) trays.children[i].querySelector('a').focus();
+      });
+      link.addEventListener('keydown', (event) => {
+        if (event.key !== ' ') return;
+        event.preventDefault();
+        link.click();
+      });
+    });
+    trays.addEventListener('click', (event) => (event.target === trays || event.target.closest('a')) && show(null));
+    tabs.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !open) return;
+      const back = open;
+      show(null);
+      back.focus();
+    });
+    tabs.addEventListener('focusout', (event) => open && event.relatedTarget && !tabs.contains(event.relatedTarget) && show(null));
+    addEventListener('pagehide', () => show(null));
+  }
+
   /* ---------- the header steps aside while reading on, and returns on the way up ---------- */
 
   let last = scrollY, way = 0;

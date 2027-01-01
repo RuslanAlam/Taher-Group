@@ -236,7 +236,7 @@ header.top { position: sticky; z-index: 30; top: 0; transition: transform 0.35s 
 
 .dock {
   position: fixed;
-  z-index: 25;
+  z-index: 32;
   left: 50%;
   bottom: max(0.75rem, env(safe-area-inset-bottom));
   width: max-content;
@@ -278,6 +278,13 @@ header.top { position: sticky; z-index: 30; top: 0; transition: transform 0.35s 
 .dock a[aria-current]::before { background: var(--paper); view-transition-name: tab; }
 .dock a[aria-current]:focus-visible { --fg: var(--navy); }
 .dock a:focus-visible { outline-offset: -4px; }
+/* the tab whose panel is open looks like the panel; the tab of the page steps back meanwhile */
+.open .dock a[aria-current] { color: inherit; }
+.open .dock a[aria-current]::before { background: rgb(245 243 236 / 0.16); }
+.dock a[aria-expanded="true"],
+.open .dock a[aria-current][aria-expanded="true"] { color: var(--navy); --fg: var(--navy); }
+.dock a[aria-expanded="true"]::before,
+.open .dock a[aria-current][aria-expanded="true"]::before { background: var(--paper); }
 .dock span { position: relative; }
 .dock-progress {
   position: absolute;
@@ -298,6 +305,67 @@ header.top { position: sticky; z-index: 30; top: 0; transition: transform 0.35s 
   .dock { bottom: max(1.25rem, env(safe-area-inset-bottom)); }
   .dock a { min-height: 3.25rem; font-stretch: 106%; }
   .brand img { width: 15.25rem; }
+}
+
+/* the panel of a tab */
+.trays { display: none; position: fixed; z-index: 31; inset: 0; background: rgb(9 20 35 / 0.62); touch-action: none; }
+.open .trays { display: block; animation: veil-in 0.25s both; }
+@keyframes veil-in { from { background: rgb(9 20 35 / 0); } }
+.tray {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--under) + 0.4rem);
+  width: min(66rem, 100% - 1rem);
+  max-height: calc(100vh - var(--under) - 1.2rem);
+  max-height: calc(100svh - var(--under) - 1.2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.35rem 1rem 1.25rem;
+  background: var(--paper);
+  color: var(--navy);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.1rem), calc(100% - 1.1rem) 100%, 0 100%);
+  transform: translateX(-50%);
+  touch-action: pan-y;
+  --fg: var(--navy);
+  --soft: #4a596c;
+}
+.open .tray { animation: tray-in 0.38s var(--ease) both; }
+@keyframes tray-in { from { transform: translate(-50%, 1.5rem); opacity: 0; } }
+.tray-title { max-width: none; margin: 0; }
+.tray-title a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.4rem;
+  font-size: 1.35rem;
+  font-weight: 640;
+  font-stretch: 114%;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.tray-title span { font-size: 1rem; font-weight: 560; font-stretch: 100%; letter-spacing: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; white-space: nowrap; }
+.tray li { border-top: 1px solid var(--line); }
+.tray li a { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem; align-items: center; min-height: 4.25rem; padding-block: 0.4rem; text-decoration: none; }
+.tray img { width: 5.25rem; height: 3.5rem; object-fit: cover; }
+.tray img.whole { object-fit: contain; }
+.tray img[src*="/chairman-"],
+.tray img[src*="/managing-director-"] { object-position: 50% 18%; }
+.tray img[src*="/college-"] { object-position: 50% 30%; }
+.tray li + li + li img[src*="/college-"] { height: 3.5rem; object-fit: none; object-position: 82% 12%; }
+.tray b { display: block; font-size: 1.0625rem; font-weight: 640; font-stretch: 106%; line-height: 1.2; letter-spacing: -0.01em; }
+.tray li a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.tray li a span > span { display: block; margin-top: 0.15rem; color: var(--soft); font-size: 1rem; line-height: 1.3; }
+.tray :focus-visible { outline-offset: -3px; }
+@media (min-width: 60rem) {
+  .tray { padding: 0.6rem 1.75rem 1.75rem; }
+  .tray ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
+  .tray ul:has(.lead) { grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr)); }
+  .tray li a { min-height: 5.6rem; }
+  .tray .lead { grid-row: 1 / span 4; }
+  .tray .lead a { grid-template-columns: minmax(0, 1fr); align-content: start; height: 100%; padding-top: 1rem; }
+  .tray .lead img { width: 100%; height: auto; aspect-ratio: 16 / 11; }
+  .tray .lead b { font-size: 1.35rem; }
 }
 
 .menu {
@@ -688,8 +756,20 @@ html:not(.away) .live .chain-head { transform: translateY(var(--bar)); }
 .opening-photo img { width: 100%; }
 .crumbs ol { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 .crumbs a { display: inline-block; padding-block: 0.6rem; font-weight: 560; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
-.jump { display: flex; flex-wrap: wrap; gap: 0.1rem 1.6rem; }
-.jump a { display: inline-block; padding-block: 0.55rem; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
+/* the parts of a page, as small tabs */
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  box-shadow: inset 0 0 0 1px var(--fg);
+  font-size: 1rem;
+  font-weight: 580;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.jump a:hover { background: var(--fg); color: var(--bg); }
 @media (min-width: 60rem) {
   .opening-text { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem 2.5rem; align-items: end; }
   .opening:not(.stands) .opening-photo img { height: clamp(17rem, 58vw, 48rem); object-fit: cover; }
@@ -1126,6 +1206,10 @@ html:not(.js) .sizes-hint { display: none; }
 .yards h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); }
 .yards h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 .yards .meta { margin: 0.4rem 0 1.25rem; }
+.marks { display: flex; flex-wrap: wrap; gap: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+.marks li { width: 7.5rem; font-size: 1rem; line-height: 1.3; }
+.marks img { width: 6.25rem; margin-bottom: 0.6rem; }
+.marks b { display: block; font-weight: 640; font-stretch: 108%; }
 .yards dl > div { padding-block: 0.7rem; border-top: 1px solid var(--line); }
 .yards dt { color: var(--soft); }
 .yards dd { font-weight: 560; }
@@ -1267,5 +1351,5 @@ img[src*="/atban-"] { object-position: 24% 50%; }
 /* ---------- paper ---------- */
 
 @media print {
-  .dock, .menu, .film-controls, .finder, .menu-button { display: none !important; }
+  .tabs, .menu, .film-controls, .finder, .menu-button { display: none !important; }
 }

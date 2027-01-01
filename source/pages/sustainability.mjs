@@ -1,22 +1,32 @@
 import { html, opening, out } from '../layout.mjs';
 import { imoList } from '../content/companies.mjs';
 
+/** Round marks drawn for this site; they are not the official marks of these bodies. */
+const marks = {
+  hkc: ['HKC', 'Hong Kong Convention'],
+  irs: ['IRS', 'Indian Register of Shipping'],
+  classnk: ['ClassNK', 'Nippon Kaiji Kyokai, Japan'],
+};
+
 const yards = [
   {
     name: 'Taher & Company',
     path: 'industries/taher-and-company/',
+    marks: ['hkc', 'irs'],
     facts: [
       ['Authorisation', html`<span class="keep">BSRB/2025/SRF-015</span>`],
       ['Valid until', '29 October 2030'],
+      ['Green certification', 'Indian Register of Shipping (IRS)'],
     ],
   },
   {
     name: 'H.M. Shipping Lines',
     path: 'industries/#hm-shipping-lines',
+    marks: ['hkc', 'irs', 'classnk'],
     facts: [
       ['Authorisation', html`<span class="keep">BSRB/2025/SRF-006</span>`],
       ['Valid until', '29 October 2030'],
-      ['Certificate', 'ClassNK, as reported by The Business Standard'],
+      ['Green certification', 'Indian Register of Shipping (IRS); ClassNK, as reported by The Business Standard'],
     ],
   },
 ];
@@ -30,10 +40,11 @@ ${opening({
   tone: 'green',
   title: 'Sustainability',
   text: 'Recycled ships give their steel back. Two of our yards at Sitalpur are authorised under the Hong Kong Convention, the international treaty on ship recycling.',
+  extra: html`<ul class="jump"><li><a href="#ship-to-steel">From ship to steel</a></li><li><a href="#authorised">Our authorised yards</a></li><li><a href="#documents">Official documents</a></li></ul>`,
   picture: plate('yard-drill', 'Workers in helmets and orange suits train with a fire hose at Taher & Company’s ship recycling yard', { sizes: '100vw', eager: true }),
 })}
 
-<section class="band wrap about">
+<section class="band wrap about" id="ship-to-steel">
   <h2>From ship to steel</h2>
   <div>
     <p class="large">A ship is mostly steel. At the end of its working life, that steel can become bar for houses, roads and bridges.</p>
@@ -50,10 +61,12 @@ ${opening({
       <article>
         <h3><a href="${to(y.path)}">${y.name}</a></h3>
         <p class="meta">Sitalpur, Sitakunda, Chattogram</p>
+        <ul class="marks">${y.marks.map((id) => html`<li><img src="${to(`assets/img/mark-${id}.svg`)}" width="128" height="128" alt="" loading="lazy" decoding="async"><span><b>${marks[id][0]}</b> ${marks[id][1]}</span></li>`)}</ul>
         <dl>${y.facts.map(([term, value]) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`)}</dl>
       </article>`)}
     </div>
     <p class="yards-note">The Bangladesh Ship Recycling Board issues these authorisations under the Hong Kong Convention, which has been in force since 26 June 2025. Each authorisation covers one named yard. ${out(imoList, 'List of 17 November 2026, International Maritime Organization (PDF)')}</p>
+    <p class="yards-note meta">The round symbols were drawn for this website. They are not the official marks of these bodies.</p>
   </div>
 </section>
 
@@ -68,7 +81,7 @@ ${opening({
   </div>
 </section>
 
-<section class="band wrap links-band">
+<section class="band wrap links-band" id="documents">
   <h2>Official documents</h2>
   <ul class="link-list">
     <li>${out(imoList, 'Authorised ship recycling facilities, International Maritime Organization (PDF)')}</li>

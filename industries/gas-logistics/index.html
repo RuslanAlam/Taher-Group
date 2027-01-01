@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="../../assets/js/site.js" defer></script>
-<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".dock a, .menu a:not([target])"},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".tabs a:not([target]), .menu a:not([target])"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="industry">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,9 +29,74 @@
   <a class="brand" href="../../"><img src="../../assets/img/logo-wide.svg" width="477" height="94" alt="Taher Group, since 1960"></a>
   <a class="menu-button" href="#all-pages"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"/></svg></a>
 </header>
-<nav class="dock" aria-label="Main">
-  <ul><li><a href="../../story/"><span>Story</span></a></li><li><a href="../../industries/" aria-current="true"><span>Industries</span></a></li><li><a href="../../products/"><span>Products</span></a></li><li><a href="../../community/"><span>Community</span></a></li><li><a href="../../contact/"><span>Contact</span></a></li></ul>
-  <i class="dock-progress" aria-hidden="true"></i>
+<nav class="tabs" aria-label="Main">
+  <div class="dock">
+    <ul><li><a href="../../story/"><span>Story</span></a></li><li><a href="../../industries/" aria-current="true"><span>Industries</span></a></li><li><a href="../../products/"><span>Products</span></a></li><li><a href="../../community/"><span>Community</span></a></li><li><a href="../../contact/"><span>Contact</span></a></li></ul>
+    <i class="dock-progress" aria-hidden="true"></i>
+  </div>
+  <div class="trays">
+    <div class="tray" id="tab-story" role="group" aria-label="Our story" hidden>
+      <p class="tray-title"><a href="../../story/">Our story <span>Open the page</span></a></p>
+      <ul>
+        
+        <li><a href="../../story/#history"><img src="../../assets/img/yard-front-1476.webp" srcset="../../assets/img/yard-front-1476.webp 1476w, ../../assets/img/yard-front-960.webp 960w, ../../assets/img/yard-front-600.webp 600w" sizes="5.5rem" width="1476" height="666" alt="" loading="lazy" decoding="async"><span><b>History since 1960</b> <span>From a construction firm to ships and steel</span></span></a></li>
+        <li><a href="../../story/#purpose"><img src="../../assets/img/mill-hall-1700.webp" srcset="../../assets/img/mill-hall-1700.webp 1700w, ../../assets/img/mill-hall-1200.webp 1200w, ../../assets/img/mill-hall-800.webp 800w, ../../assets/img/mill-hall-520.webp 520w" sizes="5.5rem" width="1700" height="1133" alt="" loading="lazy" decoding="async"><span><b>Vision and purpose</b> <span>What our companies work for</span></span></a></li>
+        <li><a href="../../story/#leadership"><img src="../../assets/img/chairman-1060.webp" srcset="../../assets/img/chairman-1060.webp 1060w, ../../assets/img/chairman-640.webp 640w" sizes="5.5rem" width="1070" height="1070" alt="" loading="lazy" decoding="async"><span><b>Chairman and directors</b> <span>The family members who lead the companies</span></span></a></li>
+        <li><a href="../../story/#boards"><img src="../../assets/img/managing-director-1060.webp" srcset="../../assets/img/managing-director-1060.webp 1060w, ../../assets/img/managing-director-640.webp 640w" sizes="5.5rem" width="1061" height="1061" alt="" loading="lazy" decoding="async"><span><b>Boards by company</b> <span>Who sits on which board</span></span></a></li>
+        <li><a href="../../news/"><img src="../../assets/img/iso-award-644.webp" width="644" height="362" alt="" loading="lazy" decoding="async"><span><b>News</b> <span>Press reports, documents and films</span></span></a></li>
+        
+      </ul>
+    </div>
+    <div class="tray" id="tab-industries" role="group" aria-label="Industries" hidden>
+      <p class="tray-title"><a href="../../industries/">Industries <span>Open the page</span></a></p>
+      <ul>
+        
+        <li class="lead"><a href="../../#chain"><img src="../../assets/img/model-city-1500.webp" srcset="../../assets/img/model-city-1500.webp 1500w, ../../assets/img/model-city-900.webp 900w, ../../assets/img/model-city-560.webp 560w" sizes="12rem" width="1500" height="1000" alt="" loading="lazy" decoding="async"><span><b>From our ship to our skyline</b> <span>Watch how our companies work together</span></span></a></li>
+        <li><a href="../../industries/ship-recycling/"><img class="whole" src="../../assets/img/cut-atban-1200.webp" srcset="../../assets/img/cut-atban-1200.webp 1200w, ../../assets/img/cut-atban-800.webp 800w, ../../assets/img/cut-atban-480.webp 480w" sizes="5.5rem" width="1200" height="900" alt="" loading="lazy" decoding="async"><span><b>Ship recycling</b> <span>Taher &amp; Company, H.M. Shipping Lines, H.M. Ship Breaking</span></span></a></li>
+        <li><a href="../../industries/gas-logistics/"><img class="whole" src="../../assets/img/cut-truck-1200.webp" srcset="../../assets/img/cut-truck-1200.webp 1200w, ../../assets/img/cut-truck-800.webp 800w, ../../assets/img/cut-truck-480.webp 480w" sizes="5.5rem" width="1200" height="900" alt="" loading="lazy" decoding="async"><span><b>Gas and logistics</b> <span>Golden Oxygen, H.M. Oxygen, DAB</span></span></a></li>
+        <li><a href="../../industries/steel/"><img class="whole" src="../../assets/img/cut-golden-ispat-1200.webp" srcset="../../assets/img/cut-golden-ispat-1200.webp 1200w, ../../assets/img/cut-golden-ispat-800.webp 800w, ../../assets/img/cut-golden-ispat-480.webp 480w" sizes="5.5rem" width="1200" height="900" alt="" loading="lazy" decoding="async"><span><b>Steel</b> <span>H.M. Steel, Golden Ispat, Golden Iron Works</span></span></a></li>
+        <li><a href="../../industries/construction-materials/"><img class="whole" src="../../assets/img/cut-cement-bricks-1200.webp" srcset="../../assets/img/cut-cement-bricks-1200.webp 1200w, ../../assets/img/cut-cement-bricks-800.webp 800w, ../../assets/img/cut-cement-bricks-480.webp 480w" sizes="5.5rem" width="1200" height="900" alt="" loading="lazy" decoding="async"><span><b>Construction materials</b> <span>Mostafa-Hakim Cement, Golden Bricks</span></span></a></li>
+        <li><a href="../../industries/mostafa-hakim-housing/"><img class="whole" src="../../assets/img/cut-home-1200.webp" srcset="../../assets/img/cut-home-1200.webp 1200w, ../../assets/img/cut-home-800.webp 800w, ../../assets/img/cut-home-480.webp 480w" sizes="5.5rem" width="1200" height="900" alt="" loading="lazy" decoding="async"><span><b>Real estate</b> <span>Mostafa-Hakim Housing</span></span></a></li>
+        <li><a href="../../industries/#textiles-jute"><img class="whole" src="../../assets/img/yarn-806.webp" width="806" height="781" alt="" loading="lazy" decoding="async"><span><b>Textiles and jute</b> <span>Eagle Star Textile, Mutual Jute Spinners</span></span></a></li>
+        <li><a href="../../industries/#find"><img src="../../assets/img/mill-aerial-2400.webp" srcset="../../assets/img/mill-aerial-2400.webp 2400w, ../../assets/img/mill-aerial-1600.webp 1600w, ../../assets/img/mill-aerial-1000.webp 1000w, ../../assets/img/mill-aerial-600.webp 600w" sizes="5.5rem" width="2400" height="1290" alt="" loading="lazy" decoding="async"><span><b>All companies</b> <span>Find a company by its name</span></span></a></li>
+        
+      </ul>
+    </div>
+    <div class="tray" id="tab-products" role="group" aria-label="Products" hidden>
+      <p class="tray-title"><a href="../../products/">Products <span>Open the page</span></a></p>
+      <ul>
+        
+        <li><a href="../../products/#bar"><img src="../../assets/img/golden-ispat-bars-1156.webp" srcset="../../assets/img/golden-ispat-bars-1156.webp 1156w, ../../assets/img/golden-ispat-bars-760.webp 760w, ../../assets/img/golden-ispat-bars-480.webp 480w" sizes="5.5rem" width="1156" height="693" alt="" loading="lazy" decoding="async"><span><b>Reinforcing bar</b> <span>Eleven sizes, 8 to 32 millimetres</span></span></a></li>
+        <li><a href="../../products/#steel"><img src="../../assets/img/billets-1500.webp" srcset="../../assets/img/billets-1500.webp 1500w, ../../assets/img/billets-900.webp 900w, ../../assets/img/billets-560.webp 560w" sizes="5.5rem" width="1500" height="597" alt="" loading="lazy" decoding="async"><span><b>Billets and other steel</b> <span>From H.M. Steel and Golden Ispat</span></span></a></li>
+        <li><a href="../../products/#cement-bricks"><img class="whole" src="../../assets/img/cut-cement-bricks-1200.webp" srcset="../../assets/img/cut-cement-bricks-1200.webp 1200w, ../../assets/img/cut-cement-bricks-800.webp 800w, ../../assets/img/cut-cement-bricks-480.webp 480w" sizes="5.5rem" width="1200" height="900" alt="" loading="lazy" decoding="async"><span><b>Cement and bricks</b> <span>Taj Mahal cement, three-hole bricks</span></span></a></li>
+        <li><a href="../../products/#oxygen"><img class="whole" src="../../assets/img/view-cylinders-1200.webp" srcset="../../assets/img/view-cylinders-1200.webp 1200w, ../../assets/img/view-cylinders-800.webp 800w, ../../assets/img/view-cylinders-480.webp 480w" sizes="5.5rem" width="1200" height="1513" alt="" loading="lazy" decoding="async"><span><b>Oxygen</b> <span>For hospitals, industry and cutting metal</span></span></a></li>
+        <li><a href="../../products/#more"><img class="whole" src="../../assets/img/yarn-806.webp" width="806" height="781" alt="" loading="lazy" decoding="async"><span><b>More products</b> <span>Gas, yarn, jute and others</span></span></a></li>
+        
+      </ul>
+    </div>
+    <div class="tray" id="tab-community" role="group" aria-label="Community" hidden>
+      <p class="tray-title"><a href="../../community/">Community <span>Open the page</span></a></p>
+      <ul>
+        
+        <li><a href="../../community/#college"><img src="../../assets/img/college-2000.webp" srcset="../../assets/img/college-2000.webp 2000w, ../../assets/img/college-1400.webp 1400w, ../../assets/img/college-900.webp 900w, ../../assets/img/college-560.webp 560w" sizes="5.5rem" width="2000" height="1250" alt="" loading="lazy" decoding="async"><span><b>Mostafa Hakim Degree College</b> <span>Our college in North Kattali</span></span></a></li>
+        <li><a href="../../community/#areas"><img src="../../assets/img/foundation-meeting-300.webp" width="300" height="196" alt="" loading="lazy" decoding="async"><span><b>Areas of work</b> <span>Education, health, relief and more</span></span></a></li>
+        <li><a href="../../community/#relief"><img src="../../assets/img/foundation-ramadan-300.webp" width="300" height="196" alt="" loading="lazy" decoding="async"><span><b>In times of need</b> <span>Oxygen, food and help after floods</span></span></a></li>
+        <li><a href="../../community/institutions/"><img src="../../assets/img/college-2000.webp" srcset="../../assets/img/college-2000.webp 2000w, ../../assets/img/college-1400.webp 1400w, ../../assets/img/college-900.webp 900w, ../../assets/img/college-560.webp 560w" sizes="5.5rem" width="2000" height="1250" alt="" loading="lazy" decoding="async"><span><b>Institutions and projects</b> <span>Find a school, hospital or mosque</span></span></a></li>
+        <li><a href="../../sustainability/"><img src="../../assets/img/yard-drill-1600.webp" srcset="../../assets/img/yard-drill-1600.webp 1600w, ../../assets/img/yard-drill-1100.webp 1100w, ../../assets/img/yard-drill-700.webp 700w, ../../assets/img/yard-drill-480.webp 480w" sizes="5.5rem" width="1600" height="1200" alt="" loading="lazy" decoding="async"><span><b>Sustainability</b> <span>Our authorised yards and recycled steel</span></span></a></li>
+        
+      </ul>
+    </div>
+    <div class="tray" id="tab-contact" role="group" aria-label="Contact" hidden>
+      <p class="tray-title"><a href="../../contact/">Contact <span>Open the page</span></a></p>
+      <ul>
+        
+        <li><a href="../../contact/"><img src="../../assets/img/mill-aerial-2400.webp" srcset="../../assets/img/mill-aerial-2400.webp 2400w, ../../assets/img/mill-aerial-1600.webp 1600w, ../../assets/img/mill-aerial-1000.webp 1000w, ../../assets/img/mill-aerial-600.webp 600w" sizes="5.5rem" width="2400" height="1290" alt="" loading="lazy" decoding="async"><span><b>Address and telephone</b> <span>218 D.T. Road, Dewanhat, Chattogram</span></span></a></li>
+        
+        <li><a href="https://hmsteel.com.bd/" target="_blank" rel="noopener"><img class="whole" src="../../assets/img/logo-hm-steel.webp" width="346" height="78" alt="" loading="lazy" decoding="async"><span><b>H.M. Steel &amp; Industry<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></b> <span>hmsteel.com.bd</span></span><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://goldenispat.com/" target="_blank" rel="noopener"><img class="whole" src="../../assets/img/logo-golden-ispat.webp" width="697" height="219" alt="" loading="lazy" decoding="async"><span><b>Golden Ispat<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></b> <span>goldenispat.com</span></span><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://mostafahakim.com/" target="_blank" rel="noopener"><img class="whole" src="../../assets/img/logo-mostafa-hakim.webp" width="584" height="400" alt="" loading="lazy" decoding="async"><span><b>Mostafa-Hakim Group<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></b> <span>mostafahakim.com</span></span><span class="sr"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div></div>
 </nav>
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="top">
@@ -43,12 +108,12 @@
       <ul class="menu-list">
         <li><a href="../../">Home</a></li>
         <li><a href="../../story/">Our story</a><ul><li><a href="../../story/#history">History since 1960</a></li><li><a href="../../story/#purpose">Vision and purpose</a></li><li><a href="../../story/#leadership">Chairman and directors</a></li><li><a href="../../story/#boards">Boards by company</a></li></ul></li>
-        <li><a href="../../industries/" aria-current="true">Industries</a><ul><li><a href="../../industries/ship-recycling/">Ship recycling</a></li><li><a href="../../industries/gas-logistics/">Gas and logistics</a></li><li><a href="../../industries/steel/">Steel</a></li><li><a href="../../industries/construction-materials/">Construction materials</a></li><li><a href="../../industries/mostafa-hakim-housing/">Real estate</a></li><li><a href="../../industries/#textiles-jute">Textiles and jute</a></li></ul></li>
-        <li><a href="../../products/">Products</a><ul><li><a href="../../products/#bar">Reinforcing bar</a></li><li><a href="../../products/#cement-bricks">Cement and bricks</a></li><li><a href="../../products/#oxygen">Oxygen</a></li><li><a href="../../products/#more">More products</a></li></ul></li>
-        <li><a href="../../community/">Community</a><ul><li><a href="../../community/#college">Mostafa Hakim Degree College</a></li><li><a href="../../community/#areas">Areas of work</a></li><li><a href="../../community/institutions/">Institutions and projects</a></li></ul></li>
+        <li><a href="../../industries/" aria-current="true">Industries</a><ul><li><a href="../../industries/ship-recycling/">Ship recycling</a></li><li><a href="../../industries/gas-logistics/">Gas and logistics</a></li><li><a href="../../industries/steel/">Steel</a></li><li><a href="../../industries/construction-materials/">Construction materials</a></li><li><a href="../../industries/mostafa-hakim-housing/">Real estate</a></li><li><a href="../../industries/#textiles-jute">Textiles and jute</a></li><li><a href="../../industries/#find">All companies</a></li></ul></li>
+        <li><a href="../../products/">Products</a><ul><li><a href="../../products/#bar">Reinforcing bar</a></li><li><a href="../../products/#steel">Billets and other steel</a></li><li><a href="../../products/#cement-bricks">Cement and bricks</a></li><li><a href="../../products/#oxygen">Oxygen</a></li><li><a href="../../products/#more">More products</a></li></ul></li>
+        <li><a href="../../community/">Community</a><ul><li><a href="../../community/#college">Mostafa Hakim Degree College</a></li><li><a href="../../community/#areas">Areas of work</a></li><li><a href="../../community/#relief">In times of need</a></li><li><a href="../../community/institutions/">Institutions and projects</a></li></ul></li>
         <li><a href="../../sustainability/">Sustainability</a></li>
         <li><a href="../../news/">News</a></li>
-        <li><a href="../../contact/">Contact</a></li>
+        <li><a href="../../contact/">Contact</a><ul></ul></li>
       </ul>
       <div class="menu-sites"><h2>Company websites</h2><ul><li><a href="https://hmsteel.com.bd/" target="_blank" rel="noopener">H.M. Steel &amp; <span class="keep">Industry<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://goldenispat.com/" target="_blank" rel="noopener">Golden <span class="keep">Ispat<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://mostafahakim.com/" target="_blank" rel="noopener">Mostafa-Hakim <span class="keep">Group<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span><span class="sr"> (opens in a new tab)</span></a></li></ul></div>
     </nav>
@@ -60,7 +125,7 @@
   <div class="wrap opening-text">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../industries/">Industries</a></li></ol></nav>
     <h1 data-roll>Gas and logistics</h1>
-    <div class="opening-side"><p class="large">Oxygen for hospitals, for industry and for cutting steel. A filling station at Kumira, and more than 200 trucks on the road.</p></div>
+    <div class="opening-side"><p class="large">Oxygen for hospitals, for industry and for cutting steel. A filling station at Kumira, and more than 200 trucks on the road.</p><ul class="jump"><li><a href="#oxygen">Oxygen</a></li><li><a href="#logistics">DAB trucks</a></li><li><a href="#filling-station">Filling station</a></li><li><a href="#companies">Our companies</a></li></ul></div>
   </div>
   <div class="opening-photo"><figure><div class="view" data-in><img src="../../assets/img/view-golden-oxygen-2000.webp" srcset="../../assets/img/view-golden-oxygen-2000.webp 2000w, ../../assets/img/view-golden-oxygen-1400.webp 1400w, ../../assets/img/view-golden-oxygen-900.webp 900w, ../../assets/img/view-golden-oxygen-560.webp 560w" sizes="100vw" width="2000" height="1020" alt="Golden Oxygen: a long yellow hall with its name on a white board, cylinders in rows at the loading dock and a truck full of cylinders" fetchpriority="high"></div><figcaption class="wrap">Golden Oxygen, Unit 2, Sitakunda. 3D view, drawn for this website.</figcaption></figure></div>
 </section>
@@ -109,7 +174,7 @@
   </div>
 </section>
 
-<section class="band wrap firms" aria-labelledby="firms-title">
+<section class="band wrap firms" id="companies" aria-labelledby="firms-title">
   <h2 id="firms-title">Our companies</h2>
   <ul>
     
