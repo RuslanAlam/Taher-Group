@@ -25,8 +25,8 @@ export const steelProducts = [
     name: 'Golden Ispat B400DWR',
     maker: 'Golden Ispat',
     text: 'Ribbed bar with a yield strength of at least 420 megapascals and a tensile strength of at least 620.',
-    photo: 'golden-ispat-bars',
-    alt: 'Ribbed steel bars with the words Golden Ispat B400DWR rolled into them',
+    photo: 'golden-ispat-name',
+    alt: 'Close view of a ribbed bar with the words Golden Ispat B400DWR rolled into it',
     url: 'https://goldenispat.com/products/golden-ispat-grade-b400dwr/',
   },
   {

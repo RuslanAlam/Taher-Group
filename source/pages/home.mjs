@@ -49,11 +49,11 @@ const opening = ({ to }) => {
 };
 
 export const home = (tools) => {
-  const { to, pic, plate } = tools;
+  const { to, pic, plate, figure } = tools;
   return {
     title: null,
     page: 'home',
-    scripts: ['film', 'chain', 'bar'],
+    scripts: ['film', 'chain'],
     body: html`${opening(tools)}
 
 <section class="chain" id="chain" data-chain aria-labelledby="chain-title">
@@ -139,12 +139,12 @@ export const home = (tools) => {
   </div>
 </section>
 
-<section class="rolled since navy" data-rolled data-pass aria-labelledby="since-title">
-  <div class="rolled-stage"></div>
-  <div class="wrap since-text">
-    <h2 id="since-title">Since 1960</h2>
-    <div>
-      <ol>${history.filter((h) => h.home).map((h) => html`<li data-year="${h.year}"><b>${h.year}</b><span>${h.home}</span></li>`)}</ol>
+<section class="band since navy" aria-labelledby="since-title">
+  <div class="wrap since-grid">
+    <h2 id="since-title" data-roll>Since 1960</h2>
+    ${figure('yard-front', 'The wide paved court in front of Taher & Company’s yard, with two ships on the beach behind it', 'The front of Taher & Company’s yard, with two ships on the beach', { sizes: '(min-width: 60rem) 44vw, 100vw' })}
+    <div class="since-text">
+      <ol>${history.filter((h) => h.home).map((h) => html`<li><b>${h.year}</b><span>${h.home}</span></li>`)}</ol>
       <p><a class="button" href="${to('story/')}">Follow the whole story</a></p>
     </div>
   </div>

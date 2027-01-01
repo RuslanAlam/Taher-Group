@@ -1,7 +1,4 @@
-/**
- * The dates on Our Story. On a screen that can draw it, each year stands on the
- * steel bar above the text. "home" marks the dates shown on the front page.
- */
+/** The dates on Our Story. "home" marks the dates shown on the front page. */
 export const history = [
   {
     year: '1960',
@@ -53,9 +50,9 @@ export const history = [
     title: 'Golden Ispat',
     text: 'An automatic rolling mill opens at Kumira, Sitakunda. Golden Ispat makes its own billets and rolls them into reinforcing bar.',
     link: { path: 'industries/golden-ispat/', label: 'Golden Ispat' },
-    photo: 'golden-ispat-mill',
-    alt: 'The Golden Ispat mill at Kumira: the office building, a chimney and a long blue hall, with trucks in the yard',
-    caption: 'Golden Ispat, Kumira',
+    photo: 'ispat-gate',
+    alt: 'The gate of Golden Ispat at Kumira: a long blue gate with the name in orange, the office building and the mill behind it',
+    caption: 'The gate of Golden Ispat, Kumira',
     home: 'Golden Ispat opens at Kumira.',
   },
   {

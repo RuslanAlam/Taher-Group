@@ -108,7 +108,8 @@
     const pictures = [...document.querySelectorAll('[data-in]')];
     for (const picture of pictures) if (picture.getBoundingClientRect().top < innerHeight) picture.classList.add('in');
     root.classList.add('moving');
-    once(pictures.filter((p) => !p.classList.contains('in')), { rootMargin: '0px 0px -12% 0px' }, (p) => p.classList.add('in'));
+    // (the wide margin above: a jump down the page also opens the pictures it passes)
+    once(pictures.filter((p) => !p.classList.contains('in')), { rootMargin: '99999px 0px -12% 0px' }, (p) => p.classList.add('in'));
 
     // headings roll out line by line, as steel does: from narrow to wide
     const roll = (heading) => {
@@ -193,6 +194,23 @@
       addEventListener('scroll', light, { passive: true });
       addEventListener('resize', light);
     }
+  }
+
+  /* ---------- bar sizes: what the chosen one weighs ---------- */
+
+  const sizes = document.querySelector('[data-sizes]');
+  if (sizes) {
+    const number = (value, digits) => value.toLocaleString('en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    const write = () => {
+      const d = Number(sizes.querySelector('input:checked').value);
+      const area = (Math.PI / 4) * d * d;
+      const weight = area * 0.00785;
+      const values = { weight: number(weight, 3), metres: number(Math.round(1000 / weight), 0), area: number(area, 1) };
+      for (const out of sizes.querySelectorAll('[data-out]')) out.textContent = values[out.dataset.out];
+      for (const row of sizes.querySelectorAll('tr[data-size]')) row.classList.toggle('on', Number(row.dataset.size) === d);
+    };
+    sizes.addEventListener('change', write);
+    write();
   }
 
   /* ---------- search ---------- */

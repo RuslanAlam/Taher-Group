@@ -10,46 +10,50 @@ const number = (value, digits = 0) =>
 /** The size that is chosen when the page opens. */
 const first = 20;
 
-export const products = ({ to, pic, plate }) => ({
+export const products = ({ to, pic, plate, figure }) => ({
   title: 'Products',
   description:
     'What the family’s companies make: reinforcing bar from H.M. Steel and Golden Ispat, billets, cement, bricks, oxygen, gas, yarn and more.',
-  scripts: ['bar'],
   body: html`
 ${opening({
   title: 'Products',
   text: 'Steel that holds buildings up, and the cement and bricks that go round it.',
   extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#steel">Billets and other steel</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#oxygen">Oxygen</a></li><li><a href="#more">More products</a></li></ul>`,
+  picture: plate('mill-hall', 'Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar', { sizes: '100vw', eager: true }),
 })}
 
-<section class="sizes" id="bar" data-sizes data-mark="GOLDEN ISPAT B500CWR">
-  <div class="wrap sizes-head">
-    <h2>Reinforcing bar</h2>
-    <p>Golden Ispat rolls its B500CWR bar in eleven sizes, from ${barSizes[0]} to ${barSizes.at(-1)} millimetres. Its yield strength is at least 500 megapascals and its tensile strength at least 575. <span class="sizes-hint">Choose a size, or drag the bar to turn it.</span></p>
-  </div>
-  <div class="sizes-stage"><noscript><picture><source media="(max-aspect-ratio: 9/10)" srcset="${to('assets/img/bar-tall-1170.webp')}"><img src="${to('assets/img/bar-wide-1920.webp')}" width="1920" height="534" alt="Drawing of a ribbed steel bar with the words Golden Ispat B500CWR rolled into it"></picture></noscript></div>
-  <form class="wrap sizes-form">
-    <fieldset>
-      <legend>Size in millimetres</legend>
-      ${barSizes.map((d) => html`<label><input type="radio" name="size" value="${d}"${d === first && html` checked`}><span>${d}</span></label>`)}
-    </fieldset>
-    <dl aria-live="polite">
-      <div><dt>One metre weighs</dt><dd><b data-out="weight">${number(weight(first), 3)}</b> kg</dd></div>
-      <div><dt>One tonne is</dt><dd><b data-out="metres">${number(Math.round(1000 / weight(first)))}</b> metres</dd></div>
-      <div><dt>Cross-section</dt><dd><b data-out="area">${number((Math.PI / 4) * first * first, 1)}</b> mm²</dd></div>
-    </dl>
-  </form>
-  <details class="wrap more-rows">
-    <summary>All sizes in one table</summary>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Table of bar sizes">
-      <table class="sizes-table">
-        <thead><tr><th scope="col">Size</th><th scope="col">One metre weighs</th><th scope="col">One tonne is</th><th scope="col">Cross-section</th></tr></thead>
-        <tbody>${barSizes.map((d) => html`<tr data-size="${d}"><th scope="row">${d} mm</th><td>${number(weight(d), 3)} kg</td><td>${number(Math.round(1000 / weight(d)))} metres</td><td>${number((Math.PI / 4) * d * d, 1)} mm²</td></tr>`)}</tbody>
-      </table>
+<section class="band sizes" id="bar" data-sizes>
+  <div class="wrap sizes-grid">
+    <div>
+      <h2 data-roll>Reinforcing bar</h2>
+      <p class="large">Golden Ispat rolls its B500CWR bar in eleven sizes, from ${barSizes[0]} to ${barSizes.at(-1)} millimetres. Its yield strength is at least 500 megapascals and its tensile strength at least 575.</p>
+      ${figure('golden-ispat-bars', 'Ribbed steel bars with the name Golden Ispat rolled into them', 'Golden Ispat bar, with the name rolled into the steel', { sizes: '(min-width: 60rem) 42vw, 100vw' })}
     </div>
-  </details>
-  <p class="wrap sizes-link">${out(barUrl, 'Specification of Golden Ispat B500CWR')}</p>
-  <p class="wrap note">The bar above is a drawing. Weights are worked out from the size, for steel of 7,850 kg per cubic metre; delivered bar varies within the limits of its standard.</p>
+    <div>
+      <form class="sizes-form">
+        <fieldset>
+          <legend>Choose a size in millimetres</legend>
+          ${barSizes.map((d) => html`<label style="--d:${d}"><input type="radio" name="size" value="${d}"${d === first && html` checked`}><i></i><span>${d}</span></label>`)}
+        </fieldset>
+        <dl aria-live="polite">
+          <div><dt>One metre weighs</dt><dd><b data-out="weight">${number(weight(first), 3)}</b> kg</dd></div>
+          <div><dt>One tonne is</dt><dd><b data-out="metres">${number(Math.round(1000 / weight(first)))}</b> metres</dd></div>
+          <div><dt>Cross-section</dt><dd><b data-out="area">${number((Math.PI / 4) * first * first, 1)}</b> mm²</dd></div>
+        </dl>
+      </form>
+      <details class="more-rows">
+        <summary>All sizes in one table</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table of bar sizes">
+          <table class="sizes-table">
+            <thead><tr><th scope="col">Size</th><th scope="col">One metre weighs</th><th scope="col">One tonne is</th><th scope="col">Cross-section</th></tr></thead>
+            <tbody>${barSizes.map((d) => html`<tr data-size="${d}"><th scope="row">${d} mm</th><td>${number(weight(d), 3)} kg</td><td>${number(Math.round(1000 / weight(d)))} metres</td><td>${number((Math.PI / 4) * d * d, 1)} mm²</td></tr>`)}</tbody>
+          </table>
+        </div>
+      </details>
+      <p class="sizes-link">${out(barUrl, 'Specification of Golden Ispat B500CWR')}</p>
+      <p class="note">Weights are worked out from the size, for steel of 7,850 kg per cubic metre; delivered bar varies within the limits of its standard.</p>
+    </div>
+  </div>
 </section>
 
 <section class="band sheet" id="steel">

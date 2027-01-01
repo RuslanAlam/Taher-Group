@@ -16,7 +16,6 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 | `yard-drill` | A drill with the water hose at Taher & Company's yard |
 | `shahin-yard`, `shahin-office` | Two photographs with Mohammed Shahin Alam. Made brighter and a little clearer; the faces were not changed |
 | `atban` | The tanker Atban on the beach. The picture had been pressed flat; it has its true proportions again. Round the ship the sky and the sand were continued: `atban-wide` and `atban-tall` are the cuts for laptops |
-| `golden-ispat-mill` | The Golden Ispat mill at Kumira |
 | `golden-bricks` | Stacked bricks inside the Golden Bricks factory |
 | `cement-bag` | A bag of Mostafa-Hakim cement, cut out of an advertisement |
 | `college` | Al-Haj Mostafa Hakim Degree College, North Kattali |
@@ -43,7 +42,7 @@ their place.
 | `mill-hall`, `steel-bars` | Inside the H.M. Steel mill | hmsteel.com.bd/distribution-partners-network |
 | `rolling-line`, `billets` | Rolling line at H.M. Steel | hmsteel.com.bd/production-process |
 | `testing-lab`, `testing-machine` | H.M. Steel laboratory | hmsteel.com.bd/quality-assurance |
-| `golden-ispat-bars` | Golden Ispat bar | goldenispat.com |
+| `golden-ispat-bars`, `golden-ispat-name` | Golden Ispat bar, and a close view of the name rolled into it | goldenispat.com |
 | `iso-award` | ISO certificate ceremony, June 2018 | goldenispat.com/news-event |
 | `chairman`, `managing-director` | M. A. Taher, Mohammad Manjur Alam | goldenispat.com/message |
 | `director-…` | The directors | goldenispat.com/about-us/board-of-directors |
@@ -79,7 +78,6 @@ new picture under the same name, and take `credit` out of its line in
 | `film/…` | The opening: six of the photographs above, as `…-wide` for laptops and whole for phones. Round the Atban, the sky and the sand were continued to fill a laptop's screen. The files called `…-map` say how near each part of a picture is; the movement is added on the screen |
 | `chain/…` | What the film "From our ship to our skyline" is made of, all cut from real photographs: the Atban and the beach, the rolling line of H.M. Steel (from `rolling-line`), the Golden Ispat bars (from `golden-ispat-bars`), and Mostafa Hakim Valley with its plot (from `valley`; the plot without the building was painted in). The DAB truck is `cut-truck`. The steel frames inside the hull and the building are drawn |
 | `chain-yard`, `chain-truck` | Two still pictures from that film: the Atban being cut, and a DAB truck loaded with her plates. They are composed from photographs, they are not photographs of the real work |
-| `bar-…` | Still pictures of the drawn steel bar |
 | `mark-hkc`, `mark-irs`, `mark-classnk` | Round symbols for the authorised yards on the Sustainability page. They name the scheme or the society and are **not** the official marks. When the certificates or the official mark files are at hand, those can take their place, within the rules of each society |
 | `share` | The H.M. Steel mill and the logo, for shared links |
 | `logo`, `logo-wide`, `favicon`, `apple-touch-icon` | The Taher Group logo, redrawn from the group's logo with the year 1960 |

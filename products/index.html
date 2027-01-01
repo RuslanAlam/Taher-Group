@@ -20,9 +20,7 @@
 <link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
-<script>window.graphics = (canvas, kind, options) => { const gl = canvas.getContext(kind, { ...options, failIfMajorPerformanceCaveat: true }); if (!gl) return null; const more = /^webkit/i.test(gl.getParameter(gl.RENDERER)) && gl.getExtension('WEBGL_debug_renderer_info'); const chip = gl.getParameter(more ? more.UNMASKED_RENDERER_WEBGL : gl.RENDERER); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip) ? null : gl; }; window.graphics.built = async (gl, programs) => { const later = gl.getExtension('KHR_parallel_shader_compile'); const done = (program) => gl.getProgramParameter(program, later.COMPLETION_STATUS_KHR); while (later && !gl.isContextLost() && !programs.every(done)) await new Promise((go) => setTimeout(go, 40)); for (const program of programs) if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'No 3D graphics'); }; window.graphics.lasting = (canvas, { stop, again, plain }) => { let losses = 0, wait = 0; const end = () => { clearInterval(wait); losses = Infinity; plain(); }; canvas.addEventListener('webglcontextlost', (event) => { stop(); if (++losses > 3) return end(); event.preventDefault(); let seconds = 0; clearInterval(wait); wait = setInterval(() => !document.hidden && ++seconds > 4 && end(), 1000); }); canvas.addEventListener('webglcontextrestored', () => { clearInterval(wait); if (losses < Infinity) again().catch(end); }); }; window.graphics.steady = (part, change, at) => { const before = part.getBoundingClientRect(); change(); if (before.bottom < innerHeight / 2) scrollBy({ top: part.getBoundingClientRect().bottom - before.bottom, behavior: 'instant' }); else if (before.top < 0) at.scrollIntoView({ block: 'center', behavior: 'instant' }); };</script>
 <script src="../assets/js/site.js" defer></script>
-<script src="../assets/js/bar.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".tabs a:not([target]), .menu a:not([target])"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -68,7 +66,7 @@
       <p class="tray-title"><a href="../products/">Products <span>Open the page</span></a></p>
       <ul>
         
-        <li><a href="../products/#bar"><img src="../assets/img/golden-ispat-bars-1156.webp" srcset="../assets/img/golden-ispat-bars-1156.webp 1156w, ../assets/img/golden-ispat-bars-760.webp 760w, ../assets/img/golden-ispat-bars-480.webp 480w" sizes="5.5rem" width="1156" height="693" alt="" loading="lazy" decoding="async"><span><b>Reinforcing bar</b> <span>Eleven sizes, 8 to 32 millimetres</span></span></a></li>
+        <li><a href="../products/#bar"><img src="../assets/img/golden-ispat-bars-1800.webp" srcset="../assets/img/golden-ispat-bars-1800.webp 1800w, ../assets/img/golden-ispat-bars-1156.webp 1156w, ../assets/img/golden-ispat-bars-760.webp 760w, ../assets/img/golden-ispat-bars-480.webp 480w" sizes="5.5rem" width="1800" height="1079" alt="" loading="lazy" decoding="async"><span><b>Reinforcing bar</b> <span>Eleven sizes, 8 to 32 millimetres</span></span></a></li>
         <li><a href="../products/#steel"><img src="../assets/img/billets-1500.webp" srcset="../assets/img/billets-1500.webp 1500w, ../assets/img/billets-900.webp 900w, ../assets/img/billets-560.webp 560w" sizes="5.5rem" width="1500" height="597" alt="" loading="lazy" decoding="async"><span><b>Billets and other steel</b> <span>From H.M. Steel and Golden Ispat</span></span></a></li>
         <li><a href="../products/#cement-bricks"><img class="whole" src="../assets/img/cut-cement-bricks-1200.webp" srcset="../assets/img/cut-cement-bricks-1200.webp 1200w, ../assets/img/cut-cement-bricks-800.webp 800w, ../assets/img/cut-cement-bricks-480.webp 480w" sizes="5.5rem" width="1200" height="900" alt="" loading="lazy" decoding="async"><span><b>Cement and bricks</b> <span>Taj Mahal cement, three-hole bricks</span></span></a></li>
         <li><a href="../products/#oxygen"><img class="whole" src="../assets/img/view-cylinders-1200.webp" srcset="../assets/img/view-cylinders-1200.webp 1200w, ../assets/img/view-cylinders-800.webp 800w, ../assets/img/view-cylinders-480.webp 480w" sizes="5.5rem" width="1200" height="1513" alt="" loading="lazy" decoding="async"><span><b>Oxygen</b> <span>For hospitals, industry and cutting metal</span></span></a></li>
@@ -123,43 +121,47 @@
 </dialog>
 <main id="main" tabindex="-1">
 
-<section class="opening">
+<section class="opening with-photo">
   <div class="wrap opening-text">
     
     <h1 data-roll>Products</h1>
     <div class="opening-side"><p class="large">Steel that holds buildings up, and the cement and bricks that go round it.</p><ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#steel">Billets and other steel</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#oxygen">Oxygen</a></li><li><a href="#more">More products</a></li></ul></div>
   </div>
-  
+  <div class="opening-photo"><div class="cut" data-in><img src="../assets/img/mill-hall-1700.webp" srcset="../assets/img/mill-hall-1700.webp 1700w, ../assets/img/mill-hall-1200.webp 1200w, ../assets/img/mill-hall-800.webp 800w, ../assets/img/mill-hall-520.webp 520w" sizes="100vw" width="1700" height="1133" alt="Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar" fetchpriority="high"></div></div>
 </section>
 
-<section class="sizes" id="bar" data-sizes data-mark="GOLDEN ISPAT B500CWR">
-  <div class="wrap sizes-head">
-    <h2>Reinforcing bar</h2>
-    <p>Golden Ispat rolls its B500CWR bar in eleven sizes, from 8 to 32 millimetres. Its yield strength is at least 500 megapascals and its tensile strength at least 575. <span class="sizes-hint">Choose a size, or drag the bar to turn it.</span></p>
-  </div>
-  <div class="sizes-stage"><noscript><picture><source media="(max-aspect-ratio: 9/10)" srcset="../assets/img/bar-tall-1170.webp"><img src="../assets/img/bar-wide-1920.webp" width="1920" height="534" alt="Drawing of a ribbed steel bar with the words Golden Ispat B500CWR rolled into it"></picture></noscript></div>
-  <form class="wrap sizes-form">
-    <fieldset>
-      <legend>Size in millimetres</legend>
-      <label><input type="radio" name="size" value="8"><span>8</span></label><label><input type="radio" name="size" value="10"><span>10</span></label><label><input type="radio" name="size" value="12"><span>12</span></label><label><input type="radio" name="size" value="14"><span>14</span></label><label><input type="radio" name="size" value="16"><span>16</span></label><label><input type="radio" name="size" value="18"><span>18</span></label><label><input type="radio" name="size" value="20" checked><span>20</span></label><label><input type="radio" name="size" value="22"><span>22</span></label><label><input type="radio" name="size" value="25"><span>25</span></label><label><input type="radio" name="size" value="28"><span>28</span></label><label><input type="radio" name="size" value="32"><span>32</span></label>
-    </fieldset>
-    <dl aria-live="polite">
-      <div><dt>One metre weighs</dt><dd><b data-out="weight">2.466</b> kg</dd></div>
-      <div><dt>One tonne is</dt><dd><b data-out="metres">405</b> metres</dd></div>
-      <div><dt>Cross-section</dt><dd><b data-out="area">314.2</b> mm²</dd></div>
-    </dl>
-  </form>
-  <details class="wrap more-rows">
-    <summary>All sizes in one table</summary>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Table of bar sizes">
-      <table class="sizes-table">
-        <thead><tr><th scope="col">Size</th><th scope="col">One metre weighs</th><th scope="col">One tonne is</th><th scope="col">Cross-section</th></tr></thead>
-        <tbody><tr data-size="8"><th scope="row">8 mm</th><td>0.395 kg</td><td>2,534 metres</td><td>50.3 mm²</td></tr><tr data-size="10"><th scope="row">10 mm</th><td>0.617 kg</td><td>1,622 metres</td><td>78.5 mm²</td></tr><tr data-size="12"><th scope="row">12 mm</th><td>0.888 kg</td><td>1,126 metres</td><td>113.1 mm²</td></tr><tr data-size="14"><th scope="row">14 mm</th><td>1.208 kg</td><td>828 metres</td><td>153.9 mm²</td></tr><tr data-size="16"><th scope="row">16 mm</th><td>1.578 kg</td><td>634 metres</td><td>201.1 mm²</td></tr><tr data-size="18"><th scope="row">18 mm</th><td>1.998 kg</td><td>501 metres</td><td>254.5 mm²</td></tr><tr data-size="20"><th scope="row">20 mm</th><td>2.466 kg</td><td>405 metres</td><td>314.2 mm²</td></tr><tr data-size="22"><th scope="row">22 mm</th><td>2.984 kg</td><td>335 metres</td><td>380.1 mm²</td></tr><tr data-size="25"><th scope="row">25 mm</th><td>3.853 kg</td><td>260 metres</td><td>490.9 mm²</td></tr><tr data-size="28"><th scope="row">28 mm</th><td>4.834 kg</td><td>207 metres</td><td>615.8 mm²</td></tr><tr data-size="32"><th scope="row">32 mm</th><td>6.313 kg</td><td>158 metres</td><td>804.2 mm²</td></tr></tbody>
-      </table>
+<section class="band sizes" id="bar" data-sizes>
+  <div class="wrap sizes-grid">
+    <div>
+      <h2 data-roll>Reinforcing bar</h2>
+      <p class="large">Golden Ispat rolls its B500CWR bar in eleven sizes, from 8 to 32 millimetres. Its yield strength is at least 500 megapascals and its tensile strength at least 575.</p>
+      <figure class="figure"><div class="cut" data-in><img src="../assets/img/golden-ispat-bars-1800.webp" srcset="../assets/img/golden-ispat-bars-1800.webp 1800w, ../assets/img/golden-ispat-bars-1156.webp 1156w, ../assets/img/golden-ispat-bars-760.webp 760w, ../assets/img/golden-ispat-bars-480.webp 480w" sizes="(min-width: 60rem) 42vw, 100vw" width="1800" height="1079" alt="Ribbed steel bars with the name Golden Ispat rolled into them" loading="lazy" decoding="async"></div><figcaption>Golden Ispat bar, with the name rolled into the steel</figcaption></figure>
     </div>
-  </details>
-  <p class="wrap sizes-link"><a class="link" href="https://goldenispat.com/products/golden-ispat-b500cwr/" target="_blank" rel="noopener">Specification of Golden Ispat <span class="keep">B500CWR<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span><span class="sr"> (opens in a new tab)</span></a></p>
-  <p class="wrap note">The bar above is a drawing. Weights are worked out from the size, for steel of 7,850 kg per cubic metre; delivered bar varies within the limits of its standard.</p>
+    <div>
+      <form class="sizes-form">
+        <fieldset>
+          <legend>Choose a size in millimetres</legend>
+          <label style="--d:8"><input type="radio" name="size" value="8"><i></i><span>8</span></label><label style="--d:10"><input type="radio" name="size" value="10"><i></i><span>10</span></label><label style="--d:12"><input type="radio" name="size" value="12"><i></i><span>12</span></label><label style="--d:14"><input type="radio" name="size" value="14"><i></i><span>14</span></label><label style="--d:16"><input type="radio" name="size" value="16"><i></i><span>16</span></label><label style="--d:18"><input type="radio" name="size" value="18"><i></i><span>18</span></label><label style="--d:20"><input type="radio" name="size" value="20" checked><i></i><span>20</span></label><label style="--d:22"><input type="radio" name="size" value="22"><i></i><span>22</span></label><label style="--d:25"><input type="radio" name="size" value="25"><i></i><span>25</span></label><label style="--d:28"><input type="radio" name="size" value="28"><i></i><span>28</span></label><label style="--d:32"><input type="radio" name="size" value="32"><i></i><span>32</span></label>
+        </fieldset>
+        <dl aria-live="polite">
+          <div><dt>One metre weighs</dt><dd><b data-out="weight">2.466</b> kg</dd></div>
+          <div><dt>One tonne is</dt><dd><b data-out="metres">405</b> metres</dd></div>
+          <div><dt>Cross-section</dt><dd><b data-out="area">314.2</b> mm²</dd></div>
+        </dl>
+      </form>
+      <details class="more-rows">
+        <summary>All sizes in one table</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table of bar sizes">
+          <table class="sizes-table">
+            <thead><tr><th scope="col">Size</th><th scope="col">One metre weighs</th><th scope="col">One tonne is</th><th scope="col">Cross-section</th></tr></thead>
+            <tbody><tr data-size="8"><th scope="row">8 mm</th><td>0.395 kg</td><td>2,534 metres</td><td>50.3 mm²</td></tr><tr data-size="10"><th scope="row">10 mm</th><td>0.617 kg</td><td>1,622 metres</td><td>78.5 mm²</td></tr><tr data-size="12"><th scope="row">12 mm</th><td>0.888 kg</td><td>1,126 metres</td><td>113.1 mm²</td></tr><tr data-size="14"><th scope="row">14 mm</th><td>1.208 kg</td><td>828 metres</td><td>153.9 mm²</td></tr><tr data-size="16"><th scope="row">16 mm</th><td>1.578 kg</td><td>634 metres</td><td>201.1 mm²</td></tr><tr data-size="18"><th scope="row">18 mm</th><td>1.998 kg</td><td>501 metres</td><td>254.5 mm²</td></tr><tr data-size="20"><th scope="row">20 mm</th><td>2.466 kg</td><td>405 metres</td><td>314.2 mm²</td></tr><tr data-size="22"><th scope="row">22 mm</th><td>2.984 kg</td><td>335 metres</td><td>380.1 mm²</td></tr><tr data-size="25"><th scope="row">25 mm</th><td>3.853 kg</td><td>260 metres</td><td>490.9 mm²</td></tr><tr data-size="28"><th scope="row">28 mm</th><td>4.834 kg</td><td>207 metres</td><td>615.8 mm²</td></tr><tr data-size="32"><th scope="row">32 mm</th><td>6.313 kg</td><td>158 metres</td><td>804.2 mm²</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="sizes-link"><a class="link" href="https://goldenispat.com/products/golden-ispat-b500cwr/" target="_blank" rel="noopener">Specification of Golden Ispat <span class="keep">B500CWR<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span><span class="sr"> (opens in a new tab)</span></a></p>
+      <p class="note">Weights are worked out from the size, for steel of 7,850 kg per cubic metre; delivered bar varies within the limits of its standard.</p>
+    </div>
+  </div>
 </section>
 
 <section class="band sheet" id="steel">
@@ -182,7 +184,7 @@
         <p><a class="link" href="https://hmsteel.com.bd/hm-steel-b400dwr-60/" target="_blank" rel="noopener"><span class="keep">Specification<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span><span class="sr"> (opens in a new tab)</span></a></p>
       </li>
       <li>
-        <div class="cut" data-in><img src="../assets/img/golden-ispat-bars-1156.webp" srcset="../assets/img/golden-ispat-bars-1156.webp 1156w, ../assets/img/golden-ispat-bars-760.webp 760w, ../assets/img/golden-ispat-bars-480.webp 480w" sizes="(min-width: 60rem) 30vw, 100vw" width="1156" height="693" alt="Ribbed steel bars with the words Golden Ispat B400DWR rolled into them" loading="lazy" decoding="async"></div>
+        <div class="cut" data-in><img src="../assets/img/golden-ispat-name-1260.webp" srcset="../assets/img/golden-ispat-name-1260.webp 1260w, ../assets/img/golden-ispat-name-840.webp 840w, ../assets/img/golden-ispat-name-520.webp 520w" sizes="(min-width: 60rem) 30vw, 100vw" width="1260" height="840" alt="Close view of a ribbed bar with the words Golden Ispat B400DWR rolled into it" loading="lazy" decoding="async"></div>
         <p class="meta">Golden Ispat</p>
         <h3>Golden Ispat B400DWR</h3>
         <p>Ribbed bar with a yield strength of at least 420 megapascals and a tensile strength of at least 620.</p>

@@ -20,9 +20,7 @@
 <link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
-<script>window.graphics = (canvas, kind, options) => { const gl = canvas.getContext(kind, { ...options, failIfMajorPerformanceCaveat: true }); if (!gl) return null; const more = /^webkit/i.test(gl.getParameter(gl.RENDERER)) && gl.getExtension('WEBGL_debug_renderer_info'); const chip = gl.getParameter(more ? more.UNMASKED_RENDERER_WEBGL : gl.RENDERER); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(chip) ? null : gl; }; window.graphics.built = async (gl, programs) => { const later = gl.getExtension('KHR_parallel_shader_compile'); const done = (program) => gl.getProgramParameter(program, later.COMPLETION_STATUS_KHR); while (later && !gl.isContextLost() && !programs.every(done)) await new Promise((go) => setTimeout(go, 40)); for (const program of programs) if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'No 3D graphics'); }; window.graphics.lasting = (canvas, { stop, again, plain }) => { let losses = 0, wait = 0; const end = () => { clearInterval(wait); losses = Infinity; plain(); }; canvas.addEventListener('webglcontextlost', (event) => { stop(); if (++losses > 3) return end(); event.preventDefault(); let seconds = 0; clearInterval(wait); wait = setInterval(() => !document.hidden && ++seconds > 4 && end(), 1000); }); canvas.addEventListener('webglcontextrestored', () => { clearInterval(wait); if (losses < Infinity) again().catch(end); }); }; window.graphics.steady = (part, change, at) => { const before = part.getBoundingClientRect(); change(); if (before.bottom < innerHeight / 2) scrollBy({ top: part.getBoundingClientRect().bottom - before.bottom, behavior: 'instant' }); else if (before.top < 0) at.scrollIntoView({ block: 'center', behavior: 'instant' }); };</script>
 <script src="../assets/js/site.js" defer></script>
-<script src="../assets/js/bar.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".tabs a:not([target]), .menu a:not([target])"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -68,7 +66,7 @@
       <p class="tray-title"><a href="../products/">Products <span>Open the page</span></a></p>
       <ul>
         
-        <li><a href="../products/#bar"><img src="../assets/img/golden-ispat-bars-1156.webp" srcset="../assets/img/golden-ispat-bars-1156.webp 1156w, ../assets/img/golden-ispat-bars-760.webp 760w, ../assets/img/golden-ispat-bars-480.webp 480w" sizes="5.5rem" width="1156" height="693" alt="" loading="lazy" decoding="async"><span><b>Reinforcing bar</b> <span>Eleven sizes, 8 to 32 millimetres</span></span></a></li>
+        <li><a href="../products/#bar"><img src="../assets/img/golden-ispat-bars-1800.webp" srcset="../assets/img/golden-ispat-bars-1800.webp 1800w, ../assets/img/golden-ispat-bars-1156.webp 1156w, ../assets/img/golden-ispat-bars-760.webp 760w, ../assets/img/golden-ispat-bars-480.webp 480w" sizes="5.5rem" width="1800" height="1079" alt="" loading="lazy" decoding="async"><span><b>Reinforcing bar</b> <span>Eleven sizes, 8 to 32 millimetres</span></span></a></li>
         <li><a href="../products/#steel"><img src="../assets/img/billets-1500.webp" srcset="../assets/img/billets-1500.webp 1500w, ../assets/img/billets-900.webp 900w, ../assets/img/billets-560.webp 560w" sizes="5.5rem" width="1500" height="597" alt="" loading="lazy" decoding="async"><span><b>Billets and other steel</b> <span>From H.M. Steel and Golden Ispat</span></span></a></li>
         <li><a href="../products/#cement-bricks"><img class="whole" src="../assets/img/cut-cement-bricks-1200.webp" srcset="../assets/img/cut-cement-bricks-1200.webp 1200w, ../assets/img/cut-cement-bricks-800.webp 800w, ../assets/img/cut-cement-bricks-480.webp 480w" sizes="5.5rem" width="1200" height="900" alt="" loading="lazy" decoding="async"><span><b>Cement and bricks</b> <span>Taj Mahal cement, three-hole bricks</span></span></a></li>
         <li><a href="../products/#oxygen"><img class="whole" src="../assets/img/view-cylinders-1200.webp" srcset="../assets/img/view-cylinders-1200.webp 1200w, ../assets/img/view-cylinders-800.webp 800w, ../assets/img/view-cylinders-480.webp 480w" sizes="5.5rem" width="1200" height="1513" alt="" loading="lazy" decoding="async"><span><b>Oxygen</b> <span>For hospitals, industry and cutting metal</span></span></a></li>
@@ -137,95 +135,93 @@
   </div>
 </section>
 
-<section class="rolled navy" id="history" data-rolled aria-labelledby="history-title">
-  <script>{ const s = document.currentScript.parentElement; s.gl = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : window.graphics?.(document.createElement('canvas'), 'webgl', { alpha: true, antialias: false, depth: false }); s.classList.toggle('live', Boolean(s.gl)); }</script>
+<section class="navy" id="history" aria-labelledby="history-title">
   <h2 id="history-title" class="sr">History since 1960</h2>
-  <div class="rolled-stage"></div>
   <ol class="wrap milestones">
     
-    <li data-year="1960">
+    <li>
       <div class="milestone">
-        <h3><span class="year">1960</span> A construction firm</h3>
+        <h3><span class="when">1960</span> A construction firm</h3>
         <p class="large">The late Abdul Hakim founds the family’s construction firm in Chattogram.</p>
         
       </div>
       
     </li>
-    <li data-year="1977">
+    <li>
       <div class="milestone">
-        <h3><span class="year">1977</span> A foundation</h3>
+        <h3><span class="when">1977</span> A foundation</h3>
         <p class="large">The Alhaj Mostafa-Hakim Welfare Foundation is established. Its work now covers colleges, schools, hospitals and places of worship.</p>
         <p><a class="link" href="../community/">Community</a></p>
       </div>
       
     </li>
-    <li data-year="1984" class="pictured">
+    <li class="pictured">
       <div class="milestone">
-        <h3><span class="year">1984</span> Ships and steel</h3>
+        <h3><span class="when">1984</span> Ships and steel</h3>
         <p class="large">Abdul Hakim’s sons take the business into ship recycling. In the same year they open its first steel mill, Golden Iron Works.</p>
         
       </div>
       <figure class="figure"><div class="cut" data-in><img src="../assets/img/yard-front-1476.webp" srcset="../assets/img/yard-front-1476.webp 1476w, ../assets/img/yard-front-960.webp 960w, ../assets/img/yard-front-600.webp 600w" sizes="(min-width: 60rem) 50vw, 100vw" width="1476" height="666" alt="The wide paved court in front of Taher &amp; Company’s yard, with two ships on the beach behind it" loading="lazy" decoding="async"></div><figcaption>The front of Taher &amp; Company’s yard today, with two ships on the beach</figcaption></figure>
     </li>
-    <li data-year="1987">
+    <li>
       <div class="milestone">
-        <h3><span class="year">1987</span> A second mill</h3>
+        <h3><span class="when">1987</span> A second mill</h3>
         <p class="large">Golden Steel Alloy Works opens.</p>
         
       </div>
       
     </li>
-    <li data-year="1994" class="pictured">
+    <li class="pictured">
       <div class="milestone">
-        <h3><span class="year">1994</span> A college</h3>
+        <h3><span class="when">1994</span> A college</h3>
         <p class="large">The foundation establishes Al-Haj Mostafa Hakim Degree College in North Kattali.</p>
         <p><a class="link" href="../community/#college">The college</a></p>
       </div>
       <figure class="figure"><div class="cut" data-in><img src="../assets/img/college-2000.webp" srcset="../assets/img/college-2000.webp 2000w, ../assets/img/college-1400.webp 1400w, ../assets/img/college-900.webp 900w, ../assets/img/college-560.webp 560w" sizes="(min-width: 60rem) 50vw, 100vw" width="2000" height="1250" alt="The buildings of Al-Haj Mostafa Hakim Degree College around a paved court" loading="lazy" decoding="async"></div><figcaption>The college in North Kattali today</figcaption></figure>
     </li>
-    <li data-year="2006" class="pictured">
+    <li class="pictured">
       <div class="milestone">
-        <h3><span class="year">2006</span> Textiles</h3>
+        <h3><span class="when">2006</span> Textiles</h3>
         <p class="large">Eagle Star Textile Mills, founded in the early 1970s, joins the group.</p>
         
       </div>
       <figure class="figure"><div class="cut bare" data-in><img src="../assets/img/yarn-806.webp" width="806" height="781" alt="Three cones of white yarn" loading="lazy" decoding="async"></div><figcaption>Yarn, one of the mill’s products</figcaption></figure>
     </li>
-    <li data-year="2017" class="pictured">
+    <li class="pictured">
       <div class="milestone">
-        <h3><span class="year">2017</span> Golden Ispat</h3>
+        <h3><span class="when">2017</span> Golden Ispat</h3>
         <p class="large">An automatic rolling mill opens at Kumira, Sitakunda. Golden Ispat makes its own billets and rolls them into reinforcing bar.</p>
         <p><a class="link" href="../industries/golden-ispat/">Golden Ispat</a></p>
       </div>
-      <figure class="figure"><div class="cut" data-in><img src="../assets/img/golden-ispat-mill-1024.webp" srcset="../assets/img/golden-ispat-mill-1024.webp 1024w, ../assets/img/golden-ispat-mill-640.webp 640w" sizes="(min-width: 60rem) 50vw, 100vw" width="1024" height="575" alt="The Golden Ispat mill at Kumira: the office building, a chimney and a long blue hall, with trucks in the yard" loading="lazy" decoding="async"></div><figcaption>Golden Ispat, Kumira</figcaption></figure>
+      <figure class="figure"><div class="cut" data-in><img src="../assets/img/ispat-gate-2000.webp" srcset="../assets/img/ispat-gate-2000.webp 2000w, ../assets/img/ispat-gate-1400.webp 1400w, ../assets/img/ispat-gate-900.webp 900w, ../assets/img/ispat-gate-560.webp 560w" sizes="(min-width: 60rem) 50vw, 100vw" width="2000" height="1601" alt="The gate of Golden Ispat at Kumira: a long blue gate with the name in orange, the office building and the mill behind it" loading="lazy" decoding="async"></div><figcaption>The gate of Golden Ispat, Kumira</figcaption></figure>
     </li>
-    <li data-year="2019" class="pictured">
+    <li class="pictured">
       <div class="milestone">
-        <h3><span class="year">2019</span> The Atban</h3>
+        <h3><span class="when">2019</span> The Atban</h3>
         <p class="large">A very large crude carrier, a VLCC 340 metres long, makes her last voyage to Chattogram. She is one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year. Mohammed Shahin Alam, the ship’s agent, sells her for almost 25 million US dollars to Mohammad Manjur Alam of the same family, and his H.M. yard takes her apart.</p>
         <p><a class="link" href="../industries/ship-recycling/">Ship recycling</a></p>
       </div>
       <figure class="figure"><div class="cut" data-in><img src="../assets/img/atban-2400.webp" srcset="../assets/img/atban-2400.webp 2400w, ../assets/img/atban-1600.webp 1600w, ../assets/img/atban-1100.webp 1100w, ../assets/img/atban-700.webp 700w, ../assets/img/atban-480.webp 480w" sizes="(min-width: 60rem) 50vw, 100vw" width="2400" height="1350" alt="The bow of the tanker Atban on the beach, with a deep blue band above a pale grey hull and two anchor chains" loading="lazy" decoding="async"></div><figcaption>The Atban on the beach</figcaption></figure>
     </li>
-    <li data-year="2021" class="pictured">
+    <li class="pictured">
       <div class="milestone">
-        <h3><span class="year">2021</span> H.M. Steel</h3>
+        <h3><span class="when">2021</span> H.M. Steel</h3>
         <p class="large">H.M. Steel &amp; Industry begins production at Juldha, Karnaphuli, in March. In August the foundation opens a 50-bed Covid-19 isolation centre at Mostafa-Hakim College in North Kattali.</p>
         <p><a class="link" href="../industries/hm-steel/">H.M. Steel</a></p>
       </div>
       <figure class="figure"><div class="cut" data-in><img src="../assets/img/mill-hall-1700.webp" srcset="../assets/img/mill-hall-1700.webp 1700w, ../assets/img/mill-hall-1200.webp 1200w, ../assets/img/mill-hall-800.webp 800w, ../assets/img/mill-hall-520.webp 520w" sizes="(min-width: 60rem) 50vw, 100vw" width="1700" height="1133" alt="Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar" loading="lazy" decoding="async"></div><figcaption>The finishing hall at H.M. Steel</figcaption></figure>
     </li>
-    <li data-year="2022">
+    <li>
       <div class="milestone">
-        <h3><span class="year">2022</span> H.M. Oxygen</h3>
+        <h3><span class="when">2022</span> H.M. Oxygen</h3>
         <p class="large">An oxygen plant opens at Juldha in May to supply hospitals and industry.</p>
         <p><a class="link" href="../industries/gas-logistics/">Gas and logistics</a></p>
       </div>
       
     </li>
-    <li data-year="2025" class="pictured">
+    <li class="pictured">
       <div class="milestone">
-        <h3><span class="year">2025</span> Authorised yards</h3>
+        <h3><span class="when">2025</span> Authorised yards</h3>
         <p class="large">The yards of Taher &amp; Company and H.M. Shipping Lines are authorised under the Hong Kong Convention, the international treaty on ship recycling.</p>
         <p><a class="link" href="../sustainability/">Sustainability</a></p>
       </div>
