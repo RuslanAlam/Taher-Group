@@ -82,7 +82,10 @@ Google, set `searchEngines` to `true` in `source/content/site.mjs` and build onc
   bar becomes Mostafa Hakim Valley. The photographs are laid over a model of about 4,000
   plates. It runs by itself, can be paused, follows scrolling, and each of its six steps can
   be opened by its name.
-* The line through the years on Our Story, and the other small movements, need no script.
+* `assets/js/bar.js` rolls the glowing steel bar on Our Story: the years stand in the steel and
+  cool down one after the other while the page is scrolled. Without it a line leads through
+  the years.
+* The other small movements need no script.
 
 They are drawn live on the visitor's own phone or computer, without any outside library.
 A slow device, a browser without 3D graphics, and anyone who has asked their device for

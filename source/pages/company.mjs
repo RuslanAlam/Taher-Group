@@ -88,6 +88,7 @@ ${p.quality && html`
       <h2>${p.quality.title}</h2>
       <p>${p.quality.text}</p>
       ${p.quality.link && html`<p>${out(p.quality.link.url, p.quality.link.label)}</p>`}
+      ${p.quality.more && html`<p><a class="link" href="${to(p.quality.more.path)}">${p.quality.more.label}</a></p>`}
     </div>
   </div>
 </section>`}

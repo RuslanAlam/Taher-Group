@@ -75,7 +75,24 @@ export function toolsFor(path) {
   const figure = (name, alt, caption, options = {}) =>
     html`<figure class="${options.figure ?? 'figure'}">${(options.view ? view : plate)(name, alt, options)}${caption && html`<figcaption>${caption}</figcaption>`}</figure>`;
 
-  return { path, root, to, pic, plate, view, figure };
+  /**
+   * Photographs side by side on a laptop, all of the same height; `wide` is the share of the screen they take
+   * together. On a phone they stand one under the other, or in pairs. With `from` they are numbered steps.
+   */
+  const row = (pictures, { wide = 92, pairs = false, from = 0 } = {}) => {
+    const shares = pictures.map(([name]) => images[name].w / images[name].h);
+    const all = shares.reduce((sum, share) => sum + share);
+    const items = pictures.map(([name, alt, caption], i) => {
+      const pair = pairs ? shares[i] / (shares[i] + shares[i ^ 1]) : 1;
+      const sizes = `(min-width: 60rem) ${Math.ceil((shares[i] / all) * wide)}vw, ${Math.ceil(pair * 92)}vw`;
+      return html`
+      <li style="--share:${shares[i].toFixed(3)}${pairs && `;--pair:${pair.toFixed(3)}`}">${figure(name, alt, from ? html`<b>${from + i}</b> ${caption}` : caption, { sizes })}</li>`;
+    });
+    const kind = html`class="photo-row${pairs && ' pairs'}"`;
+    return from ? html`<ol ${kind}${from > 1 && html` start="${from}"`}>${items}</ol>` : html`<ul ${kind}>${items}</ul>`;
+  };
+
+  return { path, root, to, pic, plate, view, figure, row };
 }
 
 /** The opening of every inner page: a large title, a sentence beside it, a photograph below. */

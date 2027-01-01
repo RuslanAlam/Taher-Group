@@ -146,7 +146,7 @@
 
   const CUTS = [-36, -80, -132, -188, -250]; // where the torches cut her into sections
   const SLIDES = [20, 5, -10, -25, -40, -56]; // how far the sections are drawn apart, in metres
-  const ROWS = 12, HIGH = 2.66; // the plates: one row of them holds her name
+  const ROWS = 12, HIGH = 2.66; // the plates: one row of them holds her name, and it stays on the bow
   /** The hull as one line of columns: below 0 on the starboard bow, above 0 on the port side. */
   const skinAt = (t, y, inside = 0) => {
     const side = t < 0 ? 1 : -1, [x, , z] = hull(abs(t), y, side);
@@ -244,9 +244,6 @@
   const build = (covered) => {
     const pieces = buildShip(covered);
     const named = ({ kind, skin, j }) => kind === PAINT && j === 10 && skin[0] > 0.48 && skin[0] < 0.595;
-    const name = pieces.filter(named);
-    const centre = name.reduce((sum, { ship }) => add(sum, ship.p, 1 / name.length), [0, 0, 0]);
-    const wayOfName = unit(name.reduce((sum, { ship }) => add(sum, spin(ship.q, X)), [0, 0, 0]));
     // at dusk: plates come off in steps beside each cut and are laid on the sand
     const edges = CUTS.map((x, k) => pieces.find((piece) => piece.kind === PAINT && piece.cut[0] === -1 && piece.cut[1] === k)?.i ?? 0);
     const lifted = [];
@@ -273,20 +270,14 @@
     const TOPS = 130; // so many stay in sight, heaped above the edge of the body
     load.forEach((piece, n) => {
       const visible = n % floor(load.length / TOPS) === 0;
-      const share = n / load.length, f = random(), px = mix(135, 420, f), edge = mix(305, 138, f), hump = sin(PI * clamp(f * 0.86 + 0.12)) * 112;
+      const share = n / load.length, f = random(), px = mix(185, 420, f), edge = mix(276, 138, f), hump = sin(PI * clamp(f * 0.86 + 0.12)) * 112;
       const py = visible ? edge + 26 - (hump + 26) * share ** 0.8 : edge + mix(60, 150, random());
-      const size = [mix(0.4, 0.62, random()), mix(0.3, 0.46, random()), 0.03].map((c) => c * SCALE * (visible ? 1 : 0.6));
+      const size = [mix(0.4, 0.62, random()), mix(0.3, 0.46, random()), 0.03].map((c) => c * SCALE * (visible ? mix(0.66, 1, clamp(f * 2)) : 0.6)); // smaller at the tail, so that nothing hangs over
       piece.truck = place(onTruck(px, py, 0.9 + random() * 1.5), size, {
         q: both(both(about(Z, 0.42 + spread(0.5)), about(Y, spread(0.7))), about(X, -0.9 + spread(0.75))), at: ON, start: 0.2 + 0.5 * share, length: 0.24, arc: 0.12 + 0.16 * random(),
       });
       piece.share = share;
     });
-    for (const piece of name) {
-      // her name rides on top, as it was on the bow
-      const by = sub(piece.ship.p, centre), q = about(Z, 0.5);
-      piece.truck = place(add(onTruck(292, 142, 0.1), spin(q, [dot(by, wayOfName), by[1], 0]), 0.21 * SCALE), piece.ship.s.map((c, i) => c * (i < 2 ? 0.212 : 0.2) * SCALE), { q, at: ON, start: 0.68, length: 0.26, arc: 0.25 });
-      piece.share = 1;
-    }
     for (const piece of pieces) {
       const { ship } = piece;
       const apart = piece.stack ?? { ...ship, p: add(ship.p, [SLIDES[piece.section], 0, 0]), start: 0.6, length: 0.36 };

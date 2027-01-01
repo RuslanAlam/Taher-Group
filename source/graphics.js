@@ -1,5 +1,5 @@
 /*
- * For the moving pictures of the front page (film.js, chain.js). The generator puts this into the head
+ * For the moving pictures (film.js, chain.js and bar.js). The generator puts this into the head
  * of the pages that need it, so that their layout is right from the first moment.
  *
  * graphics(canvas, kind, options)   a drawing context, where the device has a graphics chip;

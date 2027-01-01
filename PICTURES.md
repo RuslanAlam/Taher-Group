@@ -16,6 +16,12 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 | `yard-drill` | A drill with the water hose at Taher & Company's yard |
 | `shahin-yard`, `shahin-office` | Two photographs with Mohammed Shahin Alam. Made brighter and a little clearer; the faces were not changed |
 | `atban` | The tanker Atban on the beach. The picture had been pressed flat; it has its true proportions again. Round the ship the sky and the sand were continued: `atban-wide` and `atban-tall` are the cuts for laptops |
+| `ship-hook`, `ship-cut`, `ship-lift`, `ship-block` | A crane lifts the first block off the bow of a ship, October 2023. Four photographs out of one picture; the time stamps were taken out |
+| `ship-hold`, `ship-side`, `ship-stern` | Ships at later stages of recycling. Three photographs out of one picture; a time stamp was taken out |
+| `safety-classroom` | Safety training at Taher & Company. The mark of the camera was taken out |
+| `safety-extinguisher` | A drill with fire extinguishers in a yard |
+| `safety-eye-wash` | The eye wash station at Taher & Company's yard |
+| `dab-station`, `dab-night`, `dab-sign`, `dab-trucks` | The DAB filling station at Kumira and the DAB trucks. The photographer is not known. Passers-by, a heap of bricks, price lists, a board with a portrait, the prints of a film and the number plates were taken out |
 | `golden-bricks` | Stacked bricks inside the Golden Bricks factory |
 | `cement-bag` | A bag of Mostafa-Hakim cement, cut out of an advertisement |
 | `college` | Al-Haj Mostafa Hakim Degree College, North Kattali |
@@ -26,7 +32,8 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 | --- | --- |
 | `ispat-gate` | The front of Golden Ispat, Kumira. Wires, poles and stickers were taken out, the gate was made straight, and the names on it and on the board were lettered again after the painted ones |
 | `ispat-factory` | The whole Golden Ispat factory from the side. Wires, poles, flags, bicycles, a guard, a dog and litter were taken out, and the name board was lettered again after the painted one |
-| `golden-oxygen` | Golden Oxygen, Sitakunda. Two trees, a mast, poles and wires that hid the name were taken out. The wall, the roof and the bridge behind them were continued, and the names on the board, the bridge and the truck were lettered again after the painted ones |
+| `golden-oxygen` | Golden Oxygen, Sitakunda. Two trees, a mast, poles and wires that hid the name were taken out. The wall, the roof and the bridge behind them were continued, and the names on the board (Unit 1, 2), the bridge and the truck were lettered again after the painted ones |
+| `golden-iron-works` | Golden Iron Works, Sitakunda. An edited view, and its caption says so: the stalls in front were taken out, and the wall, the brick building and the sheds were cleared and renewed after an example from the family |
 | `valley`, `project-valley` | Mostafa Hakim Valley, seen from the railway line. Poles, wires and litter were taken out |
 | `valley-street` | Mostafa Hakim Valley, seen from the street. Wires and an aerial dish were taken out |
 
@@ -59,7 +66,7 @@ These pictures have no background. Nothing in them is drawn.
 | Picture | Shows | Photograph |
 | --- | --- | --- |
 | `cut-atban` | The Atban | as `atban` |
-| `cut-truck`, `cut-trailer` | Two trucks of DAB | NeonVids, sent by the family. The number plate of the trailer is blurred |
+| `cut-truck` | A truck of DAB | NeonVids, sent by the family |
 | `cut-golden-ispat` | The front of Golden Ispat, Kumira | Google Street View, sent by the family. Wires, poles and stickers were taken out, the gate was straightened and its lettering cleaned |
 | `cut-cement-bricks` | A bag of Mostafa-Hakim cement and bricks | as `cement-bag` and `bricks` |
 | `cut-home` | An apartment building at the Bagan Bari residential area | Google Street View, sent by the family. Power lines, washing, a banner and notices were taken out |
@@ -74,7 +81,7 @@ new picture under the same name, and take `credit` out of its line in
 
 | Picture | What it is |
 | --- | --- |
-| `view-iron-works`, `view-cylinders` | 3D views, not photographs: there is no good photograph of these two yet. Golden Iron Works is drawn as a two-storey brick factory, the cylinders follow the small picture on mostafahakim.com. Each page with such a view says so |
+| `view-cylinders` | A 3D view, not a photograph: there is no good photograph of the cylinders yet. They follow the small picture on mostafahakim.com. Each page with this view says so |
 | `film/…` | The opening: six of the photographs above, as `…-wide` for laptops and whole for phones. Round the Atban, the sky and the sand were continued to fill a laptop's screen. The files called `…-map` say how near each part of a picture is; the movement is added on the screen |
 | `chain/…` | What the film "From our ship to our skyline" is made of, all cut from real photographs: the Atban and the beach, the rolling line of H.M. Steel (from `rolling-line`), the Golden Ispat bars (from `golden-ispat-bars`), and Mostafa Hakim Valley with its plot (from `valley`; the plot without the building was painted in). The DAB truck is `cut-truck`. The steel frames inside the hull and the building are drawn |
 | `chain-yard`, `chain-truck` | Two still pictures from that film: the Atban being cut, and a DAB truck loaded with her plates. They are composed from photographs, they are not photographs of the real work |

@@ -109,7 +109,7 @@
     for (const picture of pictures) if (picture.getBoundingClientRect().top < innerHeight) picture.classList.add('in');
     root.classList.add('moving');
     // (the wide margin above: a jump down the page also opens the pictures it passes)
-    once(pictures.filter((p) => !p.classList.contains('in')), { rootMargin: '99999px 0px -12% 0px' }, (p) => p.classList.add('in'));
+    once(pictures.filter((p) => !p.classList.contains('in')), { rootMargin: '99999px 0px -9% 0px' }, (p) => p.classList.add('in'));
 
     // headings roll out line by line, as steel does: from narrow to wide
     const roll = (heading) => {

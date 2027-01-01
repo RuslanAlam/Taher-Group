@@ -102,11 +102,12 @@ export const sectors = [
         id: 'dab-filling-station',
         name: 'DAB Filling Station',
         also: ['DAB', 'DAB gas filling station', 'petrol pump', 'fuel'],
-        text: 'A gas filling station on the highway between Dhaka and Chattogram.',
+        text: 'A gas filling station on the highway between Dhaka and Chattogram, and a dealer of Jamuna Oil Company Ltd.',
         place: 'Kumira, Sitakunda',
         site: null,
         listed: null,
         page: false,
+        photo: ['dab-station', 'The DAB filling station: a wide white roof on tall columns over rows of fuel pumps'],
       },
       {
         id: 'dab-logistics',
@@ -178,7 +179,7 @@ export const sectors = [
         site: null,
         listed: concerns,
         page: false,
-        photo: ['view-iron-works', '3D view of Golden Iron Works: a grey gate and a two-storey works of red brick'],
+        photo: ['golden-iron-works', 'Golden Iron Works, edited view: the grey gate with the name in blue letters, and a brick works of two floors behind a long wall'],
       },
       {
         id: 'golden-steel-alloy-works',

@@ -5,6 +5,7 @@ import { boards, directors, leads } from '../content/leadership.mjs';
 
 export const story = ({ to, pic, plate, figure }) => ({
   title: 'Our Story',
+  scripts: ['bar'],
   description:
     'The history of our family enterprise in Chattogram since 1960, its vision and purpose, and the chairman and directors who lead it.',
   body: html`
@@ -23,11 +24,13 @@ export const story = ({ to, pic, plate, figure }) => ({
   </div>
 </section>
 
-<section class="navy" id="history" aria-labelledby="history-title">
+<section class="rolled navy" id="history" data-rolled aria-labelledby="history-title">
+  <script>{ const s = document.currentScript.parentElement; s.gl = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : window.graphics?.(document.createElement('canvas'), 'webgl', { alpha: true, antialias: false, depth: false }); s.classList.toggle('live', Boolean(s.gl)); }</script>
   <h2 id="history-title" class="sr">History since 1960</h2>
+  <div class="rolled-stage"></div>
   <ol class="wrap milestones">
     ${history.map((h) => html`
-    <li${h.photo && html` class="pictured"`}>
+    <li data-year="${h.year}"${h.photo && html` class="pictured"`}>
       <div class="milestone">
         <h3><span class="when">${h.year}</span> ${h.title}</h3>
         <p class="large">${h.text}</p>

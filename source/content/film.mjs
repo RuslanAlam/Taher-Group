@@ -63,7 +63,7 @@ export const film = [
   {
     id: 'drill',
     place: 'Water drill at Taher & Company’s yard',
-    path: 'industries/ship-recycling/#drill',
+    path: 'industries/ship-recycling/#safety',
     alt: 'Workers in helmets and orange suits train with a fire hose at Taher & Company’s ship recycling yard',
     size: [1600, 1200],
     camera: [0.02, 0.004, 0.06, 0.3],

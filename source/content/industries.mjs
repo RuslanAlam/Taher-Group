@@ -9,6 +9,9 @@
  *   id, title, text   one or more paragraphs
  *   tab               a shorter name for the list of parts at the top
  *   photo or view     name in images.json, description, and a line below the picture
+ *   second, row       one more photograph under it, or several side by side
+ *   rows              rows of photographs under the text; with steps: true they are numbered,
+ *                     with pairs: true two stand side by side on a phone
  *   cutouts           pictures cut out of photographs: name and description
  *   tone              navy, green or sheet; without it the part stands on off-white
  *   wide              true if the picture takes the whole width
@@ -26,7 +29,7 @@ export const industries = {
   'ship-recycling': {
     title: 'Ship recycling',
     lead: 'Ships at the end of their working lives come ashore at Sitakunda. Our yards take them apart, and the steel goes back to work.',
-    description: 'The family’s ship recycling yards at Sitakunda: more than 900 ships recycled, the Atban, Taher & Company’s yard, the water drill and the leadership.',
+    description: 'The family’s ship recycling yards at Sitakunda: more than 900 ships recycled, the Atban, how a ship is taken apart block by block, safety and compliance, and the leadership.',
     opening: { photo: 'atban', alt: atban },
     numbers: {
       list: [
@@ -44,7 +47,8 @@ export const industries = {
         text: [
           'She was a VLCC, a very large crude carrier: one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year.',
           'In 2019 Mohammed Shahin Alam, the ship’s agent, sold her for almost 25 million US dollars to Mohammad Manjur Alam. The ship stayed in the family: his H.M. yard took her apart.',
-          'On our front page you can watch her become steel, and the steel become homes.',
+          'In July 2021 H.M. Ship Breaking Industry brought in the EM Vitality, 340 metres long and built in Japan in 1996. With import duty she cost Tk223 crore, about 26 million US dollars. The yard counted her among the ten largest oil carriers in the world, and more than 500 people were at work on her.',
+          'On our front page you can watch the Atban become steel, and the steel become homes.',
         ],
         facts: [
           ['Type', 'Very large crude carrier (VLCC)'],
@@ -54,29 +58,72 @@ export const industries = {
           ['Sold for', 'Almost 25 million US dollars, 2019'],
           ['Recycled by', 'H.M. Ship Breaking Industry'],
         ],
-        links: [['Watch: from ship to skyline', '#chain']],
+        links: [
+          ['Watch: from ship to skyline', '#chain'],
+          { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The EM Vitality in The Business Standard, 15 July 2021' },
+        ],
+      },
+      {
+        id: 'blocks',
+        title: 'Block by block',
+        text: [
+          'A ship leaves our yards in blocks. Torches cut a block free while the crane holds it. Then the crane lifts it off and sets it down.',
+          'On the yard floor the parts are cut smaller, gathered and stored. Our own trucks take them to the steel mills.',
+        ],
+        links: [['Our trucks', 'industries/gas-logistics/#logistics'], ['Our steel mills', 'industries/steel/']],
+        tone: 'navy',
+        steps: true,
+        rows: [
+          {
+            pairs: true,
+            pictures: [
+              ['ship-hook', 'The black and red bow of a large ship on the beach, with the hook of a lattice crane above it', 'The crane takes hold'],
+              ['ship-cut', 'A cut runs down through the side of the bow while the crane holds the block beside it', 'Torches cut a block free'],
+              ['ship-lift', 'The crane lifts the block, painted blue and red, away from the bow', 'The crane lifts it off'],
+              ['ship-block', 'The block hangs from the crane above the wet yard floor, with the steel frames inside it to be seen', 'It swings over to the yard floor'],
+            ],
+          },
+          {
+            pictures: [
+              ['ship-hold', 'The open hull of a ship seen from the front, with cut plates on its floor', 'In the open hull the plates are cut and gathered'],
+              ['ship-side', 'A ship with a large part of her side and deck already gone, under a blue sky', 'Her side goes, part by part'],
+              ['ship-stern', 'The stern of a ship on the beach, cut through so that one can look into her decks', 'The stern is the last to go'],
+            ],
+          },
+        ],
       },
       {
         id: 'yard',
         title: 'Taher & Company’s yard',
         tab: 'The yard',
-        text: [
-          'A wide paved court leads to the beach where the ships lie. Walkways and safety lines are marked on the ground.',
-          'Two of our yards at Sitalpur, Taher & Company and H.M. Shipping Lines, are authorised under the Hong Kong Convention, the international treaty on safe ship recycling.',
-        ],
+        text: ['A wide paved court leads to the beach where the ships lie. Walkways and safety lines are marked on the ground.'],
         photo: ['yard-court', 'The paved court and the light blue building of Taher & Company’s yard, with safety markings on the ground', 'The court and the office of Taher & Company, Sitalpur'],
         second: ['yard-front', 'The wide paved court in front of Taher & Company’s yard, with two ships on the beach behind it', 'The front of the yard, with two ships on the beach'],
         tone: 'sheet',
-        links: [['The yards and their authorisations', 'sustainability/#authorised'], ['About Taher & Company', 'industries/taher-and-company/'], { url: imoList, label: 'List of authorised yards, International Maritime Organization (PDF)' }],
+        links: [['About Taher & Company', 'industries/taher-and-company/']],
       },
       {
-        id: 'drill',
-        title: 'Water drill at the yard',
-        tab: 'Water drill',
-        text: ['Workers in helmets and orange suits train together with the fire hose at Taher & Company’s yard.'],
-        photo: ['yard-drill', 'Workers in helmets and orange suits aim a fire hose across Taher & Company’s ship recycling yard', null],
+        id: 'safety',
+        title: 'Safety and compliance',
+        tab: 'Safety',
+        text: [
+          'Our yards train their people in the classroom and on the yard floor, with the fire hose and with extinguishers.',
+          'Workers wear helmets, protective suits and boots. An eye wash station stands beside the court.',
+          'Two of our yards at Sitalpur, Taher & Company and H.M. Shipping Lines, are authorised under the Hong Kong Convention, the international treaty on safe ship recycling.',
+        ],
+        photo: ['yard-drill', 'Workers in helmets and orange suits aim a fire hose across Taher & Company’s ship recycling yard', 'Water drill at Taher & Company’s yard'],
         wide: true,
-        tone: 'navy',
+        tone: 'green',
+        rows: [
+          {
+            pictures: [
+              ['safety-classroom', 'Workers in blue helmets sit in a classroom while an instructor in a green helmet writes on the board', 'Training: safety lessons in the classroom'],
+              ['safety-extinguisher', 'A worker aims a fire extinguisher at a smoking pan while others in yellow helmets watch, in front of the opened hull of a ship', 'Fire drill: practice with extinguishers'],
+              ['safety-eye-wash', 'A worker in a yellow helmet and an orange suit rinses one eye at a basin under the sign Eye Wash, Taher & Company Limited', 'Health: an eye wash station at the yard'],
+            ],
+          },
+        ],
+        links: [['The yards and their authorisations', 'sustainability/#authorised'], { url: imoList, label: 'List of authorised yards, International Maritime Organization (PDF)' }],
       },
       {
         id: 'leadership',
@@ -112,19 +159,9 @@ export const industries = {
             },
           },
         ],
-        photo: ['shahin-yard', 'A group in helmets, some of them under blue Golden Ispat umbrellas, talks on the quay in front of a large ship', 'At the yard with Mohammed Shahin Alam'],
-        second: ['shahin-office', 'Two men in white shirts hold a black paper bag together in an office with blue walls', 'In the office with Mohammed Shahin Alam'],
+        photo: ['shahin-yard', 'A group in helmets, some of them under blue Golden Ispat umbrellas, talks on the quay in front of a large ship', null],
+        second: ['shahin-office', 'Two men in white shirts hold a black paper bag together in an office with blue walls', null],
         links: [['Chairman and directors', 'story/#leadership']],
-      },
-      {
-        id: 'em-vitality',
-        title: 'The next giant: EM Vitality',
-        tab: 'EM Vitality',
-        text: [
-          'In July 2021 H.M. Ship Breaking Industry brought in a second tanker of the same length, 340 metres, built in Japan in 1996. The Business Standard reported that more than 500 people were at work on her.',
-        ],
-        links: [{ url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'Read the report' }],
-        tone: 'sheet',
       },
     ],
   },
@@ -140,7 +177,7 @@ export const industries = {
         title: 'Golden Iron Works, 1984',
         tab: 'Golden Iron Works',
         text: ['Our first steel mill stands at Sitakunda and makes mild steel bar.', 'A second mill, Golden Steel Alloy Works, followed in 1987.'],
-        view: ['view-iron-works', 'Golden Iron Works: a grey gate with the name in blue Bengali letters, and beside it a two-storey works of red brick with a clean yard in front', `Golden Iron Works, Sitakunda. ${drawn}`],
+        photo: ['golden-iron-works', 'Golden Iron Works on the road at Sitakunda: the grey gate with the name in blue Bengali letters, and a brick works of two floors behind a long wall', 'Golden Iron Works, Sitakunda. Edited view: the front is shown cleared and renewed.'],
         links: [{ url: 'https://mostafahakim.com/concern/', label: 'Listing on mostafahakim.com' }],
       },
       {
@@ -187,18 +224,26 @@ export const industries = {
         links: [{ url: 'https://www.tbsnews.net/economy/industry/mostafa-hakim-group-produce-12000-cubic-metres-oxygen-daily-425550', label: 'Opening of H.M. Oxygen, The Business Standard' }],
       },
       {
+        id: 'filling-station',
+        title: 'DAB Filling Station',
+        tab: 'Filling station',
+        text: [
+          'Our gas filling station stands at Kumira, on the highway between Dhaka and Chattogram. It is a dealer of Jamuna Oil Company Ltd.',
+          'The pumps stand in rows under one wide roof. At night its edge lights up in green.',
+        ],
+        photo: ['dab-station', 'The DAB filling station by day: a wide white roof on tall columns over rows of fuel pumps, with yellow trucks behind them', 'DAB Filling Station, Kumira'],
+        row: [
+          ['dab-night', 'The same filling station at night, its roof edged with green light and the pumps lit from above', null],
+          ['dab-sign', 'Yellow DAB trucks in a row under the roof with the name DAB Filling Station', null],
+        ],
+      },
+      {
         id: 'logistics',
         title: 'DAB, more than 200 trucks',
         tab: 'DAB trucks',
         text: ['DAB is our own logistics and distribution company. Its fleet of more than 200 trucks, tippers and long trailers, carries our steel and our materials by road.'],
-        cutouts: [['cut-truck', 'A yellow tipper truck with the name DAB on its front and door'], ['cut-trailer', 'A yellow tractor unit with the name DAB on its front and door, and a long trailer behind it']],
+        photo: ['dab-trucks', 'A row of yellow DAB trucks under the roof of the filling station, below a blue sky with white clouds', 'Part of the DAB fleet at the filling station'],
         tone: 'sheet',
-      },
-      {
-        id: 'filling-station',
-        title: 'DAB Filling Station',
-        tab: 'Filling station',
-        text: ['Our gas filling station stands at Kumira, on the highway between Dhaka and Chattogram.'],
       },
     ],
   },
@@ -232,31 +277,31 @@ export const way = [
   {
     id: 'ship-recycling',
     title: 'Our ship',
-    text: 'The Atban comes ashore at Sitakunda. Our yard takes her apart.',
+    text: 'The Atban was beached at our H.M. yard and taken apart, part by part.',
     picture: ['cut-atban', 'The tanker Atban'],
   },
   {
     id: 'gas-logistics',
-    title: 'Our gas and trucks',
-    text: 'Oxygen cuts the hull into plates. DAB trucks take the loads on.',
+    title: 'Our trucks',
+    text: 'DAB, our own carrier, takes the parts to the steel mills.',
     picture: ['cut-truck', 'A yellow DAB truck'],
   },
   {
     id: 'steel',
     title: 'Our steel mills',
-    text: 'Golden Ispat and H.M. Steel make steel and roll it into bar.',
+    text: 'H.M. Steel and Golden Ispat melt it and roll it into bar. We supply other mills as well.',
     picture: ['cut-golden-ispat', 'The Golden Ispat mill'],
   },
   {
     id: 'construction-materials',
     title: 'Our cement and bricks',
-    text: 'Cement and bricks close around the steel and become walls.',
+    text: 'They join the steel on the building site.',
     picture: ['cut-cement-bricks', 'A bag of Mostafa-Hakim cement and red bricks'],
   },
   {
     id: 'real-estate',
     title: 'Our buildings',
-    text: 'Mostafa-Hakim Housing builds homes in Chattogram.',
+    text: 'It all comes together in the homes of Mostafa-Hakim Housing.',
     picture: ['cut-home', 'A white apartment building'],
   },
 ];

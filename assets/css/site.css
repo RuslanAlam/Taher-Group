@@ -698,14 +698,39 @@ html.away.filled { scroll-padding-top: 1rem; }
   .since h2 { grid-column: 1 / -1; }
 }
 
-/* a line runs through the years; it glows where the reader is and cools behind them */
-.milestones { --at: calc(var(--gut) / 2 - 1px); position: relative; padding-bottom: calc(var(--band) * 0.6); }
-.milestones::before,
-.milestones::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; background: var(--line); }
-.milestones::after { display: none; background: linear-gradient(180deg, #6b7c92, #8b9aad 62%, #a8432a 84%, #f2822e 95%, #ffd27a); transform-origin: 0 0; }
-.milestones > li { display: grid; gap: 1.5rem; align-content: start; padding-block: 2.1rem; }
-.milestone h3 { position: relative; font-size: clamp(1.75rem, 1.2rem + 2.1vw, 3.1rem); line-height: 1.06; letter-spacing: -0.024em; }
-.milestone h3::before {
+.milestones > li { display: grid; gap: 1.5rem; align-content: start; }
+.milestone h3 { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 3.1rem); line-height: 1.06; letter-spacing: -0.024em; }
+.milestone .when { display: block; margin-bottom: 0.35em; font-size: 0.72em; font-stretch: 112%; color: var(--soft); letter-spacing: -0.01em; }
+.milestone p { margin-top: 1rem; }
+.milestones figure { max-width: 46rem; }
+@media (min-width: 60rem) {
+  .milestones > li.pictured { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4vw; }
+}
+
+/* the years on a steel bar (bar.js): it stays at the top of the screen and rolls on while the page scrolls */
+.rolled-stage { display: none; }
+.rolled.live .rolled-stage {
+  display: block;
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  height: 38vh;
+  height: 38svh;
+  min-height: 13rem;
+  background: linear-gradient(180deg, var(--navy) 84%, rgb(18 39 64 / 0));
+}
+.rolled canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rolled.live .milestones > li { min-height: 74vh; min-height: 74svh; padding-block: 1.5rem 4rem; }
+.rolled.live .milestones > li:last-child { min-height: 58vh; min-height: 58svh; }
+
+/* without 3D graphics a line runs through the years; it glows where the reader is and cools behind them */
+.rolled:not(.live) .milestones { --at: calc(var(--gut) / 2 - 1px); position: relative; padding-bottom: calc(var(--band) * 0.6); }
+.rolled:not(.live) .milestones::before,
+.rolled:not(.live) .milestones::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; background: var(--line); }
+.rolled:not(.live) .milestones::after { display: none; background: linear-gradient(180deg, #6b7c92, #8b9aad 62%, #a8432a 84%, #f2822e 95%, #ffd27a); transform-origin: 0 0; }
+.rolled:not(.live) .milestones > li { padding-block: 2.1rem; }
+.rolled:not(.live) .milestone h3 { position: relative; }
+.rolled:not(.live) .milestone h3::before {
   content: "";
   position: absolute;
   z-index: 1;
@@ -717,23 +742,19 @@ html.away.filled { scroll-padding-top: 1rem; }
   background: #8b9aad;
   box-shadow: 0 0 0 4px var(--navy);
 }
-.milestone .when { display: block; margin-bottom: 0.35em; font-size: 0.72em; font-stretch: 112%; color: var(--soft); letter-spacing: -0.01em; }
-.milestone p { margin-top: 1rem; }
-.milestones figure { max-width: 46rem; }
 @media (min-width: 60rem) {
-  .milestones { --at: calc(var(--gut) + 13.5vw); }
-  .milestones > li { padding-block: clamp(2.75rem, 4vw, 4.25rem); padding-left: 18vw; }
-  .milestones > li.pictured { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4vw; }
-  .milestone h3 { display: grid; grid-template-columns: 18vw minmax(0, 1fr); align-items: baseline; margin-left: -18vw; }
-  .milestone h3::before { top: calc(50% - 5px); }
-  .milestone .when { margin: 0; font-size: clamp(2.6rem, 4.1vw, 4.5rem); line-height: 0.9; color: var(--fg); letter-spacing: -0.035em; }
+  .rolled:not(.live) .milestones { --at: calc(var(--gut) + 13.5vw); }
+  .rolled:not(.live) .milestones > li { padding-block: clamp(2.75rem, 4vw, 4.25rem); padding-left: 18vw; }
+  .rolled:not(.live) .milestone h3 { display: grid; grid-template-columns: 18vw minmax(0, 1fr); align-items: baseline; margin-left: -18vw; }
+  .rolled:not(.live) .milestone h3::before { top: calc(50% - 5px); }
+  .rolled:not(.live) .milestone .when { margin: 0; font-size: clamp(2.6rem, 4.1vw, 4.5rem); line-height: 0.9; color: var(--fg); letter-spacing: -0.035em; }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .milestones { view-timeline-name: --years; view-timeline-inset: 50%; }
-    .milestones::after { display: block; animation: run linear both; animation-timeline: --years; }
-    .milestones > li { view-timeline-name: --year; view-timeline-inset: 50%; }
-    .milestone h3::before { animation: cool linear both; animation-timeline: --year; }
+    .rolled:not(.live) .milestones { view-timeline-name: --years; view-timeline-inset: 50%; }
+    .rolled:not(.live) .milestones::after { display: block; animation: run linear both; animation-timeline: --years; }
+    .rolled:not(.live) .milestones > li { view-timeline-name: --year; view-timeline-inset: 50%; }
+    .rolled:not(.live) .milestone h3::before { animation: cool linear both; animation-timeline: --year; }
   }
 }
 @keyframes run { from { transform: scaleY(0); } }
@@ -945,11 +966,18 @@ html:not(.js) .sizes-form { display: none; }
 .part { display: grid; gap: clamp(1.75rem, 5vw, 3rem); overflow-x: clip; padding-block: var(--band); }
 .part:not(.navy, .green, .sheet) + .part:not(.navy, .green, .sheet, .wide-part) { padding-top: 0; }
 .part-pictures { display: grid; gap: 2rem; }
+.part-rows { display: grid; gap: 1.75rem; padding-inline: var(--gut); }
+/* photographs side by side: on a laptop all of the same height, on a phone one under the other or in pairs */
+.photo-row { display: grid; gap: 1.75rem; }
+.photo-row.pairs { display: flex; flex-wrap: wrap; gap: 1.5rem 0.75rem; }
+.photo-row.pairs > li { width: calc((100% - 0.75rem) * var(--pair)); }
+.photo-row b { margin-right: 0.2em; color: var(--fg); }
 .part figcaption,
 .photo-part .part-pictures,
 .cutout-part .part-cutout,
 .part-text { padding-inline: var(--gut); }
-.photo-part figcaption { padding-inline: 0; }
+.photo-part figcaption,
+.part-rows figcaption { padding-inline: 0; }
 .part-text { display: grid; gap: 1.25rem; align-content: start; }
 .part-text h2 { font-size: clamp(1.95rem, 1.3rem + 2.3vw, 3.6rem); }
 .part-facts { display: grid; gap: 0 2rem; margin-top: 1.75rem; }
@@ -963,8 +991,8 @@ html:not(.js) .sizes-form { display: none; }
 .part-cutout.several img { width: min(100%, 38rem); }
 .tall .view img { width: min(70%, 24rem); margin-inline: auto; }
 .wide-part { padding-top: 0; }
-.wide-part .cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.6), calc(100% - var(--cut) * 1.6) 100%, 0 100%); background: none; }
-.wide-part .cut img { width: 100%; }
+.wide-part .part-pictures .cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.6), calc(100% - var(--cut) * 1.6) 100%, 0 100%); background: none; }
+.wide-part .part-pictures .cut img { width: 100%; }
 .helm { display: grid; gap: 1.75rem; }
 .helm li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.15rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .helm img { width: 100%; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8rem), calc(100% - 0.8rem) 100%, 0 100%); }
@@ -974,6 +1002,11 @@ html:not(.js) .sizes-form { display: none; }
 @media (min-width: 60rem) {
   .part { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 5vw; align-items: center; }
   .photo-part .part-pictures { padding-right: 0; }
+  .photo-row,
+  .photo-row.pairs { display: flex; flex-wrap: nowrap; gap: 1.5rem; }
+  .photo-row > li,
+  .photo-row.pairs > li { flex: var(--share) 1 0; width: auto; min-width: 0; }
+  .part-rows { grid-column: 1 / -1; gap: 2.25rem; margin-top: clamp(2.25rem, 4vw, 4rem); }
   .part-text { padding-left: 0; }
   .view-part { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 0 2vw; }
   .view-part .part-pictures { margin-left: -1rem; }
@@ -983,19 +1016,17 @@ html:not(.js) .sizes-form { display: none; }
   .part.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .view-part.flip { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
   .view-part.tall.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-  .part.flip > :first-child { order: 2; }
+  .part.flip:not(.text-part, .wide-part) > :first-child { order: 2; }
   .photo-part.flip .part-pictures { padding-inline: 0 var(--gut); }
   .view-part.flip .part-pictures { margin: 0 -1rem 0 0; }
   .part.flip .part-text { padding-inline: var(--gut) 0; }
-  .part-pictures:has(figure + figure) + .part-text { position: sticky; top: calc(var(--bar) + 2.5rem); align-self: start; }
+  .part-pictures:has(figure + figure, .photo-row) + .part-text { position: sticky; top: calc(var(--bar) + 2.5rem); align-self: start; }
   .part.text-part,
   .part.wide-part { grid-template-columns: minmax(0, 1fr); }
-  .text-part > :first-child,
-  .wide-part > :first-child { order: 0; }
   .part.text-part .part-text,
   .part.wide-part .part-text { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; padding-inline: var(--gut); }
   .wide-part .part-pictures { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-  .wide-part .cut img { height: clamp(17rem, 52vw, 46rem); object-fit: cover; }
+  .wide-part .part-pictures .cut img { height: clamp(17rem, 52vw, 46rem); object-fit: cover; }
   .helm img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
   .part.cutout-part { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
   .text-part .part-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }

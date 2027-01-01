@@ -42,8 +42,18 @@ const person = ({ pic }, p) => html`
         </div>
       </li>`;
 
+/** Rows of photographs under the text. Steps are numbered from the first row to the last. */
+const rows = ({ row }, p) => {
+  let from = 1;
+  return html`<div class="part-rows">${p.rows.map(({ pictures, pairs }) => {
+    const made = row(pictures, { pairs, from: p.steps ? from : 0 });
+    from += pictures.length;
+    return made;
+  })}</div>`;
+};
+
 const part = (tools, p, flip) => {
-  const { to, pic, figure } = tools;
+  const { to, pic, figure, row } = tools;
   const [name, alt, caption] = p.view ?? p.photo ?? [];
   const sizes = p.wide ? '100vw' : '(min-width: 60rem) 60vw, 100vw';
   const kind = p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? 'cutout-part' : name ? 'photo-part' : 'text-part';
@@ -52,6 +62,7 @@ const part = (tools, p, flip) => {
   ${name && html`<div class="part-pictures">
     ${figure(name, alt, caption, { sizes, view: Boolean(p.view) })}
     ${p.second && figure(p.second[0], p.second[1], p.second[2], { sizes })}
+    ${p.row && row(p.row, { wide: 56 })}
   </div>`}
   ${p.cutouts && html`<div class="part-cutout${p.cutouts.length > 1 && ' several'}">${p.cutouts.map(([file, text]) => pic(file, text, { sizes: '(min-width: 60rem) 45vw, 90vw' }))}</div>`}
   <div class="part-text">
@@ -63,6 +74,7 @@ const part = (tools, p, flip) => {
       ${p.links && html`<ul class="part-links">${p.links.map((x) => link(to, x))}</ul>`}
     </div>
   </div>
+  ${p.rows && rows(tools, p)}
 </section>`;
 };
 

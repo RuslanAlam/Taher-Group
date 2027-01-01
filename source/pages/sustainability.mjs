@@ -34,13 +34,13 @@ const yards = [
 export const sustainability = ({ to, plate }) => ({
   title: 'Sustainability',
   description:
-    'How recycled ships return their steel to use, and the official authorisations of the family’s two yards at Sitalpur, Sitakunda.',
+    'How recycled ships return their steel to use, training and health in the yards, and the official authorisations of the family’s two yards at Sitalpur, Sitakunda.',
   body: html`
 ${opening({
   tone: 'green',
   title: 'Sustainability',
   text: 'Recycled ships give their steel back. Two of our yards at Sitalpur are authorised under the Hong Kong Convention, the international treaty on ship recycling.',
-  extra: html`<ul class="jump"><li><a href="#ship-to-steel">From ship to steel</a></li><li><a href="#authorised">Our authorised yards</a></li><li><a href="#documents">Official documents</a></li></ul>`,
+  extra: html`<ul class="jump"><li><a href="#ship-to-steel">From ship to steel</a></li><li><a href="#training">Training and health</a></li><li><a href="#authorised">Our authorised yards</a></li><li><a href="#documents">Official documents</a></li></ul>`,
   picture: plate('yard-drill', 'Workers in helmets and orange suits train with a fire hose at Taher & Company’s ship recycling yard', { sizes: '100vw', eager: true }),
 })}
 
@@ -50,6 +50,17 @@ ${opening({
     <p class="large">A ship is mostly steel. At the end of its working life, that steel can become bar for houses, roads and bridges.</p>
     <p>First the ship is surveyed for hazardous materials. Fuel, oil and other harmful substances are taken off. Then the hull is cut down in stages, and the steel is rolled again or melted into billets.</p>
     <p>Part of the raw material for our own mills comes from the family’s yards, a group director told The Business Standard in 2021. ${out('https://www.tbsnews.net/interviews/mostafa-hakim-group-generates-1100-jobs-pandemic-293191', 'Read the interview')}</p>
+  </div>
+</section>
+
+<section class="band navy" id="training">
+  <div class="wrap pair">
+    ${plate('safety-classroom', 'Workers in blue helmets sit in a classroom while an instructor in a green helmet writes on the board', { sizes: '(min-width: 60rem) 52vw, 100vw' })}
+    <div>
+      <h2>Training, drills and health</h2>
+      <p>Safe recycling depends on the people who do it. In our yards they learn the rules in the classroom, and they practise with the fire hose and with extinguishers.</p>
+      <p><a class="link" href="${to('industries/ship-recycling/#safety')}">Safety and compliance in our yards</a></p>
+    </div>
   </div>
 </section>
 

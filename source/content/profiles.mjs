@@ -167,8 +167,9 @@ export const profiles = {
       'Our second authorised yard, H.M. Shipping Lines, is also at Sitalpur.',
     ],
     quality: {
-      title: 'Ready for a fire',
-      text: 'Workers in helmets and protective suits train together at the yard with the fire hose.',
+      title: 'Safety at the yard',
+      text: 'Workers learn the safety rules in the classroom and train together with the fire hose. An eye wash station stands beside the court.',
+      more: { path: 'industries/ship-recycling/#safety', label: 'Safety and compliance in our yards' },
       photo: 'yard-drill',
       alt: 'Workers in helmets and orange suits aim a fire hose across Taher & Company’s yard',
     },
