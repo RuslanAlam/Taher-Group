@@ -79,8 +79,8 @@ export function toolsFor(path) {
 }
 
 /** The opening of every inner page: a large title, a sentence beside it, a photograph below. */
-export const opening = ({ title, text, crumbs, picture, extra, tone = '', stands }) => html`
-<section class="opening${tone && ` ${tone}`}${picture && ' with-photo'}${stands && ' stands'}">
+export const opening = ({ title, text, crumbs, picture, extra, tone = '' }) => html`
+<section class="opening${tone && ` ${tone}`}${picture && ' with-photo'}">
   <div class="wrap opening-text">
     ${crumbs && html`<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([label, link]) => html`<li><a href="${link}">${label}</a></li>`)}</ol></nav>`}
     <h1 data-roll>${title}</h1>

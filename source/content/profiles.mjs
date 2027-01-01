@@ -1,6 +1,6 @@
 /**
  * The companies that have a page of their own (industries/<id>/).
- * photo   the large picture at the top; "view" in its place for a 3D view
+ * photo   the large picture at the top
  * real    a photograph beside the history
  * next    the two companies shown at the end of the page
  */
@@ -78,9 +78,8 @@ export const profiles = {
     next: ['hm-steel', 'taher-and-company'],
     title: 'Golden Ispat',
     lead: 'Reinforcing bar and billets from Kumira, Sitakunda, since 2017.',
-    view: 'view-golden-ispat',
-    alt: 'The front of Golden Ispat: the white office with its name board, a tall chimney, the blue mill hall and a straight blue gate with the red company sign',
-    caption: 'The front of Golden Ispat at Kumira. 3D view, drawn for this website.',
+    photo: 'ispat-gate',
+    alt: 'The front of Golden Ispat: a blue gate with the red company sign in English and Bengali, the white office with its name board, a tall chimney and the blue mill hall',
     logo: 'logo-golden-ispat',
     website: { url: 'https://goldenispat.com/', label: 'goldenispat.com' },
     facts: [
@@ -94,9 +93,9 @@ export const profiles = {
       'The billets are rolled straight after casting, while they are still hot, so they do not have to be heated again. The company says it was the first in Bangladesh to use this method, called direct hot rolling.',
     ],
     real: {
-      photo: 'golden-ispat-mill',
-      alt: 'The Golden Ispat mill at Kumira: the office building, a chimney and a long blue hall, with trucks in the yard',
-      caption: 'The mill at work, Kumira',
+      photo: 'ispat-factory',
+      alt: 'The whole Golden Ispat factory from the side: the white office with its name board, the long mill hall and a blue guard house among green plants',
+      caption: 'The whole factory from the side, Kumira',
     },
     wide: {
       photo: 'golden-ispat-bars',
@@ -184,9 +183,8 @@ export const profiles = {
     next: ['hm-steel', 'taher-and-company'],
     title: 'Mostafa-Hakim Housing & Real Estate',
     lead: 'Apartment buildings and residential areas in Chattogram.',
-    view: 'view-valley',
-    alt: 'Mostafa Hakim Valley: two nine-storey apartment blocks in blue-grey and cream with a red recess down the middle, behind a garden wall',
-    caption: 'Mostafa Hakim Valley at Bagan Bari, North Kattali. 3D view, drawn for this website.',
+    photo: 'valley',
+    alt: 'Mostafa Hakim Valley: a nine-storey apartment building in blue-grey and cream, seen over trees and a railway line',
     logo: 'logo-mostafa-hakim',
     website: { url: 'https://mostafahakim.com/', label: 'mostafahakim.com' },
     facts: [
@@ -199,6 +197,11 @@ export const profiles = {
       'The family business began in 1960 as a construction firm, and property is still one of its fields.',
       'The company developed the Mostafa-Hakim Bagan Bari Residential Area in North Kattali, where Mostafa Hakim Valley stands. It also builds on North Ice Factory Road and on P.C. Road.',
     ],
+    real: {
+      photo: 'valley-street',
+      alt: 'Looking up at Mostafa Hakim Valley: blue-grey and cream walls, balconies and a red stairwell against a pale sky',
+      caption: 'Mostafa Hakim Valley from the street, Bagan Bari',
+    },
     projects: [
       { name: 'Mostafa Hakim Valley', place: 'Bagan Bari, North Kattali', text: '90 apartments.', photo: 'project-valley', status: 'Finished' },
       { name: 'T.M. Tower', place: 'North Ice Factory Road', text: 'Apartments.', photo: 'project-tm-tower', status: 'Handed over' },

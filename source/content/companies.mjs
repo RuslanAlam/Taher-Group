@@ -70,7 +70,7 @@ export const sectors = [
   {
     id: 'gas-logistics',
     was: 'gases-energy',
-    photo: ['view-golden-oxygen', '3D view of Golden Oxygen: a long yellow hall with its name on a white board and a truck full of cylinders'],
+    photo: ['golden-oxygen', 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive'],
     name: 'Gas and logistics',
     text: 'Industrial oxygen, a gas filling station, and distribution and logistics by road.',
     companies: [
@@ -83,7 +83,7 @@ export const sectors = [
         site: null,
         listed: concerns,
         page: false,
-        photo: ['view-cylinders', '3D view of oxygen cylinders with green shoulders'],
+        photo: ['golden-oxygen', 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive'],
       },
       {
         id: 'hm-oxygen',
@@ -235,7 +235,7 @@ export const sectors = [
   },
   {
     id: 'real-estate',
-    photo: ['view-valley', '3D view of Mostafa Hakim Valley: two nine-storey apartment blocks in blue-grey and cream'],
+    photo: ['valley', 'Mostafa Hakim Valley: a nine-storey apartment building in blue-grey and cream, seen over trees and a railway line'],
     name: 'Real estate',
     text: 'Apartment buildings and residential areas in Chattogram.',
     companies: [
@@ -248,7 +248,7 @@ export const sectors = [
         site: { url: 'https://mostafahakim.com/', label: 'mostafahakim.com' },
         listed: null,
         page: true,
-        photo: ['view-valley', '3D view of Mostafa Hakim Valley: two nine-storey apartment blocks in blue-grey and cream'],
+        photo: ['valley', 'Mostafa Hakim Valley: a nine-storey apartment building in blue-grey and cream, seen over trees and a railway line'],
       },
     ],
   },

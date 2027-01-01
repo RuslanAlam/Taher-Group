@@ -36,7 +36,7 @@ export const story = ({ to, pic, plate, figure }) => ({
         <p class="large">${h.text}</p>
         ${h.link && html`<p><a class="link" href="${to(h.link.path)}">${h.link.label}</a></p>`}
       </div>
-      ${h.photo && figure(h.photo, h.alt, h.caption, { sizes: '(min-width: 60rem) 50vw, 100vw', view: h.photo.startsWith('view-'), plate: h.cutout ? 'bare' : '' })}
+      ${h.photo && figure(h.photo, h.alt, h.caption, { sizes: '(min-width: 60rem) 50vw, 100vw', plate: h.cutout ? 'bare' : '' })}
     </li>`)}
   </ol>
 </section>

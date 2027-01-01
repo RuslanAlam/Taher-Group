@@ -636,11 +636,9 @@ html.away.filled { scroll-padding-top: 1rem; }
 .plates-stack .plate + .plate { box-shadow: 0 -1.5rem 3rem -1.5rem rgb(9 20 35 / 0.45); }
 @media (max-width: 59.99rem) { /* on a phone the whole photograph leads, and the words follow */
   .plate-photo { order: -1; }
-  .plate-photo:not(.cutout, .stands) img { width: 100%; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.6), calc(100% - var(--cut) * 1.6) 100%, 0 100%); }
+  .plate-photo:not(.cutout) img { width: 100%; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.6), calc(100% - var(--cut) * 1.6) 100%, 0 100%); }
   .plate-photo.cutout { padding-top: 2rem; }
   .plate-photo.cutout img { width: min(52%, 20rem); }
-  .plate-photo.stands { padding: 1.5rem 0.5rem 0; }
-  .plate-photo.stands img { width: 100%; max-height: 62vh; object-fit: contain; }
   .plates-stack.level .plate { position: sticky; top: min(0px, calc(100vh - var(--under) - 0.5rem - var(--h))); top: min(0px, calc(100svh - var(--under) - 0.5rem - var(--h))); min-height: var(--h); }
 }
 @media (min-width: 60rem) {
@@ -653,8 +651,6 @@ html.away.filled { scroll-padding-top: 1rem; }
   .plate-photo img { width: 100%; height: 100%; object-fit: cover; }
   .plate-photo picture img { object-position: 50% 100%; }
   .plate-photo.cutout img { width: min(70%, 25rem); height: auto; max-height: min(24rem, 100%); object-fit: contain; }
-  .plate-photo.stands { margin-left: -4vw; clip-path: none; }
-  .plate-photo.stands img { object-fit: contain; object-position: 100% 50%; padding: var(--bar) 1.5rem var(--under) 0; }
 }
 @media (min-width: 60rem) and (min-height: 36rem) {
   .plates-stack .plate { position: sticky; top: 0; height: 100vh; height: 100svh; max-height: 64rem; }
@@ -712,7 +708,6 @@ html.away.filled { scroll-padding-top: 1rem; }
 .milestone .year { display: block; margin-bottom: 0.3em; font-size: 0.62em; color: var(--soft); letter-spacing: -0.01em; }
 .milestone p { margin-top: 1rem; }
 .milestones figure { max-width: 46rem; }
-.milestones .view img { width: min(78%, 21rem); }
 .rolled.live:not(.since) .rolled-stage {
   position: sticky;
   z-index: 2;
@@ -793,8 +788,9 @@ html.away.filled { scroll-padding-top: 1rem; }
 .jump a:hover { background: var(--fg); color: var(--bg); }
 @media (min-width: 60rem) {
   .opening-text { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem 2.5rem; align-items: end; }
-  .opening:not(.stands) .opening-photo img { height: clamp(17rem, 58vw, 48rem); object-fit: cover; }
-  .opening:not(.stands) .opening-photo picture img { height: auto; } /* a cut made for laptops is shown whole */
+  .jump a { padding-inline: 0.85rem; }
+  .opening .opening-photo img { height: clamp(17rem, 58vw, 48rem); object-fit: cover; }
+  .opening .opening-photo picture img { height: auto; } /* a cut made for laptops is shown whole */
   .crumbs { grid-column: 1 / -1; }
 }
 
@@ -925,11 +921,6 @@ html:not(.js) .sizes-hint { display: none; }
 .numbers dt { margin-top: 0.5rem; }
 .numbers > p { margin-top: 1.25rem; }
 @media (min-width: 44rem) { .numbers dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-.opening.stands { --bg: var(--sheet); --line: #c3bfb0; background: var(--bg); padding-bottom: clamp(2rem, 4vw, 3.5rem); }
-.opening.stands .opening-text { padding-bottom: clamp(1.25rem, 2.5vw, 2rem); }
-.opening.stands .opening-photo img { width: min(100%, 92rem); height: auto; margin-inline: auto; }
-.opening.stands figcaption { margin-top: 0.25rem; }
 
 .part { display: grid; gap: clamp(1.75rem, 5vw, 3rem); overflow-x: clip; padding-block: var(--band); }
 .part:not(.navy, .green, .sheet) + .part:not(.navy, .green, .sheet, .wide-part) { padding-top: 0; }
@@ -1297,15 +1288,13 @@ html:not(.js) .sizes-hint { display: none; }
   main .cut:not(.cutout) img,
   main .view img { width: auto; }
   main :is(.cut:not(.cutout), .view, .air-photo, .part-cutout) img { max-height: calc(100vh - 2rem); max-height: calc(100svh - 2rem); object-fit: contain; }
-  .opening-photo > :is(.cut, .view),
-  .opening-photo figure > .view,
+  .opening-photo > .cut,
   .giving-photo .cut,
   .wide .cut,
   .wide-part .cut { margin-inline: auto; }
   .plate { flex-direction: row-reverse; align-items: center; }
   .plate-text,
   .plate-photo { flex: 0 0 50%; min-width: 0; }
-  .plate-photo.stands img { max-height: 80vh; }
   .build-photo { width: 62%; }
   .build-bag { width: 22%; }
   .mortar-photo { width: 62%; }

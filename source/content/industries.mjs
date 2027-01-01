@@ -3,7 +3,7 @@
  * that joins them.
  *
  * lead     the sentence beside the title
- * opening  the large picture at the top: a photograph, or a 3D view
+ * opening  the large picture at the top
  * numbers  large figures under the opening, and the line that says whose figures they are
  * parts    what follows, from top to bottom:
  *   id, title, text   one or more paragraphs
@@ -21,7 +21,6 @@ import { imoList } from './companies.mjs';
 export const drawn = '3D view, drawn for this website.';
 
 const atban = 'The bow of the tanker Atban on the beach, with a deep blue band above a pale grey hull and two anchor chains';
-const ispatView = 'The front of Golden Ispat: the white office with its name board, a tall chimney, the blue mill hall and a straight blue gate with the red company sign';
 
 export const industries = {
   'ship-recycling': {
@@ -149,7 +148,7 @@ export const industries = {
         title: 'Golden Ispat, 2017',
         tab: 'Golden Ispat',
         text: ['At Kumira the billets are rolled straight after casting, while they are still hot. They leave the mill as ribbed bar with the name Golden Ispat in the steel.'],
-        view: ['view-golden-ispat', ispatView, `Golden Ispat, Kumira. ${drawn}`],
+        photo: ['ispat-factory', 'The whole Golden Ispat factory from the side: the white office with its name board, the long mill hall and a blue guard house among green plants', 'Golden Ispat, Kumira'],
         tone: 'sheet',
         links: [['About Golden Ispat', 'industries/golden-ispat/'], { url: 'https://goldenispat.com/', label: 'goldenispat.com' }],
       },
@@ -171,9 +170,8 @@ export const industries = {
     lead: 'Oxygen for hospitals, for industry and for cutting steel. A filling station at Kumira, and more than 200 trucks on the road.',
     description: 'Golden Oxygen and H.M. Oxygen, the DAB filling station at Kumira, and DAB, our logistics and distribution company with more than 200 trucks.',
     opening: {
-      view: 'view-golden-oxygen',
-      alt: 'Golden Oxygen: a long yellow hall with its name on a white board, cylinders in rows at the loading dock and a truck full of cylinders',
-      caption: `Golden Oxygen, Unit 2, Sitakunda. ${drawn}`,
+      photo: 'golden-oxygen',
+      alt: 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive',
     },
     parts: [
       {

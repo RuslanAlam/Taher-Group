@@ -67,7 +67,7 @@ const part = (tools, p, flip) => {
 };
 
 export const industryPage = (id) => (tools) => {
-  const { to, plate, view } = tools;
+  const { to, plate } = tools;
   const page = industries[id];
   const sector = sectors.find((s) => s.id === id);
   const first = page.opening;
@@ -81,10 +81,7 @@ ${opening({
   title: page.title,
   text: page.lead,
   extra: html`<ul class="jump">${page.parts.map((p) => html`<li><a href="#${p.id}">${p.tab ?? p.title}</a></li>`)}<li><a href="#companies">Our companies</a></li></ul>`,
-  stands: Boolean(first.view),
-  picture: first.view
-    ? html`<figure>${view(first.view, first.alt, { sizes: '100vw', eager: true })}<figcaption class="wrap">${first.caption}</figcaption></figure>`
-    : plate(first.photo, first.alt, { sizes: '100vw', eager: true, cut: 'wide' }),
+  picture: plate(first.photo, first.alt, { sizes: '100vw', eager: true, cut: 'wide' }),
 })}
 ${page.numbers && html`
 <section class="wrap numbers" aria-label="In numbers">

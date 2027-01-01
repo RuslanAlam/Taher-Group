@@ -25,7 +25,15 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 
 | Picture | Shows |
 | --- | --- |
-| `valley` | Mostafa Hakim Valley, seen from the railway line. Poles, wires and litter were taken out. The site names Google Street View at the foot of each page that shows it, until a photograph taken by the family takes its place |
+| `ispat-gate` | The front of Golden Ispat, Kumira. Wires, poles and stickers were taken out, the gate was made straight, and the names on it and on the board were lettered again after the painted ones |
+| `ispat-factory` | The whole Golden Ispat factory from the side. Wires, poles, flags, bicycles, a guard, a dog and litter were taken out, and the name board was lettered again after the painted one |
+| `golden-oxygen` | Golden Oxygen, Sitakunda. Two trees, a mast, poles and wires that hid the name were taken out. The wall, the roof and the bridge behind them were continued, and the names on the board, the bridge and the truck were lettered again after the painted ones |
+| `valley`, `project-valley` | Mostafa Hakim Valley, seen from the railway line. Poles, wires and litter were taken out |
+| `valley-street` | Mostafa Hakim Valley, seen from the street. Wires and an aerial dish were taken out |
+
+Some also have a `…-wide` or `…-tall` cut for laptops. The site names Google Street View at the
+foot of each page that shows one of these pictures, until photographs taken by the family take
+their place.
 
 ## From the companies' websites
 
@@ -67,7 +75,7 @@ new picture under the same name, and take `credit` out of its line in
 
 | Picture | What it is |
 | --- | --- |
-| `view-golden-ispat`, `view-golden-oxygen`, `view-iron-works`, `view-cylinders`, `view-valley` | 3D views, not photographs. They follow photographs of the places, tidied up; Golden Iron Works is drawn as a two-storey brick factory. Each page with such a view says so |
+| `view-iron-works`, `view-cylinders` | 3D views, not photographs: there is no good photograph of these two yet. Golden Iron Works is drawn as a two-storey brick factory, the cylinders follow the small picture on mostafahakim.com. Each page with such a view says so |
 | `film/…` | The opening: six of the photographs above, as `…-wide` for laptops and whole for phones. Round the Atban, the sky and the sand were continued to fill a laptop's screen. The files called `…-map` say how near each part of a picture is; the movement is added on the screen |
 | `chain/…` | What the film "From our ship to our skyline" is made of, all cut from real photographs: the Atban and the beach, the rolling line of H.M. Steel (from `rolling-line`), the Golden Ispat bars (from `golden-ispat-bars`), and Mostafa Hakim Valley with its plot (from `valley`; the plot without the building was painted in). The DAB truck is `cut-truck`. The steel frames inside the hull and the building are drawn |
 | `chain-yard`, `chain-truck` | Two still pictures from that film: the Atban being cut, and a DAB truck loaded with her plates. They are composed from photographs, they are not photographs of the real work |

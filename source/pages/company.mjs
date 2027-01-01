@@ -8,7 +8,7 @@ const path = (c) => industryPath(c.sector.id);
 const plainLink = ({ url, label }) => html`<a class="link" href="${url}">${label}</a>`;
 
 export const companyPage = (id) => (tools) => {
-  const { to, pic, plate, view, figure } = tools;
+  const { to, pic, plate, figure } = tools;
   const c = company(id);
   const p = profiles[id];
   return {
@@ -20,10 +20,7 @@ ${opening({
   title: p.title,
   text: p.lead,
   extra: p.website && html`<p>${out(p.website.url, p.website.label, 'button')}</p>`,
-  stands: Boolean(p.view),
-  picture: p.view
-    ? html`<figure>${view(p.view, p.alt, { sizes: '100vw', eager: true })}<figcaption class="wrap">${p.caption}</figcaption></figure>`
-    : plate(p.photo, p.alt, { sizes: '100vw', eager: true }),
+  picture: plate(p.photo, p.alt, { sizes: '100vw', eager: true, cut: 'wide' }),
 })}
 
 <section class="band wrap profile">

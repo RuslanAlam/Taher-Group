@@ -27,7 +27,7 @@ const entry = ({ to, pic }, sector) => (c) => {
 };
 
 export const industries = (tools) => {
-  const { to, plate, view } = tools;
+  const { to, plate } = tools;
   return {
     title: 'Industries',
     description:
@@ -68,9 +68,7 @@ ${opening({
         <h2>${sector.name}</h2>
         <p class="large">${sector.text}</p>
         ${industryPath(sector.id).includes('#') ? '' : html`<p><a class="button" href="${to(industryPath(sector.id))}">More about ${sector.name.toLowerCase()}</a></p>`}
-        ${isView(photo)
-          ? view(photo, alt, { sizes: '(min-width: 60rem) 42vw, 100vw', plate: 'sector-photo' })
-          : plate(photo, alt, { sizes: '(min-width: 60rem) 42vw, 100vw', plate: `sector-photo${cutout ? ' cutout navy' : ''}` })}
+        ${plate(photo, alt, { sizes: '(min-width: 60rem) 42vw, 100vw', plate: `sector-photo${cutout ? ' cutout navy' : ''}` })}
       </header>
       <div class="companies">${sector.companies.map(entry(tools, sector))}
       </div>
