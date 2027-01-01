@@ -46,12 +46,19 @@ export function toolsFor(path) {
   const root = '../'.repeat(path.split('/').filter(Boolean).length);
   const to = (target = '') => root + target || './';
 
-  /** A picture from source/content/images.json, in every size we have. */
-  const pic = (name, alt, { sizes = '100vw', className = '', eager = false } = {}) => {
+  /**
+   * A picture from source/content/images.json, in every size we have. With cut: 'wide' or
+   * 'tall' a laptop gets that cut of the same photograph, if there is one.
+   */
+  const pic = (name, alt, { sizes = '100vw', className = '', eager = false, cut } = {}) => {
     const image = images[name];
     if (!image) throw new Error(`No picture "${name}"`);
-    const file = (width) => `${root}assets/img/${name}${width ? `-${width}` : ''}.webp`;
+    const file = (width, of = name) => `${root}assets/img/${of}${width ? `-${width}` : ''}.webp`;
     const { widths, w, h } = image;
+    const other = image[cut];
+    if (other) {
+      return html`<picture><source media="(min-width: 60rem)" srcset="${other.widths.map((x) => `${file(x, other.name)} ${x}w`).join(', ')}" sizes="${sizes}" width="${other.w}" height="${other.h}">${pic(name, alt, { sizes, className, eager })}</picture>`;
+    }
     return html`<img${className && html` class="${className}"`} src="${file(widths[0])}"${
       widths.length > 1 && html` srcset="${widths.map((x) => `${file(x)} ${x}w`).join(', ')}" sizes="${sizes}"`
     } width="${w}" height="${h}" alt="${alt}"${eager ? raw(' fetchpriority="high"') : raw(' loading="lazy" decoding="async"')}>`;
@@ -88,6 +95,18 @@ const graphics = readFileSync(new URL('./graphics.js', import.meta.url), 'utf8')
   .replace(/\s*\n\s*/g, ' ')
   .trim();
 new Function(graphics); // stops the build if it does not work on one line
+
+/** Whose photographs a page shows, where they are not the companies' own. */
+const credits = (text) => {
+  const by = new Map();
+  for (const { name, credit } of Object.values(images)) {
+    if (!credit || !text.includes(`/img/${name}-`)) continue;
+    const [owner, subject] = credit;
+    by.set(owner, (by.get(owner) ?? new Set()).add(subject));
+  }
+  const list = (set) => [...set].join(', ').replace(/, ([^,]*)$/, ' and $1');
+  return [...by].map(([owner, subjects]) => html`<p>Photographs of ${list(subjects)}: ${owner}, edited for this website.</p>`);
+};
 
 const lines = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"/></svg>');
 const cross = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>');
@@ -176,7 +195,8 @@ ${html`<footer class="foot navy" id="all-pages">
     </nav>
   </div>
   <div class="wrap foot-end">
-    ${/\/view-/.test(body.text) && html`<p>Buildings, lorries and cylinders without a background are 3D views, drawn for this website.</p>`}
+    ${/\/view-/.test(body.text) && html`<p>Pictures marked “3D view” were drawn for this website.</p>`}
+    ${credits(body.text)}
     <p>© ${site.year} Taher Group</p>
   </div>
 </footer>`}

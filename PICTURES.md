@@ -1,9 +1,9 @@
 # Where the pictures come from
 
-Every photograph shows the group's own companies, people and institutions. They were
+Every photograph shows the group's own companies, people and institutions. Most were
 supplied by the family or published on the companies' own websites. They were resized,
-small ones were gently enlarged, and their colours were corrected. Nothing was added to
-them, with one exception that is described at `atban`.
+small ones were gently enlarged, and their colours were corrected. Where more was done to
+a picture, the tables below say so.
 
 On a laptop a photograph fills its frame. On a phone it is shown whole.
 
@@ -11,11 +11,11 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 
 | Picture | Shows |
 | --- | --- |
-| `yard-front` | The front of one of the family's ship recycling yards, with two ships behind it |
-| `yard-court` | The court and the office of a yard |
-| `yard-drill` | A fire drill with the water hose at a yard |
-| `yard-visit` | People in helmets at a yard |
-| `ships-ashore` | Ships on the beach, a picture from the family's collection |
+| `yard-front` | The front of Taher & Company's ship recycling yard, with two ships behind it |
+| `yard-court` | The court and the light blue office of Taher & Company's yard |
+| `yard-drill` | A drill with the water hose at Taher & Company's yard |
+| `shahin-yard`, `shahin-office` | Two photographs with Mohammed Shahin Alam. Made brighter and a little clearer; the faces were not changed |
+| `atban` | The tanker Atban on the beach. The picture had been pressed flat; it has its true proportions again. Round the ship the sky and the sand were continued: `atban-wide` and `atban-tall` are the cuts for laptops |
 | `golden-ispat-mill` | The Golden Ispat mill at Kumira |
 | `golden-bricks` | Stacked bricks inside the Golden Bricks factory |
 | `cement-bag` | A bag of Mostafa-Hakim cement, cut out of an advertisement |
@@ -25,7 +25,6 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 
 | Picture | Shows | Published at |
 | --- | --- | --- |
-| `atban` | The tanker Atban on the beach. A pale rim round the ship and a white corner were cleaned | goldenispat.com/about-us/sister-concern |
 | `mill-aerial` | H.M. Steel mill from the air | hmsteel.com.bd/company-profile |
 | `mill-hall`, `steel-bars` | Inside the H.M. Steel mill | hmsteel.com.bd/distribution-partners-network |
 | `rolling-line`, `billets` | Rolling line at H.M. Steel | hmsteel.com.bd/production-process |
@@ -40,11 +39,29 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 | `bricks` | Mostafa-Hakim bricks | mostafahakim.com/concern |
 | `logo-hm-steel`, `logo-golden-ispat`, `logo-mostafa-hakim` | Company logos | each company's website |
 
+## Cut out of photographs
+
+These pictures have no background. Nothing in them is drawn.
+
+| Picture | Shows | Photograph |
+| --- | --- | --- |
+| `cut-atban` | The Atban | as `atban` |
+| `cut-truck`, `cut-trailer` | Two trucks of DAB | NeonVids, sent by the family. The number plate of the trailer is blurred |
+| `cut-golden-ispat` | The front of Golden Ispat, Kumira | Google Street View, sent by the family. Wires, poles and stickers were taken out, the gate was straightened and its lettering cleaned |
+| `cut-cement-bricks` | A bag of Mostafa-Hakim cement and bricks | as `cement-bag` and `bricks` |
+| `cut-home` | An apartment building at the Bagan Bari residential area | Google Street View, sent by the family. Power lines, washing, a banner and notices were taken out |
+
+The pages that show photographs by NeonVids or from Google Street View name them in the
+small print at the foot. Google's own terms do not normally allow such use: replace these
+pictures with the family's own photographs as soon as there are some. To do that, save the
+new picture under the same name, and take `credit` out of its line in
+`source/content/images.json`.
+
 ## Made for this website
 
 | Picture | What it is |
 | --- | --- |
-| `view-golden-ispat`, `view-golden-oxygen`, `view-iron-works`, `view-filling-station`, `view-lorries`, `view-cylinders`, `view-valley` | 3D views, not photographs. They follow photographs of the places, tidied up; Golden Iron Works is drawn as a two-storey brick factory. Each page with such a view says so |
+| `view-golden-ispat`, `view-golden-oxygen`, `view-iron-works`, `view-cylinders`, `view-valley` | 3D views, not photographs. They follow photographs of the places, tidied up; Golden Iron Works is drawn as a two-storey brick factory. Each page with such a view says so |
 | `film/…` | The opening: six of the photographs above, as `…-wide` for laptops and whole for phones. Round the Atban, the sky and the sand were continued to fill a laptop's screen. The files called `…-map` say how near each part of a picture is; the movement is added on the screen |
 | `model-…` | Still pictures of the ship that becomes a city: a drawing. The ship follows the Atban, the two blue-grey towers follow Mostafa Hakim Valley, the rest is no real place |
 | `bar-…` | Still pictures of the drawn steel bar |

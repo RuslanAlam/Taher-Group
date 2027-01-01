@@ -12,8 +12,9 @@
  *
  * was     (industries) the name its section had in earlier links, so that they still work
  *
- * Each industry has a picture of its own. Pictures whose name begins with "view-" are 3D
- * views: they have no background. The pages of the industries are in industries.mjs.
+ * Each industry has a picture of its own. Pictures whose name begins with "cut-" are cut out
+ * of a photograph, those with "view-" are 3D views: both have no background. The pages of
+ * the industries are in industries.mjs.
  */
 const concerns = { url: 'https://mostafahakim.com/concern/', label: 'Listing on mostafahakim.com' };
 const hmSister = { url: 'https://hmsteel.com.bd/sister-concern/', label: 'Listing on hmsteel.com.bd' };
@@ -31,7 +32,7 @@ export const sectors = [
     id: 'ship-recycling',
     photo: ['atban', 'The bow of the tanker Atban on the beach at Chattogram'],
     name: 'Ship recycling',
-    text: 'Steel from ships at the end of their working lives. The family has done this work since 1984.',
+    text: 'Steel from ships at the end of their working lives. Since 1984 the family has recycled more than 900 ships. It has around 11 yards, the most in Bangladesh.',
     companies: [
       {
         id: 'taher-and-company',
@@ -42,7 +43,7 @@ export const sectors = [
         site: null,
         listed: { url: imoList, label: 'International Maritime Organization list (PDF)' },
         page: true,
-        photo: ['yard-court', 'The paved court and the office building of a ship recycling yard, with safety markings on the ground'],
+        photo: ['yard-court', 'The paved court and the light blue building of Taher & Company’s yard, with safety markings on the ground'],
       },
       {
         id: 'hm-shipping-lines',
@@ -63,14 +64,13 @@ export const sectors = [
         site: null,
         listed: hmSister,
         page: false,
-        photo: ['yard-front', 'A wide paved court in front of a ship recycling yard, with two ships on the beach behind it'],
       },
     ],
   },
   {
     id: 'gas-logistics',
     was: 'gases-energy',
-    photo: ['view-golden-oxygen', '3D view of Golden Oxygen: a long yellow hall with its name on a white board and a lorry full of cylinders'],
+    photo: ['view-golden-oxygen', '3D view of Golden Oxygen: a long yellow hall with its name on a white board and a truck full of cylinders'],
     name: 'Gas and logistics',
     text: 'Industrial oxygen, a gas filling station, and distribution and logistics by road.',
     companies: [
@@ -107,18 +107,17 @@ export const sectors = [
         site: null,
         listed: null,
         page: false,
-        photo: ['view-filling-station', '3D view of a DAB filling station with a yellow and blue canopy'],
       },
       {
         id: 'dab-logistics',
-        name: 'DAB Distribution and Logistics',
-        also: ['DAB', 'lorries', 'trucks', 'transport'],
-        text: 'Lorries that carry loads by road: tippers and long trailers.',
+        name: 'DAB Logistics and Distribution',
+        also: ['DAB', 'DAB Distribution and Logistics', 'trucks', 'lorries', 'transport'],
+        text: 'Our logistics and distribution company, with more than 200 trucks.',
         place: null,
         site: null,
         listed: null,
         page: false,
-        photo: ['view-lorries', '3D view of two yellow DAB lorries on the road'],
+        photo: ['cut-truck', 'A yellow tipper truck with the name DAB on its front and door', true],
       },
       {
         id: 'golden-lpg',

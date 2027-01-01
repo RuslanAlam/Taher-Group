@@ -560,7 +560,9 @@ html:not(.away) .live .chain-head { transform: translateY(var(--bar)); }
   .plate-text > p { margin-top: 1.5rem; }
   .plate .names { flex-direction: column; margin-top: auto; }
   .plate-photo { flex: 1; min-height: 15rem; clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--cut) * 2.4) 100%, 0 calc(100% - var(--cut) * 2.4)); }
+  .plate-photo picture { display: contents; }
   .plate-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .plate-photo picture img { object-position: 50% 100%; }
   .plate-photo.cutout img { width: min(70%, 25rem); height: auto; max-height: min(24rem, 100%); object-fit: contain; }
   .plate-photo.stands { margin-left: -4vw; clip-path: none; }
   .plate-photo.stands img { object-fit: contain; object-position: 100% 50%; padding: var(--bar) 1.5rem var(--under) 0; }
@@ -691,6 +693,7 @@ html:not(.away) .live .chain-head { transform: translateY(var(--bar)); }
 @media (min-width: 60rem) {
   .opening-text { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem 2.5rem; align-items: end; }
   .opening:not(.stands) .opening-photo img { height: clamp(17rem, 58vw, 48rem); object-fit: cover; }
+  .opening:not(.stands) .opening-photo picture img { height: auto; } /* a cut made for laptops is shown whole */
   .crumbs { grid-column: 1 / -1; }
 }
 
@@ -814,6 +817,14 @@ html:not(.js) .sizes-hint { display: none; }
 
 /* ---------- pages of the industries ---------- */
 
+.numbers { padding-block: clamp(2.5rem, 6vw, 5rem) 0; }
+.numbers dl { display: grid; gap: 1.5rem 2.5rem; }
+.numbers dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: 1rem; border-top: 3px solid var(--fg); }
+.numbers dd { font-size: clamp(2rem, 1.3rem + 2.5vw, 3.6rem); font-weight: 640; font-stretch: 112%; line-height: 1.05; letter-spacing: -0.028em; }
+.numbers dt { margin-top: 0.5rem; }
+.numbers > p { margin-top: 1.25rem; }
+@media (min-width: 44rem) { .numbers dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 .opening.stands { --bg: var(--sheet); --line: #c3bfb0; background: var(--bg); padding-bottom: clamp(2rem, 4vw, 3.5rem); }
 .opening.stands .opening-text { padding-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 .opening.stands .opening-photo img { width: min(100%, 92rem); height: auto; margin-inline: auto; }
@@ -836,6 +847,8 @@ html:not(.js) .sizes-hint { display: none; }
 .part-links { display: grid; gap: 0.35rem; justify-items: start; margin-top: 1.5rem; }
 .part-links a { display: inline-block; padding-block: 0.55rem; }
 .part-cutout img { width: min(72%, 24rem); margin-inline: auto; }
+.part-cutout.several { display: grid; gap: 1.5rem; }
+.part-cutout.several img { width: min(100%, 38rem); }
 .tall .view img { width: min(70%, 24rem); margin-inline: auto; }
 .wide-part { padding-top: 0; }
 .wide-part .cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.6), calc(100% - var(--cut) * 1.6) 100%, 0 100%); background: none; }
@@ -897,15 +910,12 @@ html:not(.js) .sizes-hint { display: none; }
 .way-text > span { display: block; margin-top: 0.35rem; color: var(--soft); font-size: 1rem; line-height: 1.45; }
 .way-picture { display: block; }
 .way-picture img { width: 100%; }
-.way-picture:not(.stands) img { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.9rem), calc(100% - 0.9rem) 100%, 0 100%); }
 @media (min-width: 60rem) {
   .way { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(1rem, 1.8vw, 1.75rem); }
   .way li,
   .way li:last-child { border: 0; }
   .way a { grid-template: 13vw auto / minmax(0, 1fr); gap: 0; align-items: end; height: 100%; align-content: start; padding-block: 0 0.5rem; }
-  .way-picture.stands { margin-inline: -0.6rem; }
-  .way-picture:not(.stands) { padding-bottom: 1rem; }
-  .way-picture:not(.stands) img { aspect-ratio: 16 / 10; object-fit: cover; }
+  .way-picture { margin-inline: -0.4rem; }
   .way-text { align-self: start; padding-top: 1.1rem; border-top: 3px solid var(--line); }
   .way li:not(:last-child) .way-text::after { /* the line runs on to the next step */
     content: "";

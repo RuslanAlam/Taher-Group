@@ -30,7 +30,7 @@ ${opening({
   tone: 'green',
   title: 'Sustainability',
   text: 'Recycled ships give their steel back. Two of our yards at Sitalpur are authorised under the Hong Kong Convention, the international treaty on ship recycling.',
-  picture: plate('yard-drill', 'Workers in helmets and orange suits train with a fire hose at one of the family’s ship recycling yards', { sizes: '100vw', eager: true }),
+  picture: plate('yard-drill', 'Workers in helmets and orange suits train with a fire hose at Taher & Company’s ship recycling yard', { sizes: '100vw', eager: true }),
 })}
 
 <section class="band wrap about">
@@ -42,7 +42,7 @@ ${opening({
   </div>
 </section>
 
-<section class="band sheet">
+<section class="band sheet" id="authorised">
   <div class="wrap">
     <h2 data-roll>Our authorised yards</h2>
     <div class="yards">

@@ -29,7 +29,7 @@ export const leads = [
     roles: [`Managing Director, ${group}`, `Managing Director, ${golden}`, `Chairman, ${steel}`],
     quote:
       'The story of Golden Ispat is not an ordinary one. It is the story of a vision.',
-    more: 'He was elected Mayor of Chattogram in 2010.',
+    more: 'He also runs the family’s H.M. ship recycling yard. He was elected Mayor of Chattogram in 2010.',
   },
 ];
 
@@ -41,7 +41,7 @@ export const directors = [
   },
   { id: 'sarwar-alam', name: 'Mohammad Sarwar Alam', roles: [`Director, ${steel}`, `Director, ${golden}`] },
   { id: 'didarul-alam', name: 'Didarul Alam', roles: [`Director, ${golden}`] },
-  { id: 'shahin-alam', name: 'Mohammed Shahin Alam', roles: [`Director, ${golden}`] },
+  { id: 'shahin-alam', name: 'Mohammed Shahin Alam', roles: ['Leads the family’s ship recycling', `Director, ${golden}`] },
   { id: 'faruk-azam', name: 'Mohammad Faruk Azam', roles: [`Director, ${steel}`, `Director, ${golden}`] },
   { id: 'saiful-alam', name: 'Mohammad Saiful Alam', roles: [`Director, ${steel}`, `Director, ${golden}`] },
   { id: 'shahidul-alam', name: 'Mohammad Shahidul Alam', roles: [`Director, ${steel}`, `Director, ${golden}`] },

@@ -6,7 +6,7 @@
 export const chain = [
   {
     title: 'Our ship: the Atban',
-    text: 'She was 340 metres long and carried crude oil for more than twenty years. In 2019 she came to Chattogram, and H.M. Ship Breaking Industry recycled her.',
+    text: 'A very large crude carrier, 340 metres long. She carried oil for more than twenty years. In 2019 she came to Chattogram, and our H.M. yard recycled her.',
     link: { path: 'industries/ship-recycling/', label: 'Ship recycling' },
     photo: 'model-ship',
     alt: 'Drawing of the tanker Atban built up from several thousand steel plates: deep blue above, pale grey below, her name at the bow',

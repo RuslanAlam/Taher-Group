@@ -101,7 +101,7 @@ export const home = (tools) => {
         <p>${sector.text}</p>
         <ul class="names">${sector.companies.map((c) => nameLink(to, c))}</ul>
       </div>
-      <div class="plate-photo${cutout ? ' cutout' : photo.startsWith('view-') ? ' stands' : ''}">${pic(photo, alt, { sizes: '(min-width: 60rem) 60vw, 100vw' })}</div>
+      <div class="plate-photo${cutout ? ' cutout' : photo.startsWith('view-') ? ' stands' : ''}">${pic(photo, alt, { sizes: '(min-width: 60rem) 60vw, 100vw', cut: 'tall' })}</div>
     </article>`;
     })}
   </div>

@@ -10,12 +10,12 @@ export const industryPath = (id) =>
 export const waySteps = ({ to, pic }, current) => html`
 <ol class="way">
   ${way.map((step) => {
-    const [name, alt] = step.view ?? step.photo;
+    const [name] = step.picture;
     const here = step.id === current;
     return html`
   <li${here && html` class="here"`}>
     <a href="${to(industryPath(step.id))}"${here && html` aria-current="page"`}>
-      <span class="way-picture${step.view ? ' stands' : ''}">${pic(name, '', { sizes: '(min-width: 60rem) 20vw, 34vw' })}</span>
+      <span class="way-picture">${pic(name, '', { sizes: '(min-width: 60rem) 20vw, 44vw' })}</span>
       <span class="way-text"><b>${step.title}</b> <span>${step.text}</span></span>
     </a>
   </li>`;
@@ -46,14 +46,14 @@ const part = (tools, p, flip) => {
   const { to, pic, figure } = tools;
   const [name, alt, caption] = p.view ?? p.photo ?? [];
   const sizes = p.wide ? '100vw' : '(min-width: 60rem) 60vw, 100vw';
-  const kind = p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutout ? 'cutout-part' : name ? 'photo-part' : 'text-part';
+  const kind = p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? 'cutout-part' : name ? 'photo-part' : 'text-part';
   return html`
 <section class="part ${kind}${flip && ' flip'}${p.tone && ` ${p.tone}`}" id="${p.id}" aria-labelledby="${p.id}-title">
   ${name && html`<div class="part-pictures">
     ${figure(name, alt, caption, { sizes, view: Boolean(p.view) })}
     ${p.second && figure(p.second[0], p.second[1], p.second[2], { sizes })}
   </div>`}
-  ${p.cutout && html`<div class="part-cutout">${pic(p.cutout[0], p.cutout[1], { sizes: '(min-width: 60rem) 35vw, 70vw' })}</div>`}
+  ${p.cutouts && html`<div class="part-cutout${p.cutouts.length > 1 && ' several'}">${p.cutouts.map(([file, text]) => pic(file, text, { sizes: '(min-width: 60rem) 45vw, 90vw' }))}</div>`}
   <div class="part-text">
     <h2 id="${p.id}-title">${p.title}</h2>
     <div>
@@ -83,8 +83,13 @@ ${opening({
   stands: Boolean(first.view),
   picture: first.view
     ? html`<figure>${view(first.view, first.alt, { sizes: '100vw', eager: true })}<figcaption class="wrap">${first.caption}</figcaption></figure>`
-    : plate(first.photo, first.alt, { sizes: '100vw', eager: true }),
+    : plate(first.photo, first.alt, { sizes: '100vw', eager: true, cut: 'wide' }),
 })}
+${page.numbers && html`
+<section class="wrap numbers" aria-label="In numbers">
+  <dl>${page.numbers.list.map(([value, label]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
+  <p class="meta">${page.numbers.note}</p>
+</section>`}
 ${page.parts.map((p, i) => part(tools, p, i % 2 === 1))}
 
 <section class="band wrap firms" aria-labelledby="firms-title">

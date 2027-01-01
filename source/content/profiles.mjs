@@ -149,7 +149,7 @@ export const profiles = {
     title: 'Taher & Company',
     lead: 'A ship recycling yard at Sitalpur, Sitakunda, on the coast north of Chattogram.',
     photo: 'yard-court',
-    alt: 'The paved court and the office building of a ship recycling yard, with safety markings on the ground',
+    alt: 'The paved court and the light blue building of Taher & Company’s yard, with safety markings on the ground',
     facts: [
       ['Yard', 'Sitalpur, Sitakunda, Chattogram'],
       ['Authorisation', 'BSRB/2025/SRF-015'],
@@ -159,19 +159,19 @@ export const profiles = {
     heading: 'The yard',
     wide: {
       photo: 'yard-front',
-      alt: 'A wide paved court in front of a ship recycling yard, with two ships on the beach behind it',
-      caption: 'The front of one of the family’s yards, with ships on the beach behind it',
+      alt: 'The wide paved court in front of Taher & Company’s yard, with two ships on the beach behind it',
+      caption: 'The front of the yard, with two ships on the beach',
     },
     history: [
-      'The family has worked in ship recycling since 1984. At the yard, ships at the end of their working lives are taken apart, and their steel goes back into use.',
+      'The family has worked in ship recycling since 1984. At the yard, ships at the end of their working lives are taken apart, and their steel goes back into use. Mohammed Shahin Alam leads this work today.',
       'The Bangladesh Ship Recycling Board has authorised the yard under the Hong Kong Convention, the international treaty on safe ship recycling. The International Maritime Organization includes it in its list of authorised yards.',
       'Our second authorised yard, H.M. Shipping Lines, is also at Sitalpur.',
     ],
     quality: {
       title: 'Ready for a fire',
-      text: 'Workers in helmets and protective suits train together with the fire hose. The picture was taken at one of the family’s ship recycling yards.',
+      text: 'Workers in helmets and protective suits train together at the yard with the fire hose.',
       photo: 'yard-drill',
-      alt: 'Workers in helmets and orange suits aim a fire hose across a yard',
+      alt: 'Workers in helmets and orange suits aim a fire hose across Taher & Company’s yard',
     },
     links: [
       { url: imoList, label: 'List of authorised yards, International Maritime Organization (PDF)' },
@@ -200,7 +200,7 @@ export const profiles = {
       'The company developed the Mostafa-Hakim Bagan Bari Residential Area in North Kattali, where Mostafa Hakim Valley stands. It also builds on North Ice Factory Road and on P.C. Road.',
     ],
     projects: [
-      { name: 'Mostafa Hakim Valley', place: 'Bagan Bari, North Kattali', text: '90 apartments.', photo: 'project-valley', status: 'Ongoing' },
+      { name: 'Mostafa Hakim Valley', place: 'Bagan Bari, North Kattali', text: '90 apartments.', photo: 'project-valley', status: 'Finished' },
       { name: 'T.M. Tower', place: 'North Ice Factory Road', text: 'Apartments.', photo: 'project-tm-tower', status: 'Handed over' },
       { name: 'Mostafa Hakim Garden View', place: 'Bagan Bari, North Kattali', text: 'An apartment building.', photo: 'project-garden-view', status: 'Upcoming' },
       { name: 'Mostafa Hakim City Heights', place: 'P.C. Road, Saraipara', text: 'Two buildings of ten storeys and one of eighteen.', photo: 'project-city-heights', status: 'Upcoming' },
