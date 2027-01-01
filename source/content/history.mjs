@@ -58,7 +58,7 @@ export const history = [
   {
     year: '2019',
     title: 'The Atban',
-    text: 'A very large crude carrier, a VLCC 340 metres long, makes her last voyage to Chattogram. She is one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year. Mohammed Shahin Alam, the ship’s agent, sells her for almost 25 million US dollars to Mohammad Manjur Alam of the same family, and his H.M. yard takes her apart.',
+    text: 'A very large crude carrier, a VLCC 340 metres long, makes her last voyage to Chattogram. She is one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year. Mohammed Shahin Alam, the ship’s agent, sells her for Tk180 crore, about 21 million US dollars, to Mohammad Manjur Alam of the same family, and his H.M. yard takes her apart.',
     link: { path: 'industries/ship-recycling/', label: 'Ship recycling' },
     photo: 'atban',
     alt: 'The bow of the tanker Atban on the beach, with a deep blue band above a pale grey hull and two anchor chains',

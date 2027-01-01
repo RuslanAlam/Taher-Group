@@ -38,7 +38,8 @@ const outIcon = raw(
 /** A link to another website. The small arrow never stands alone on a line. */
 export const out = (url, label, className = 'link') => {
   const last = label.lastIndexOf(' ') + 1;
-  return html`<a${className && html` class="${className}"`} href="${url}" target="_blank" rel="noopener">${label.slice(0, last)}<span class="keep">${label.slice(last)}${outIcon}</span><span class="sr"> (opens in a new tab)</span></a>`;
+  const words = html`${label.slice(0, last)}<span class="keep">${label.slice(last)}${outIcon}</span><span class="sr"> (opens in a new tab)</span>`;
+  return html`<a${className && html` class="${className}"`} href="${url}" target="_blank" rel="noopener">${className.startsWith('button') ? html`<span>${words}</span>` : words}</a>`;
 };
 
 /** Tools bound to one page, so that every link works from any folder. */
@@ -48,19 +49,22 @@ export function toolsFor(path) {
 
   /**
    * A picture from source/content/images.json, in every size we have. With cut: 'wide' or
-   * 'tall' a laptop gets that cut of the same photograph, if there is one.
+   * 'tall' a laptop gets that cut of the same photograph, if there is one. sizes says how
+   * wide it is shown. Where it fills a box on a laptop, give the height of that box in vw as fill
+   * instead, and its width on a phone as phone: then a wide photograph is loaded wide enough.
    */
-  const pic = (name, alt, { sizes = '100vw', className = '', eager = false, cut } = {}) => {
+  const pic = (name, alt, { sizes = '100vw', fill, phone = '90vw', className = '', eager = false, cut } = {}) => {
     const image = images[name];
     if (!image) throw new Error(`No picture "${name}"`);
     const file = (width, of = name) => `${root}assets/img/${of}${width ? `-${width}` : ''}.webp`;
     const { widths, w, h } = image;
+    const room = (of) => (fill ? `(min-width: 60rem) ${Math.ceil((fill * of.w) / of.h)}vw, ${phone}` : sizes);
     const other = image[cut];
     if (other) {
-      return html`<picture><source media="(min-width: 60rem)" srcset="${other.widths.map((x) => `${file(x, other.name)} ${x}w`).join(', ')}" sizes="${sizes}" width="${other.w}" height="${other.h}">${pic(name, alt, { sizes, className, eager })}</picture>`;
+      return html`<picture><source media="(min-width: 60rem)" srcset="${other.widths.map((x) => `${file(x, other.name)} ${x}w`).join(', ')}" sizes="${room(other)}" width="${other.w}" height="${other.h}">${pic(name, alt, { sizes: room(image), className, eager })}</picture>`;
     }
     return html`<img${className && html` class="${className}"`} src="${file(widths[0])}"${
-      widths.length > 1 && html` srcset="${widths.map((x) => `${file(x)} ${x}w`).join(', ')}" sizes="${sizes}"`
+      widths.length > 1 && html` srcset="${widths.map((x) => `${file(x)} ${x}w`).join(', ')}" sizes="${room(image)}"`
     } width="${w}" height="${h}" alt="${alt}"${eager ? raw(' fetchpriority="high"') : raw(' loading="lazy" decoding="async"')}>`;
   };
 
@@ -118,12 +122,6 @@ new Function(graphics); // stops the build if it does not work on one line
 const list = (words) => [...words].join(', ').replace(/, ([^,]*)$/, ' and $1');
 const shown = (text) => Object.values(images).filter((i) => text.includes(`/img/${i.name}-`));
 
-/** Pictures that stand for something and do not show our own. */
-const examples = (text) => {
-  const names = shown(text).flatMap((i) => i.example ?? []);
-  return names.length > 0 && html`<p>The ${names.length > 1 ? 'pictures' : 'picture'} of ${list(names)} ${names.length > 1 ? 'are examples' : 'is an example'}.</p>`;
-};
-
 /** Whose photographs a page shows, where they are not the companies' own. */
 const credits = (text) => {
   const by = new Map();
@@ -136,6 +134,7 @@ const credits = (text) => {
 };
 
 const lines = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"/></svg>');
+const down = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>');
 const cross = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>');
 
 /** The panel of a tab: every part of its section, with a picture. It stays hidden without JavaScript. */
@@ -150,10 +149,24 @@ const tray = ({ to, pic }, { path, label, title, parts, sites }) => html`
       </ul>
     </div>`;
 
+/** The menu. On a phone a section opens its parts below its name, on a laptop they stand in columns. */
+const menuEntry = (to, current) => ({ path, label, all, parts = [] }) => {
+  const id = `menu-${path.replace(/\W/g, '')}`;
+  if (!parts.length) return html`
+        <li><a href="${to(path)}"${current(path)}>${label}</a></li>`;
+  return html`
+        <li><a href="${to(path)}"${current(path)} data-opens="${id}">${label}${down}</a>
+          <ul id="${id}">
+            <li class="menu-all"><a href="${to(path)}">${all}</a></li>
+            ${parts.map(([name, target]) => html`<li><a href="${to(target)}">${name}</a></li>`)}
+          </ul>
+        </li>`;
+};
+
 export function layout({ path, title, description, body, tools, page = '', scripts = [] }) {
   const { to } = tools;
-  const current = (target) =>
-    path === target ? raw(' aria-current="page"') : target && path.startsWith(target) ? raw(' aria-current="true"') : '';
+  const current = (target, also = []) =>
+    path === target ? raw(' aria-current="page"') : target && [target, ...also].some((x) => path.startsWith(x)) ? raw(' aria-current="true"') : '';
   const address = site.address?.replace(/\/?$/, '/');
   const trays = html`${tabs.map((tab) => tray(tools, tab))}`;
   const logo = (extra = '') =>
@@ -192,7 +205,7 @@ ${html`<a class="skip" href="#main">Skip to content</a>
 </header>
 <nav class="tabs" aria-label="Main">
   <div class="dock">
-    <ul>${tabs.map((tab) => html`<li><a href="${to(tab.path)}"${current(tab.path)}><span>${tab.label}</span></a></li>`)}</ul>
+    <ul>${tabs.map((tab) => html`<li><a href="${to(tab.path)}" data-name="${tab.label.toLowerCase()}"${current(tab.path, tab.also)}><span>${tab.label}</span></a></li>`)}</ul>
     <i class="dock-progress" aria-hidden="true"></i>
   </div>
   <div class="trays">${trays}</div>
@@ -204,8 +217,7 @@ ${html`<a class="skip" href="#main">Skip to content</a>
   </div>
   <div class="menu-panel navy">
     <nav class="wrap" aria-label="All pages">
-      <ul class="menu-list">${menu.map((item) => html`
-        <li><a href="${to(item.path)}"${current(item.path)}>${item.label}</a>${item.parts && html`<ul>${item.parts.map(([label, target]) => html`<li><a href="${to(target)}">${label}</a></li>`)}</ul>`}</li>`)}
+      <ul class="menu-list">${menu.map(menuEntry(to, current))}
       </ul>
       <div class="menu-sites"><h2>Company websites</h2><ul>${officialSites.map((s) => html`<li>${out(s.url, s.name, '')}</li>`)}</ul></div>
     </nav>
@@ -239,7 +251,7 @@ ${html`<footer class="foot navy" id="all-pages">
   </div>
   <div class="wrap foot-end">
     ${/\/view-/.test(body.text) && html`<p>Pictures marked “3D view” were drawn for this website.</p>`}
-    ${examples(body.text)}${credits(body.text + trays.text)}
+    ${credits(body.text + trays.text)}
     <p>© ${site.year} Taher Group</p>
   </div>
 </footer>`}

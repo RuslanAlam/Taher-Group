@@ -184,8 +184,8 @@ export const profiles = {
     next: ['hm-steel', 'taher-and-company'],
     title: 'Mostafa-Hakim Housing & Real Estate',
     lead: 'Apartment buildings and residential areas in Chattogram.',
-    photo: 'valley',
-    alt: 'Mostafa Hakim Valley: a nine-storey apartment building in blue-grey and cream, seen over trees and a railway line',
+    photo: 'bagan-bari',
+    alt: 'A long apartment building in blue-grey with yellow stair towers, beside a railway line',
     logo: 'logo-mostafa-hakim',
     website: { url: 'https://mostafahakim.com/', label: 'mostafahakim.com' },
     facts: [
@@ -199,9 +199,9 @@ export const profiles = {
       'The company developed the Mostafa-Hakim Bagan Bari Residential Area in North Kattali, where Mostafa Hakim Valley stands. It also builds on North Ice Factory Road and on P.C. Road.',
     ],
     real: {
-      photo: 'valley-street',
-      alt: 'Looking up at Mostafa Hakim Valley: blue-grey and cream walls, balconies and a red stairwell against a pale sky',
-      caption: 'Mostafa Hakim Valley from the street, Bagan Bari',
+      photo: 'mostafa-hakim-valley',
+      alt: 'Looking up at Mostafa Hakim Valley: a white apartment building of eight floors with wide balconies',
+      caption: 'Mostafa Hakim Valley, Bagan Bari',
     },
     more: { path: 'industries/real-estate/#buildings', label: 'See our buildings' },
     links: [

@@ -27,7 +27,7 @@ ${opening({
     <h2>${p.heading}</h2>
     ${p.history.map((text, i) => html`<p${!i && html` class="large"`}>${text}</p>`)}
     ${p.more && html`<p><a class="link" href="${to(p.more.path)}">${p.more.label}</a></p>`}
-    ${p.real && figure(p.real.photo, p.real.alt, p.real.caption, { sizes: '(min-width: 60rem) 55vw, 100vw' })}
+    ${p.real && figure(p.real.photo, p.real.alt, p.real.caption, { sizes: '(min-width: 60rem) 48vw, 90vw' })}
   </div>
   <aside class="facts sheet">
     ${p.logo && pic(p.logo, `${p.title} logo`)}
@@ -35,12 +35,12 @@ ${opening({
   </aside>
 </section>
 
-${p.wide && html`<div class="wide">${figure(p.wide.photo, p.wide.alt, p.wide.caption, { sizes: '100vw' })}</div>`}
+${p.wide && html`<div class="wide">${figure(p.wide.photo, p.wide.alt, p.wide.caption, { sizes: '(min-width: 60rem) 100vw, 98vw' })}</div>`}
 
 ${p.quote && html`
 <section class="band navy">
   <div class="wrap quote">
-    ${plate(p.quote.photo, p.quote.name, { sizes: '(min-width: 60rem) 30vw, 60vw' })}
+    ${plate(p.quote.photo, p.quote.name, { sizes: '(min-width: 60rem) 30vw, 54vw' })}
     <figure>
       <blockquote><p>“${p.quote.text}”</p></blockquote>
       <figcaption><b>${p.quote.name}</b><br>${p.quote.role}<br>${out(p.quote.url, 'Read the message')}</figcaption>
@@ -54,7 +54,7 @@ ${p.products && html`
   <ul class="products${p.products[0].photo ? '' : ' plain'}">
     ${p.products.map((x) => html`
     <li>
-      ${x.photo && plate(x.photo, x.alt, { sizes: '(min-width: 60rem) 30vw, 100vw' })}
+      ${x.photo && plate(x.photo, x.alt, { fill: 20 })}
       <h3>${x.name}</h3>
       <p>${x.text}</p>
       <p>${out(x.url, 'Specification')}</p>
@@ -65,7 +65,7 @@ ${p.products && html`
 ${p.quality && html`
 <section class="band sheet">
   <div class="wrap pair">
-    ${plate(p.quality.photo, p.quality.alt, { sizes: '(min-width: 60rem) 50vw, 100vw' })}
+    ${plate(p.quality.photo, p.quality.alt, { sizes: '(min-width: 60rem) 50vw, 90vw' })}
     <div>
       <h2>${p.quality.title}</h2>
       <p>${p.quality.text}</p>
@@ -86,7 +86,7 @@ ${p.quality && html`
     <div class="further">
       ${p.next.map(company).map((n) => html`
       <article>
-        ${plate(n.photo[0], n.photo[1], { sizes: '(min-width: 60rem) 45vw, 100vw' })}
+        ${plate(n.photo[0], n.photo[1], { sizes: '(min-width: 60rem) 45vw, 90vw' })}
         <h3><a href="${to(`industries/${n.id}/`)}">${shortName(n.name)}</a></h3>
         <p>${n.place}</p>
       </article>`)}

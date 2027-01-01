@@ -33,18 +33,26 @@ export const leads = [
   },
 ];
 
+/** "short" stands under the portrait on the front page, the roles on Our Story. */
+const both = { short: 'Director, H.M. Steel and Golden Ispat', roles: [`Director, ${steel}`, `Director, ${golden}`] };
 export const directors = [
   {
     id: 'nizamul-alam',
     name: 'Mohammad Nizamul Alam',
+    short: 'Managing Director, H.M. Steel',
     roles: [`Managing Director, ${steel}`, `Director, ${golden}`],
   },
-  { id: 'sarwar-alam', name: 'Mohammad Sarwar Alam', roles: [`Director, ${steel}`, `Director, ${golden}`] },
-  { id: 'didarul-alam', name: 'Didarul Alam', roles: [`Director, ${golden}`] },
-  { id: 'shahin-alam', name: 'Mohammed Shahin Alam', roles: ['Leads the family’s ship recycling', `Director, ${golden}`] },
-  { id: 'faruk-azam', name: 'Mohammad Faruk Azam', roles: [`Director, ${steel}`, `Director, ${golden}`] },
-  { id: 'saiful-alam', name: 'Mohammad Saiful Alam', roles: [`Director, ${steel}`, `Director, ${golden}`] },
-  { id: 'shahidul-alam', name: 'Mohammad Shahidul Alam', roles: [`Director, ${steel}`, `Director, ${golden}`] },
+  { id: 'sarwar-alam', name: 'Mohammad Sarwar Alam', ...both },
+  { id: 'didarul-alam', name: 'Didarul Alam', short: `Director, ${golden}`, roles: [`Director, ${golden}`] },
+  {
+    id: 'shahin-alam',
+    name: 'Mohammed Shahin Alam',
+    short: 'Leads our ship recycling',
+    roles: ['Leads the family’s ship recycling', `Director, ${golden}`],
+  },
+  { id: 'faruk-azam', name: 'Mohammad Faruk Azam', ...both },
+  { id: 'saiful-alam', name: 'Mohammad Saiful Alam', ...both },
+  { id: 'shahidul-alam', name: 'Mohammad Shahidul Alam', ...both },
 ];
 
 /** Each board as the company itself publishes it. */

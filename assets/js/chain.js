@@ -7,8 +7,8 @@
  * laid on a model of the ship in her true size (340 metres) that was fitted to the picture; the bars and
  * the walls are pieces of their photographs in the same way.
  *
- * It plays by itself while it is on the screen, and follows scrolling, the named steps and the keyboard.
- * Without this file, without 3D graphics, or for readers who have asked for less movement, the same steps
+ * The reader chooses: a button plays it like a film, and scrolling moves it on step by step. It also follows
+ * the names of the steps and the keyboard. Without this file, without 3D graphics, or for readers who have asked for less movement, the same steps
  * stand on the page as text with still pictures.
  */
 (() => {
@@ -17,6 +17,7 @@
   const stage = chain.querySelector('.chain-stage');
   const head = chain.querySelector('.chain-head');
   const steps = [...chain.querySelectorAll('.chain-step')];
+  const ways = chain.querySelector('.chain-ways'), [watch, scroll] = ways.querySelectorAll('button');
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   const gl = window.graphics?.(canvas, 'webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' });
@@ -1196,8 +1197,17 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   const blend = (a, b, t) => a.map((x, i) => mix(x, b[i], t));
 
   let lenses, frames, way, tall; // way: how far the mill is from the beach, for the drive of the truck
+  /** Puts the two ways to follow the film on the lower part of its first picture, below the ship's name. */
+  const putWays = () => {
+    const box = stage.getBoundingClientRect(), text = steps[0].querySelector('.chain-text').getBoundingClientRect(), wide = box.width > box.height;
+    const top = head.querySelector('nav').getBoundingClientRect().bottom - head.getBoundingClientRect().top;
+    chain.style.setProperty('--x', `${round(wide ? (text.right - box.left + box.width) / 2 : box.width / 2)}px`);
+    const end = wide ? box.height - 84 : text.top - box.top;
+    chain.style.setProperty('--y', `${round(min(mix(top, end, 0.73), end - ways.offsetHeight / 2 - 10))}px`);
+  };
   /** Where the photographs stand at each step: beside the words on a wide screen, above them on a tall one. */
   const measure = () => {
+    putWays();
     const w = stage.clientWidth, h = stage.clientHeight, left = stage.getBoundingClientRect().left;
     tall = w < h;
     const words = steps.map((step) => step.querySelector('.chain-text p').getBoundingClientRect().right - left);
@@ -1484,13 +1494,14 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   };
 
   /* ---------- the film ----------
-   * `now` is its time in seconds. It runs by itself while it is on the screen, and scrolling moves it on or back.
+   * `now` is its time in seconds. At the beginning it waits, with two ways to follow it on the picture: a button
+   * that plays it, while it is on the screen, and scrolling, which moves it on or back at any time.
    * The page is longer than the screen by as much as the film still has to go: who scrolls through sees all of it,
    * and who has watched it goes straight on to the rest of the page. Nothing scrolls the page but the reader. */
 
   const REST = [2.6, 2.4, 2.4, 2.8, 3, 4], WAY = [5.8, 5, 5.6, 4.8, 5.8]; // seconds at each step, and on the way to the next
   const WORDS = [0.16, 0.12, 0.34, 0.22, 0.3]; // where in each change the words of the next step come in
-  const SCREENS = 3.2; // how far one scrolls from the beginning to the end
+  const SCREENS = 5; // how far one scrolls from the beginning to the end: about one screen for each step
   const RESTS = REST.map((_, k) => WAY.slice(0, k).reduce((sum, way_, i) => sum + REST[i] + way_, 0));
   const WHOLE = RESTS.at(-1) + REST.at(-1), LAST = steps.length - 1;
   const soft = (x) => mix(x, ease(x), 0.55);
@@ -1507,7 +1518,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
 
   const root = document.documentElement;
   const names = [...head.querySelectorAll('.chain-nav a')];
-  let now = 0, wanted = 0, playing = true, share = 0, offset = 0, quiet = 0, fitted = 0;
+  let now = 0, wanted = 0, playing = location.hash === '#chain', share = 0, offset = 0, quiet = 0, fitted = 0;
   let clock = 2, last = 0, frame = 0, drawn = -1, paces = [], finest = 1, ready = false, held = false, over = false, reading = false, begun = null;
 
   const button = document.createElement('button');
@@ -1515,11 +1526,20 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   button.className = 'chain-play';
   button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span>';
   const SIGNS = { Pause: 'M6 4h4v16H6zM14 4h4v16h-4z', Play: 'M7 4v16l13-8z', 'Play again': 'M12 5V1L6 6l6 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z' };
+  const ended = () => wanted > WHOLE - 0.1; // a page that is scrolled to its end can stop between two pixels
   const label = () => {
-    const word = wanted >= WHOLE ? 'Play again' : playing ? 'Pause' : 'Play';
+    const word = ended() ? 'Play again' : playing ? 'Pause' : 'Play';
     if (button.lastChild.textContent === word) return;
     button.lastChild.textContent = word;
     button.querySelector('path').setAttribute('d', SIGNS[word]);
+  };
+  /** Starts it, wherever it stands. */
+  const play = () => {
+    playing = true;
+    if (ended()) return seek(0);
+    quiet = 0;
+    say();
+    wake();
   };
 
   const say = () => {
@@ -1529,6 +1549,10 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       name.style.setProperty('--done', clamp((now - BEGINS[i]) / ((BEGINS[i + 1] ?? WHOLE) - BEGINS[i])).toFixed(3));
       i === k ? name.setAttribute('aria-current', 'step') : name.removeAttribute('aria-current');
     });
+    // the two ways stand there until it has begun
+    const waits = !ready || (!playing && wanted < 0.3);
+    chain.classList.toggle('begin', waits);
+    ways.classList.toggle('coming', waits && playing);
     label();
   };
 
@@ -1547,10 +1571,10 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     if (moved) {
       wanted = clamp(wanted + moved / perSecond(), 0, WHOLE);
       quiet = performance.now() + 1000;
-    } else if (box.top > innerHeight && wanted >= WHOLE) {
+    } else if (box.top > innerHeight && wanted > WHOLE - 2) {
       // the reader is above it again: it can begin anew
       now = wanted = 0;
-      playing = true;
+      playing = false;
       fitPage();
     }
     wake();
@@ -1573,8 +1597,10 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     now += (wanted - now) * (1 - Math.exp(-seconds * 9));
     if (abs(wanted - now) < 0.004) now = wanted;
     if (!pull.on) dragged = abs(dragged) < 0.0004 ? 0 : dragged * Math.exp(-seconds * 3.2);
-    const position = positionAt(now), alive = playing && [1, 3, 4].includes(position);
-    if (playing) clock += seconds;
+    // while it waits at a step, sparks and glowing steel stay alive; without the film they come to rest soon
+    const life = playing ? 1 : clamp((quiet + 3000 - stamp) / 1500);
+    const position = positionAt(now), alive = life > 0 && [1, 3, 4].includes(position);
+    clock += seconds * life;
     if (position !== drawn || alive || dragged) {
       // a device that is too slow gets a smaller picture, one that is fast enough a finer one
       if (drawn >= 0 && passed < 400) paces.push(passed);
@@ -1613,32 +1639,44 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       requestAnimationFrame(() => requestAnimationFrame(() => chain.classList.remove('turning')));
     }, 200);
   };
+  /** Brings the film onto the whole screen. */
+  const fill = (behavior) => scrollTo({ top: scrollY + chain.getBoundingClientRect().top + 1, behavior });
   const open = (k) => {
-    if (chain.getBoundingClientRect().top > 4) chain.scrollIntoView();
+    if (chain.getBoundingClientRect().top > 4) fill('instant');
     seek(playing ? BEGINS[k] : RESTS[k]);
   };
   button.addEventListener('click', () => {
-    if (wanted >= WHOLE) {
-      playing = true;
-      return seek(0);
-    }
-    playing = !playing;
-    quiet = 0;
+    if (!playing || ended()) return play();
+    playing = false;
     label();
     wake();
   });
+  watch.addEventListener('click', (event) => {
+    if (abs(chain.getBoundingClientRect().top) > 4) fill('smooth');
+    play();
+    begin();
+    if (!event.detail && ready) button.focus({ preventScroll: true }); // with the keyboard: on to the button for a pause
+  });
+  /* shows the other way: the page scrolls slowly to the next step, until the reader takes over */
+  let gliding = 0;
+  scroll.addEventListener('click', () => {
+    const from = scrollY, way_ = max(0, chain.getBoundingClientRect().top) + (RESTS[1] - wanted) * perSecond(), began = performance.now();
+    const glide = (stamp) => {
+      const t = clamp((stamp - began) / 6000);
+      scrollTo({ top: from + way_ * ease(t), behavior: 'instant' });
+      gliding = t < 1 && requestAnimationFrame(glide);
+    };
+    gliding = requestAnimationFrame(glide);
+  });
+  for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(name, () => cancelAnimationFrame(gliding), { passive: true });
   head.addEventListener('click', (event) => {
     const k = names.indexOf(event.target.closest('a'));
     if (k < 0 || over) return;
     event.preventDefault();
     open(k);
   });
-  // links to this part from elsewhere on the page start it again
-  document.addEventListener('click', (event) => {
-    if (over || !event.target.closest?.('a[href$="#chain"]') || wanted < WHOLE) return;
-    playing = true;
-    seek(0);
-  });
+  // links to the film from elsewhere on the page start it
+  document.addEventListener('click', (event) => !over && event.target.closest?.('a[href$="#chain"]') && play());
   // a link that gets the keyboard's focus brings its step, and the film waits
   steps.forEach((step, k) => {
     step.addEventListener('focusin', (event) => {
@@ -1688,7 +1726,8 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     const change = () => {
       canvas.remove();
       button.remove();
-      chain.classList.remove('live', 'ready', 'dark', 'turning');
+      ways.hidden = true;
+      chain.classList.remove('live', 'ready', 'dark', 'turning', 'begin');
       root.classList.remove('filled');
       for (const element of [chain, ...steps, ...names]) element.removeAttribute('style');
     };
@@ -1751,8 +1790,10 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     plain,
   });
   chain.classList.add('live');
+  ways.hidden = false;
   fitPage();
   say();
+  putWays();
   document.addEventListener('visibilitychange', wake);
   new IntersectionObserver((entries) => {
     share = entries.at(-1).intersectionRatio; // the newest: several can arrive at once

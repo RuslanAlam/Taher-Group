@@ -57,9 +57,9 @@ export const chain = [
     id: 'homes',
     name: 'Homes',
     title: 'It goes into our real estate',
-    text: 'The bar becomes the frame of our own buildings. This one is Mostafa Hakim Valley, by Mostafa-Hakim Housing.',
+    text: 'The bar becomes the frame of our own buildings, such as these apartments at Bagan Bari, by Mostafa-Hakim Housing.',
     link: { path: 'industries/real-estate/', label: 'Our buildings' },
-    photo: 'valley',
-    alt: 'Mostafa Hakim Valley: a long blue-grey apartment building of ten floors with yellow stair towers, behind trees and a railway line',
+    photo: 'bagan-bari',
+    alt: 'A long apartment building in blue-grey with yellow stair towers, beside a railway line',
   },
 ];

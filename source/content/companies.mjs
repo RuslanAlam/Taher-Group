@@ -10,15 +10,14 @@
  * page    true if the company has its own page (its text is in profiles.mjs)
  * photo   a picture from images.json: name, description, and true for a cut-out
  *
+ * short   (industries) a shorter name for its button
  * was     (industries) the names its section had in earlier links, so that they still work
- * note    (industries) a line below the picture
- * also    (industries without companies) more words that the search finds
- *
- * An industry without companies and without a page of its own is shown in short.
+ * fields  (industries) parts of an industry that are not companies; they are listed like companies
+ *         and lead to the part of the same id on the industry's page
  *
  * Each industry has a picture of its own. Pictures whose name begins with "cut-" are cut out
- * of a photograph, those with "view-" are 3D views: both have no background. The pages of
- * the industries are in industries.mjs. The first five form the chain from the ship to the home.
+ * of a photograph, those with "view-" are 3D views: both have no background. Every industry has
+ * a page in industries.mjs. The first five form the chain from the ship to the home.
  */
 const concerns = { url: 'https://mostafahakim.com/concern/', label: 'Listing on mostafahakim.com' };
 const hmSister = { url: 'https://hmsteel.com.bd/sister-concern/', label: 'Listing on hmsteel.com.bd' };
@@ -75,6 +74,7 @@ export const sectors = [
     id: 'logistics',
     photo: ['dab-trucks', 'A row of yellow DAB trucks under the roof of the filling station, below a blue sky with white clouds'],
     name: 'Logistics and distribution',
+    short: 'Logistics',
     text: 'DAB is our own carrier. Its fleet of more than 200 trucks brings our steel and our materials where they are needed.',
     companies: [
       {
@@ -184,7 +184,7 @@ export const sectors = [
   },
   {
     id: 'real-estate',
-    photo: ['valley', 'Mostafa Hakim Valley: a nine-storey apartment building in blue-grey and cream, seen over trees and a railway line'],
+    photo: ['bagan-bari', 'A long apartment building in blue-grey with yellow stair towers, beside a railway line'],
     name: 'Real estate',
     text: 'Apartment buildings and residential areas in Chattogram.',
     companies: [
@@ -197,7 +197,7 @@ export const sectors = [
         site: { url: 'https://mostafahakim.com/', label: 'mostafahakim.com' },
         listed: null,
         page: true,
-        photo: ['valley', 'Mostafa Hakim Valley: a nine-storey apartment building in blue-grey and cream, seen over trees and a railway line'],
+        photo: ['bagan-bari', 'A long apartment building in blue-grey with yellow stair towers, beside a railway line'],
       },
     ],
   },
@@ -267,9 +267,9 @@ export const sectors = [
   },
   {
     id: 'textiles-jute',
-    photo: ['yarn', 'Three cones of white yarn', true],
+    photo: ['yarn-store', 'Large cones of white yarn, with more of them in the dark behind'],
     name: 'Textiles and jute',
-    text: 'Yarn, polyester and towels, and spun jute.',
+    text: 'Yarn, polyester and towels from Eagle Star Textile Mills, and spun jute from Mutual Jute Spinners.',
     companies: [
       {
         id: 'eagle-star-textile',
@@ -280,7 +280,7 @@ export const sectors = [
         site: null,
         listed: concerns,
         page: false,
-        photo: ['yarn', 'Three cones of white yarn', true],
+        photo: null,
       },
       {
         id: 'mutual-jute-spinners',
@@ -295,22 +295,26 @@ export const sectors = [
     ],
   },
   {
-    id: 'fisheries',
+    id: 'fisheries-agro',
     photo: ['trawler', 'A fishing trawler at sea, with a net on each side and gulls behind it'],
-    note: 'Example picture of a trawler',
-    name: 'Fisheries',
-    text: 'Fishing at sea with trawlers. We sell the catch.',
-    also: ['fish', 'fishing', 'trawler', 'boat'],
+    name: 'Fisheries and agro',
+    text: 'Fishing at sea with trawlers, and cattle that we keep mainly for our own family.',
     companies: [],
-  },
-  {
-    id: 'agro',
-    photo: ['cattle', 'Black and white cattle eat from a long trough in an airy shed'],
-    note: 'Example picture of cattle',
-    name: 'Agro',
-    text: 'Cattle, kept mainly for our own family.',
-    also: ['agriculture', 'cattle', 'cows', 'livestock'],
-    companies: [],
+    fields: [
+      {
+        id: 'fisheries',
+        name: 'Fisheries',
+        also: ['fish', 'fishing', 'trawler', 'boat', 'sea'],
+        text: 'Fishing at sea with trawlers. We sell the catch.',
+      },
+      {
+        id: 'agro',
+        name: 'Agro',
+        also: ['agriculture', 'cattle', 'cows', 'livestock'],
+        text: 'Cattle, kept mainly for our own family.',
+        photo: ['cattle', 'Black and white cattle eat from a long trough in an airy shed'],
+      },
+    ],
   },
 ];
 

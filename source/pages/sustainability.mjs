@@ -55,7 +55,7 @@ ${opening({
 
 <section class="band navy" id="training">
   <div class="wrap pair">
-    ${plate('safety-classroom', 'Workers in blue helmets sit in a classroom while an instructor in a green helmet writes on the board', { sizes: '(min-width: 60rem) 52vw, 100vw' })}
+    ${plate('safety-classroom', 'Workers in blue helmets sit in a classroom while an instructor in a green helmet writes on the board', { sizes: '(min-width: 60rem) 52vw, 90vw' })}
     <div>
       <h2>Training, drills and health</h2>
       <p>Safe recycling depends on the people who do it. In our yards they learn the rules in the classroom, and they practise with the fire hose and with extinguishers.</p>
@@ -83,7 +83,7 @@ ${opening({
 
 <section class="band navy">
   <div class="wrap pair">
-    ${plate('golden-ispat-bars', 'Ribbed steel bars with the name Golden Ispat rolled into them', { sizes: '(min-width: 60rem) 50vw, 100vw' })}
+    ${plate('golden-ispat-bars', 'Ribbed steel bars with the name Golden Ispat rolled into them', { sizes: '(min-width: 60rem) 50vw, 90vw' })}
     <div>
       <h2>Rolled while still hot</h2>
       <p>At Golden Ispat the billets go straight from casting to the rolling mill, so they do not have to be heated a second time. The company says it was the first in Bangladesh to use this method.</p>

@@ -49,7 +49,7 @@ export const industries = {
         tab: 'The Atban',
         text: [
           'She was a VLCC, a very large crude carrier: one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year.',
-          'In 2019 Mohammed Shahin Alam, the ship’s agent, sold her for almost 25 million US dollars to Mohammad Manjur Alam. The ship stayed in the family: his H.M. yard took her apart.',
+          'In 2019 Mohammed Shahin Alam, the ship’s agent, sold her to Mohammad Manjur Alam for Tk180 crore, about 21 million US dollars. The ship stayed in the family: his H.M. yard took her apart.',
           'On our front page you can watch the Atban become steel, and the steel become homes.',
         ],
         facts: [
@@ -60,7 +60,7 @@ export const industries = {
           ['Width', '56 metres'],
           ['Could carry', 'About 300,000 tonnes'],
           ['Ship’s number', 'IMO 9102253'],
-          ['Sold for', 'Almost 25 million US dollars, 2019'],
+          ['Sold for', 'Tk180 crore, about 21 million US dollars'],
           ['Recycled by', 'H.M. Ship Breaking Industry'],
         ],
         links: [['Watch: from ship to skyline', '#chain']],
@@ -82,8 +82,7 @@ export const industries = {
         photo: [
           'em-vitality',
           'The EM Vitality from her bow: a long hull, deep blue above and grey below, rises high out of the brown water',
-          'The EM Vitality.',
-          { url: 'https://www.shipspotting.com/photos/3245983', label: 'Photograph on ShipSpotting.com' },
+          'The EM Vitality in front of our ship recycling yard',
         ],
         tone: 'sheet',
         facts: [
@@ -101,6 +100,7 @@ export const industries = {
           { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'Tk223 crore supertanker ends its journey, The Business Standard, 15 July 2021' },
           { url: 'https://www.prothomalo.com/business/economics/%E0%A7%A8%E0%A7%AB-%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87%E0%A6%B0-%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%8B%E0%A6%A8%E0%A7%8B-%E0%A6%A6%E0%A6%BE%E0%A6%AE-%E0%A7%A8%E0%A7%A8%E0%A7%A9-%E0%A6%95%E0%A7%8B%E0%A6%9F%E0%A6%BF', label: '25 years old, price 223 crore, Prothom Alo (in Bengali)' },
           { url: 'https://www.aukevisser.nl/supertankers/VLCC-H/id541.htm', label: 'The same ship under her former name, Hawtah, Auke Visser’s register of supertankers' },
+          { url: 'https://www.shipspotting.com/photos/3245983', label: 'The photograph of the EM Vitality on ShipSpotting.com' },
         ],
       },
       {
@@ -311,8 +311,8 @@ export const industries = {
     lead: 'Apartment buildings and residential areas in Chattogram, by Mostafa-Hakim Housing.',
     description: 'The buildings of Mostafa-Hakim Housing & Real Estate in Chattogram: Mostafa Hakim Valley, T.M. Tower, Garden View and City Heights.',
     opening: {
-      photo: 'valley',
-      alt: 'Mostafa Hakim Valley: a long apartment building in blue-grey and cream, seen over trees and a railway line',
+      photo: 'bagan-bari',
+      alt: 'A long apartment building in blue-grey with yellow stair towers, beside a railway line',
     },
     parts: [
       {
@@ -320,7 +320,7 @@ export const industries = {
         title: 'Our buildings',
         text: [
           'We build at Bagan Bari in North Kattali, on North Ice Factory Road and on P.C. Road.',
-          'The large picture above shows Mostafa Hakim Valley. Our film from ship to skyline ends there.',
+          'The large picture above shows our apartments at Bagan Bari, seen from the railway. Our film from ship to skyline ends there.',
         ],
         links: [['Watch: from ship to skyline', '#chain']],
         buildings: true,
@@ -363,6 +363,53 @@ export const industries = {
       },
     ],
   },
+
+  'textiles-jute': {
+    title: 'Textiles and jute',
+    lead: 'Yarn, polyester and towels from Eagle Star Textile Mills, and spun jute from Mutual Jute Spinners.',
+    description: 'The family’s textile and jute mills: Eagle Star Textile Mills at North Kattali, Chattogram, with yarn, polyester and towels, and Mutual Jute Spinners.',
+    opening: { photo: 'yarn-store', alt: 'Large cones of white yarn, with more of them in the dark behind' },
+    parts: [
+      {
+        id: 'yarn',
+        title: 'Yarn and polyester',
+        text: [
+          'Eagle Star Textile Mills at North Kattali in Chattogram makes yarn, polyester and towels.',
+          'The mill was founded in the early 1970s and has been part of the group since 2006.',
+        ],
+        tone: 'navy',
+        links: [['Yarn among our products', 'products/#more'], { url: 'https://mostafahakim.com/concern/', label: 'Listing on mostafahakim.com' }],
+      },
+      {
+        id: 'jute',
+        title: 'Jute',
+        text: ['Jute is a strong natural fibre that grows in Bangladesh. Mutual Jute Spinners spins it into yarn.'],
+        tone: 'sheet',
+        links: [{ url: 'https://goldenispat.com/about-us/sister-concern/', label: 'Listing on goldenispat.com' }],
+      },
+    ],
+  },
+
+  'fisheries-agro': {
+    title: 'Fisheries and agro',
+    lead: 'Fishing at sea with trawlers, and cattle that we keep mainly for our own family.',
+    description: 'Fisheries and agro in the family’s group: fishing at sea with trawlers, and cattle kept mainly for the family.',
+    opening: { photo: 'trawler', alt: 'A fishing trawler at sea, with a net on each side and gulls behind it' },
+    parts: [
+      {
+        id: 'fisheries',
+        title: 'Fisheries',
+        text: ['We fish at sea with trawlers and sell the catch.', 'The boats tow their nets through the water, one on each side.'],
+        tone: 'navy',
+      },
+      {
+        id: 'agro',
+        title: 'Agro',
+        text: ['We keep cattle, mainly for our own family. The animals are not for sale.'],
+        photo: ['cattle', 'Black and white cattle eat from a long trough in an airy shed', null],
+      },
+    ],
+  },
 };
 
 /** From the ship to the home: how the companies work together. Every picture is cut out of a photograph. */
@@ -395,6 +442,6 @@ export const way = [
     id: 'real-estate',
     title: 'Our buildings',
     text: 'It all comes together in the homes of Mostafa-Hakim Housing.',
-    picture: ['cut-home', 'A white apartment building'],
+    picture: ['cut-home', 'Mostafa Hakim Valley, a white apartment building'],
   },
 ];

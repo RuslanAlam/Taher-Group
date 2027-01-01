@@ -6,10 +6,11 @@ const isView = (name) => name.startsWith('view-');
 
 const entry = ({ to, pic }, sector) => (c) => {
   const [photo, alt, cutout] = c.photo ?? [];
-  const link = c.page && to(`industries/${c.id}/`);
+  const field = sector.fields?.includes(c);
+  const link = field ? to(`${industryPath(sector.id)}#${c.id}`) : c.page && to(`industries/${c.id}/`);
   // the picture of the whole industry is not shown twice
   const own = photo && photo !== sector.photo[0];
-  const picture = own && pic(photo, alt, { sizes: '(min-width: 60rem) 20vw, 40vw' });
+  const picture = own && pic(photo, alt, { sizes: '(min-width: 60rem) 16.5vw, 40vw' });
   return html`
       <article class="company${own && ' pictured'}" id="${c.id}" data-search="${[c.name, ...c.also, c.text, c.place, sector.name].filter(Boolean).join(' ')}" data-sector="${sector.id}">
         <div class="company-text">
@@ -17,7 +18,7 @@ const entry = ({ to, pic }, sector) => (c) => {
           ${c.place && html`<p class="meta">${c.place}</p>`}
           ${c.text && html`<p>${c.text}</p>`}
           <ul class="company-links">
-            ${link && html`<li><a class="link" href="${link}">Company profile</a></li>`}
+            ${link && html`<li><a class="link" href="${link}">${field ? `More about ${c.name.toLowerCase()}` : 'Company profile'}</a></li>`}
             ${c.site && html`<li>${out(c.site.url, c.site.label)}</li>`}
             ${!link && !c.site && c.listed && html`<li>${out(c.listed.url, c.listed.label)}</li>`}
           </ul>
@@ -25,16 +26,6 @@ const entry = ({ to, pic }, sector) => (c) => {
         ${own && html`<div class="company-photo${cutout ? ' cutout' : isView(photo) ? ' stands' : ''}">${picture}</div>`}
       </article>`;
 };
-
-/** An industry without companies of its own: its words on one side, its photograph on the other. */
-const field = ({ figure }, { id, name, text, photo, note, also = [] }) => html`
-    <div class="wrap" data-search="${[name, text, ...also].join(' ')}" data-sector="${id}">
-      <header>
-        <h2>${name}</h2>
-        <p class="large">${text}</p>
-      </header>
-      ${figure(photo[0], photo[1], note, { sizes: '(min-width: 60rem) 50vw, 100vw', plate: 'sector-photo' })}
-    </div>`;
 
 export const industries = (tools) => {
   const { to, plate } = tools;
@@ -45,7 +36,7 @@ export const industries = (tools) => {
     body: html`
 ${opening({
   title: 'Industries',
-  text: 'Nine fields of work. Five of them join into one chain, from a ship on the beach to a finished home.',
+  text: 'Eight industries. Five of them join into one chain, from a ship on the beach to a finished home.',
   extra: html`<ul class="jump">${sectors.map((s) => html`<li><a href="${to(industryPath(s.id))}">${s.name}</a></li>`)}</ul>`,
 })}
 <section class="navy way-band" aria-labelledby="way-title">
@@ -72,19 +63,16 @@ ${opening({
   ${sectors.map((sector, i) => {
     const [photo, alt, cutout] = sector.photo;
     const tone = ['', 'sheet'][i % 2];
-    if (!sector.companies.length) return html`
-  <section class="sector ${tone}" id="${sector.id}" data-group>${field(tools, sector)}
-  </section>`;
     return html`
   <section class="sector ${tone}" id="${sector.id}" data-group>${sector.was?.map((id) => html`<span id="${id}"></span>`)}
     <div class="wrap">
       <header>
         <h2>${sector.name}</h2>
         <p class="large">${sector.text}</p>
-        ${industryPath(sector.id).includes('#') ? '' : html`<p><a class="button" href="${to(industryPath(sector.id))}">More about ${sector.name.toLowerCase()}</a></p>`}
-        ${plate(photo, alt, { sizes: '(min-width: 60rem) 42vw, 100vw', plate: `sector-photo${cutout ? ' cutout navy' : ''}` })}
+        <p><a class="button" href="${to(industryPath(sector.id))}">More about ${(sector.short ?? sector.name).toLowerCase()}</a></p>
+        ${plate(photo, alt, { sizes: '(min-width: 60rem) 39vw, 90vw', plate: `sector-photo${cutout ? ' cutout navy' : ''}` })}
       </header>
-      <div class="companies">${sector.companies.map(entry(tools, sector))}
+      <div class="companies">${[...sector.companies, ...(sector.fields ?? [])].map(entry(tools, sector))}
       </div>
     </div>
   </section>`;

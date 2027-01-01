@@ -22,8 +22,32 @@
       button.click();
     });
     menu.querySelector('.menu-close').addEventListener('click', () => menu.close());
-    menu.addEventListener('click', (event) => event.target.closest('a:not([target])') && menu.close());
+    menu.addEventListener('click', (event) => !event.defaultPrevented && event.target.closest('a:not([target])') && menu.close());
     addEventListener('pagehide', () => menu.open && menu.close());
+
+    // on a phone a name opens its parts below it, one at a time; on a laptop all of them stand there
+    const phone = matchMedia('(max-width: 59.99rem)');
+    const names = [...menu.querySelectorAll('[data-opens]')];
+    const unfold = (open) => names.forEach((name) => name.setAttribute('aria-expanded', String(name === open)));
+    const suit = () =>
+      phone.matches
+        ? (names.forEach((name) => (name.setAttribute('role', 'button'), name.setAttribute('aria-controls', name.dataset.opens))), unfold())
+        : names.forEach((name) => ['role', 'aria-controls', 'aria-expanded'].forEach((a) => name.removeAttribute(a)));
+    suit();
+    phone.addEventListener('change', suit);
+    for (const name of names) {
+      name.addEventListener('click', (event) => {
+        if (!phone.matches || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        unfold(name.getAttribute('aria-expanded') === 'true' ? null : name);
+        name.parentElement.scrollIntoView({ block: 'nearest', behavior: calm ? 'instant' : 'smooth' });
+      });
+      name.addEventListener('keydown', (event) => {
+        if (event.key !== ' ' || !phone.matches) return;
+        event.preventDefault();
+        name.click();
+      });
+    }
   }
 
   /* ---------- tabs: each opens a panel with the parts of its section ---------- */
@@ -72,6 +96,49 @@
     });
     tabs.addEventListener('focusout', (event) => open && event.relatedTarget && !tabs.contains(event.relatedTarget) && show(null));
     addEventListener('pagehide', () => show(null));
+  }
+
+  /* ---------- the line at the tabs ----------
+   * On the front page it runs to the tab of the part that is being read (data-tab), on the other pages it
+   * fills the tab of the page. */
+
+  const dock = document.querySelector('.dock');
+  if (dock) {
+    const line = dock.querySelector('.dock-progress');
+    const cells = [...dock.querySelectorAll('a')];
+    const own = cells.find((cell) => cell.hasAttribute('aria-current'));
+    const sections = [...document.querySelectorAll('[data-tab]')];
+    let stops = [], all = 1, due = 0;
+    const learn = () => {
+      const box = dock.getBoundingClientRect(), down = scrollY;
+      all = document.documentElement.scrollHeight;
+      stops = [];
+      for (const section of sections) {
+        const cell = cells.find((a) => a.dataset.name === section.dataset.tab);
+        if (stops.at(-1)?.cell !== cell) stops.push({ cell, top: section.getBoundingClientRect().top + down });
+      }
+      if (!stops.length) stops = [{ cell: own, top: 0 }];
+      for (const stop of stops) {
+        const at = (stop.cell ?? dock).getBoundingClientRect();
+        Object.assign(stop, { left: (at.left - box.left) / box.width, share: at.width / box.width });
+      }
+      stops[0].top = 0;
+      draw();
+    };
+    const draw = () => {
+      due = 0;
+      // the point that is being read: the middle of the screen, but the first line at the top and the last at the end
+      const half = innerHeight / 2, y = Math.max(0, scrollY), read = y + Math.min(y, half) + Math.max(0, half - Math.max(0, all - innerHeight - y));
+      const i = Math.max(0, stops.findLastIndex((stop) => stop.top <= read)), { cell, top, left, share } = stops[i];
+      const end = left + share * Math.min(1, (read - top) / Math.max(1, (stops[i + 1]?.top ?? all) - top)), from = sections.length ? 0 : left;
+      line.style.transform = `translateX(${(from * 100).toFixed(2)}%) scaleX(${(end - from).toFixed(4)})`;
+      if (sections.length) for (const a of cells) a.classList.toggle('here', a === cell);
+    };
+    const soon = () => (due ||= requestAnimationFrame(draw));
+    addEventListener('scroll', soon, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(learn).observe(document.body);
+    addEventListener('resize', learn);
+    learn();
   }
 
   /* ---------- the header steps aside while reading on, and returns on the way up ---------- */

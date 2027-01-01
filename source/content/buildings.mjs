@@ -10,15 +10,15 @@ export const buildings = [
     title: 'Finished',
     pictures: [
       {
-        photo: ['valley-street', 'Looking up at Mostafa Hakim Valley: blue-grey and cream walls, balconies and a red stairwell against a pale sky'],
+        photo: ['mostafa-hakim-valley', 'Looking up at Mostafa Hakim Valley: a white apartment building of eight floors with wide balconies'],
         name: 'Mostafa Hakim Valley',
         place: 'Bagan Bari, North Kattali',
         text: '90 apartments.',
       },
       {
-        photo: ['home-white', 'Looking up at a white apartment building of eight floors with wide balconies'],
-        name: 'Apartment building',
-        place: 'Chattogram',
+        photo: ['bagan-bari-street', 'Looking up at an apartment building with blue-grey and cream walls, balconies and a red stairwell'],
+        name: 'Apartment buildings',
+        place: 'Bagan Bari, North Kattali',
       },
       {
         photo: ['project-tm-tower', 'Drawing of T.M. Tower: a slim apartment tower in light blue, cream and dark red above two floors of green glass'],

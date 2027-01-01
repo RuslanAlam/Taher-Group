@@ -1,4 +1,5 @@
 import { html, opening, out } from '../layout.mjs';
+import { mapLink } from '../content/site.mjs';
 
 export const contact = ({ plate }) => ({
   title: 'Contact',
@@ -7,7 +8,7 @@ export const contact = ({ plate }) => ({
 ${opening({
   title: 'Contact',
   text: '218 D.T. Road, Dewanhat, Chattogram, Bangladesh',
-  extra: html`<p>${out('https://www.google.com/maps/search/?api=1&query=218+D.T.+Road%2C+Dewanhat%2C+Chattogram%2C+Bangladesh', 'Open in Google Maps', 'button')}</p>`,
+  extra: html`<p>${out(mapLink, 'Open in Google Maps', 'button')}</p>`,
 })}
 <section class="wrap contacts" aria-label="Our companies">
   <article>

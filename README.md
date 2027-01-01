@@ -17,13 +17,14 @@ node source/build.mjs
 
 | To change | Open |
 | --- | --- |
+| The order of the front page, and its words | `source/pages/home.mjs` |
 | Pictures and place names of the opening | `source/content/film.mjs` |
 | The words of the film "From our ship to our skyline" | `source/content/chain.mjs` |
 | History on Our Story | `source/content/history.mjs` |
 | Vision and purpose | `source/content/purpose.mjs` |
 | Chairman, directors and boards | `source/content/leadership.mjs` |
 | Companies, grouped by industry | `source/content/companies.mjs` |
-| The pages of the industries, from ship recycling to industrial gases | `source/content/industries.mjs` |
+| The pages of the eight industries, from ship recycling to fisheries and agro | `source/content/industries.mjs` |
 | The buildings of the real estate pages | `source/content/buildings.mjs` |
 | The four company pages | `source/content/profiles.mjs` |
 | Products and bar sizes | `source/content/products.mjs` |
@@ -41,9 +42,15 @@ Do not edit the `index.html` files by hand: the next build overwrites them.
 Save each picture in `assets/img/` as `name-width.webp`, for example
 `office-1600.webp` and `office-800.webp`, and add one line for it to
 `source/content/images.json`. In that line, `credit` names the owner of a photograph and
-what it shows, and `example` marks a picture that stands for something and does not show
-our own. The foot of every page with such a picture then says so.
+what it shows, and the foot of every page with such a picture then says so.
 [PICTURES.md](PICTURES.md) says where every picture comes from.
+
+### The order of the front page
+
+Introduction, our story with the vision, the purpose and the next generation, the chairman
+and directors, the film from our ship to our skyline, the industries, the products, the
+community, the news and the contact. Each section in `source/pages/home.mjs` names the tab
+it belongs to (`data-tab`). The line above the tabs follows the part that is being read.
 
 ## Putting it online
 
@@ -82,12 +89,15 @@ Google, set `searchEngines` to `true` in `source/content/site.mjs` and build onc
 * `assets/js/film.js` gives the photographs of the opening depth and movement.
 * `assets/js/chain.js` plays the film "From our ship to our skyline": torches cut the Atban
   into parts, a crane lifts a block off her, a DAB truck carries the plates to H.M. Steel, the
-  steel becomes Golden Ispat bar, and the bar becomes Mostafa Hakim Valley. The photographs
-  are laid over a model of about 4,000 plates. It runs by itself, can be paused, follows
-  scrolling, and each of its six steps can be opened by its name.
+  steel becomes Golden Ispat bar, and the bar becomes the apartment buildings at Bagan Bari.
+  The photographs are laid over a model of about 4,000 plates. There are two ways to follow
+  it: press "Watch the film", or scroll slowly. It can be paused, and each of its six steps
+  can be opened by its name.
 * `assets/js/bar.js` rolls the glowing steel bar on Our Story: the years stand in the steel and
   cool down one after the other while the page is scrolled. Without it a line leads through
   the years.
+* `assets/js/site.js` opens the menu and the panels above the tabs, searches the lists, and
+  moves the line above the tabs.
 * The other small movements need no script.
 
 They are drawn live on the visitor's own phone or computer, without any outside library.
