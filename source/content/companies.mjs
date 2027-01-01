@@ -10,11 +10,15 @@
  * page    true if the company has its own page (its text is in profiles.mjs)
  * photo   a picture from images.json: name, description, and true for a cut-out
  *
- * was     (industries) the name its section had in earlier links, so that they still work
+ * was     (industries) the names its section had in earlier links, so that they still work
+ * note    (industries) a line below the picture
+ * also    (industries without companies) more words that the search finds
+ *
+ * An industry without companies and without a page of its own is shown in short.
  *
  * Each industry has a picture of its own. Pictures whose name begins with "cut-" are cut out
  * of a photograph, those with "view-" are 3D views: both have no background. The pages of
- * the industries are in industries.mjs.
+ * the industries are in industries.mjs. The first five form the chain from the ship to the home.
  */
 const concerns = { url: 'https://mostafahakim.com/concern/', label: 'Listing on mostafahakim.com' };
 const hmSister = { url: 'https://hmsteel.com.bd/sister-concern/', label: 'Listing on hmsteel.com.bd' };
@@ -59,7 +63,7 @@ export const sectors = [
         id: 'hm-ship-breaking',
         name: 'H.M. Ship Breaking Industry Limited',
         also: ['H. M Ship Breaking Industries Ltd.', 'HM Ship Breaking'],
-        text: 'Ship recycling. The Atban, a tanker 340 metres long, was taken apart here.',
+        text: 'Ship recycling. Two tankers of 340 metres, the Atban and the EM Vitality, were taken apart here.',
         place: null,
         site: null,
         listed: hmSister,
@@ -68,47 +72,11 @@ export const sectors = [
     ],
   },
   {
-    id: 'gas-logistics',
-    was: 'gases-energy',
-    photo: ['golden-oxygen', 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive'],
-    name: 'Gas and logistics',
-    text: 'Industrial oxygen, a gas filling station, and distribution and logistics by road.',
+    id: 'logistics',
+    photo: ['dab-trucks', 'A row of yellow DAB trucks under the roof of the filling station, below a blue sky with white clouds'],
+    name: 'Logistics and distribution',
+    text: 'DAB is our own carrier. Its fleet of more than 200 trucks brings our steel and our materials where they are needed.',
     companies: [
-      {
-        id: 'golden-oxygen',
-        name: 'Golden Oxygen Limited',
-        also: ['Golden Oxygen Ltd.', 'Golden Oxyzen'],
-        text: 'Oxygen for hospitals and for cutting metal.',
-        place: 'Sitakunda',
-        site: null,
-        listed: concerns,
-        page: false,
-        photo: ['golden-oxygen', 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive'],
-      },
-      {
-        id: 'hm-oxygen',
-        name: 'H.M. Oxygen Limited',
-        also: ['HM Oxygen Limited'],
-        text: 'An oxygen plant that opened in May 2022 to supply hospitals and the group’s own factories.',
-        place: 'Juldha, Karnaphuli',
-        site: null,
-        listed: {
-          url: 'https://www.tbsnews.net/economy/industry/mostafa-hakim-group-produce-12000-cubic-metres-oxygen-daily-425550',
-          label: 'Opening report, The Business Standard',
-        },
-        page: false,
-      },
-      {
-        id: 'dab-filling-station',
-        name: 'DAB Filling Station',
-        also: ['DAB', 'DAB gas filling station', 'petrol pump', 'fuel'],
-        text: 'A gas filling station on the highway between Dhaka and Chattogram, and a dealer of Jamuna Oil Company Ltd.',
-        place: 'Kumira, Sitakunda',
-        site: null,
-        listed: null,
-        page: false,
-        photo: ['dab-station', 'The DAB filling station: a wide white roof on tall columns over rows of fuel pumps'],
-      },
       {
         id: 'dab-logistics',
         name: 'DAB Logistics and Distribution',
@@ -119,26 +87,6 @@ export const sectors = [
         listed: null,
         page: false,
         photo: ['cut-truck', 'A yellow tipper truck with the name DAB on its front and door', true],
-      },
-      {
-        id: 'golden-lpg',
-        name: 'Golden LPG Limited',
-        also: ['Golden LPG Ltd.'],
-        text: 'Liquefied petroleum gas.',
-        place: null,
-        site: null,
-        listed: concerns,
-        page: false,
-      },
-      {
-        id: 'golden-petro-chemical',
-        name: 'Golden Petro Chemical Limited',
-        also: ['Golden Petrochemical Limited'],
-        text: null,
-        place: null,
-        site: null,
-        listed: hmGroup,
-        page: false,
       },
     ],
   },
@@ -254,6 +202,70 @@ export const sectors = [
     ],
   },
   {
+    id: 'industrial-gases',
+    was: ['gas-logistics', 'gases-energy'],
+    photo: ['golden-oxygen', 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive'],
+    name: 'Industrial gases',
+    text: 'Oxygen for hospitals and for industry, and a gas filling station at Kumira.',
+    companies: [
+      {
+        id: 'golden-oxygen',
+        name: 'Golden Oxygen Limited',
+        also: ['Golden Oxygen Ltd.', 'Golden Oxyzen'],
+        text: 'Oxygen for hospitals and for cutting metal.',
+        place: 'Sitakunda',
+        site: null,
+        listed: concerns,
+        page: false,
+        photo: ['golden-oxygen', 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive'],
+      },
+      {
+        id: 'hm-oxygen',
+        name: 'H.M. Oxygen Limited',
+        also: ['HM Oxygen Limited'],
+        text: 'An oxygen plant that opened in May 2022 to supply hospitals and the group’s own factories.',
+        place: 'Juldha, Karnaphuli',
+        site: null,
+        listed: {
+          url: 'https://www.tbsnews.net/economy/industry/mostafa-hakim-group-produce-12000-cubic-metres-oxygen-daily-425550',
+          label: 'Opening report, The Business Standard',
+        },
+        page: false,
+      },
+      {
+        id: 'dab-filling-station',
+        name: 'DAB Filling Station',
+        also: ['DAB', 'DAB gas filling station', 'petrol pump', 'fuel'],
+        text: 'A gas filling station on the highway between Dhaka and Chattogram, and a dealer of Jamuna Oil Company Ltd.',
+        place: 'Kumira, Sitakunda',
+        site: null,
+        listed: null,
+        page: false,
+        photo: ['dab-station', 'The DAB filling station: a wide white roof on tall columns over rows of fuel pumps'],
+      },
+      {
+        id: 'golden-lpg',
+        name: 'Golden LPG Limited',
+        also: ['Golden LPG Ltd.'],
+        text: 'Liquefied petroleum gas.',
+        place: null,
+        site: null,
+        listed: concerns,
+        page: false,
+      },
+      {
+        id: 'golden-petro-chemical',
+        name: 'Golden Petro Chemical Limited',
+        also: ['Golden Petrochemical Limited'],
+        text: null,
+        place: null,
+        site: null,
+        listed: hmGroup,
+        page: false,
+      },
+    ],
+  },
+  {
     id: 'textiles-jute',
     photo: ['yarn', 'Three cones of white yarn', true],
     name: 'Textiles and jute',
@@ -281,6 +293,24 @@ export const sectors = [
         page: false,
       },
     ],
+  },
+  {
+    id: 'fisheries',
+    photo: ['trawler', 'A fishing trawler at sea, with a net on each side and gulls behind it'],
+    note: 'Example picture of a trawler',
+    name: 'Fisheries',
+    text: 'Fishing at sea with trawlers. We sell the catch.',
+    also: ['fish', 'fishing', 'trawler', 'boat'],
+    companies: [],
+  },
+  {
+    id: 'agro',
+    photo: ['cattle', 'Black and white cattle eat from a long trough in an airy shed'],
+    note: 'Example picture of cattle',
+    name: 'Agro',
+    text: 'Cattle, kept mainly for our own family.',
+    also: ['agriculture', 'cattle', 'cows', 'livestock'],
+    companies: [],
   },
 ];
 

@@ -46,8 +46,6 @@ export const steelProducts = [
 ];
 
 export const moreProducts = [
-  { name: 'Liquefied petroleum gas', text: null, makers: ['golden-lpg'] },
   { name: 'Yarn, polyester and towels', text: null, makers: ['eagle-star-textile'], photo: ['yarn', 'Three cones of white yarn'] },
   { name: 'Spun jute', text: null, makers: ['mutual-jute-spinners'] },
-  { name: 'Apartments', text: null, makers: ['mostafa-hakim-housing'] },
 ];

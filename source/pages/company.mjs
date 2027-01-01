@@ -2,9 +2,8 @@ import { html, opening, out } from '../layout.mjs';
 import { company } from '../content/companies.mjs';
 import { profiles } from '../content/profiles.mjs';
 import { shortName } from './home.mjs';
-import { industryPath, waySteps } from './industry.mjs';
+import { industryPath } from './industry.mjs';
 
-const path = (c) => industryPath(c.sector.id);
 const plainLink = ({ url, label }) => html`<a class="link" href="${url}">${label}</a>`;
 
 export const companyPage = (id) => (tools) => {
@@ -16,7 +15,7 @@ export const companyPage = (id) => (tools) => {
     description: `${c.name}: ${p.lead}`,
     body: html`
 ${opening({
-  crumbs: [['Industries', to('industries/')], !path(c).endsWith(`/${id}/`) && [c.sector.name, to(path(c))]].filter(Boolean),
+  crumbs: [['Industries', to('industries/')], [c.sector.name, to(industryPath(c.sector.id))]],
   title: p.title,
   text: p.lead,
   extra: p.website && html`<p>${out(p.website.url, p.website.label, 'button')}</p>`,
@@ -63,23 +62,6 @@ ${p.products && html`
   </ul>
 </section>`}
 
-${p.projects && html`
-<section class="band wrap">
-  <h2 data-roll>Projects</h2>
-  <ul class="projects">
-    ${p.projects.map((x) => html`
-    <li>
-      ${pic(x.photo, '', { sizes: '200px' })}
-      <div>
-        <h3>${x.name}</h3>
-        <p class="meta">${x.place}</p>
-        <p>${x.text} ${x.status}.</p>
-      </div>
-    </li>`)}
-  </ul>
-  <p>${out('https://mostafahakim.com/ongoing-projects/', 'Projects and floor areas on mostafahakim.com')}</p>
-</section>`}
-
 ${p.quality && html`
 <section class="band sheet">
   <div class="wrap pair">
@@ -97,15 +79,6 @@ ${p.quality && html`
   <h2>Links</h2>
   <ul class="link-list">${p.links.map((x) => html`<li>${out(x.url, x.label)}</li>`)}</ul>
 </section>
-
-${c.sector.id === 'real-estate' && html`
-<section class="band sheet" aria-labelledby="way-title">
-  <div class="wrap way-head">
-    <h2 id="way-title">From our ship to our skyline</h2>
-    <p class="large">The last step of the way: steel, cement and bricks become homes.</p>
-  </div>
-  <div class="wrap">${waySteps(tools, 'real-estate')}</div>
-</section>`}
 
 <section class="band navy">
   <div class="wrap">

@@ -3,6 +3,7 @@ import { chain } from '../content/chain.mjs';
 import { film } from '../content/film.mjs';
 import { sectors } from '../content/companies.mjs';
 import { history } from '../content/history.mjs';
+import { industries } from '../content/industries.mjs';
 import { leads } from '../content/leadership.mjs';
 import { news } from '../content/news.mjs';
 import { purpose } from '../content/purpose.mjs';
@@ -11,6 +12,10 @@ import { industryPath } from './industry.mjs';
 export const shortName = (name) => name.replace(/ Limited$/, '').replace(/^Alhaj /, '');
 export const nameLink = (to, c) =>
   html`<li><a href="${to(c.page ? `industries/${c.id}/` : `industries/#${c.id}`)}">${shortName(c.name)}</a></li>`;
+
+/** An industry with a page of its own has a large plate, the others have small ones below. */
+const large = sectors.filter((s) => industries[s.id]);
+const small = sectors.filter((s) => !industries[s.id]);
 
 const filmFile = (scene, cut, width) => `assets/img/film/${scene.id}-${cut}-${width}.webp`;
 
@@ -94,11 +99,11 @@ export const home = (tools) => {
 <section class="plates" aria-labelledby="industries-title">
   <div class="wrap plates-head">
     <h2 id="industries-title" data-roll>Our industries</h2>
-    <p class="large">Six fields of work, from the ship to the finished home. Each one leads to its companies.</p>
+    <p class="large">Nine fields of work. Five of them join into one chain, from the ship to the finished home.</p>
   </div>
   <div class="plates-stack">
-    ${sectors.map((sector, i) => {
-      const [photo, alt, cutout] = sector.photo;
+    ${large.map((sector, i) => {
+      const [photo, alt] = sector.photo;
       return html`
     <article class="plate ${['navy', 'sheet', 'navy', 'green', 'sheet', 'navy'][i]}">
       <div class="plate-text">
@@ -106,7 +111,18 @@ export const home = (tools) => {
         <p>${sector.text}</p>
         <ul class="names">${sector.companies.map((c) => nameLink(to, c))}</ul>
       </div>
-      <div class="plate-photo${cutout && ' cutout'}">${pic(photo, alt, { sizes: '(min-width: 60rem) 60vw, 100vw', cut: 'tall' })}</div>
+      <div class="plate-photo">${pic(photo, alt, { sizes: '(min-width: 60rem) 60vw, 100vw', cut: 'tall' })}</div>
+    </article>`;
+    })}
+  </div>
+  <div class="wrap plates-more">
+    ${small.map((sector) => {
+      const [photo, alt, cutout] = sector.photo;
+      return html`
+    <article>
+      ${plate(photo, alt, { sizes: '(min-width: 60rem) 30vw, 100vw', plate: cutout && 'cutout navy' })}
+      <h3><a href="${to(industryPath(sector.id))}">${sector.name}</a></h3>
+      <p>${sector.text}</p>
     </article>`;
     })}
   </div>
@@ -132,9 +148,10 @@ export const home = (tools) => {
     <article class="good air navy">
       <div class="air-photo">${pic('view-cylinders', '3D view of seven oxygen cylinders from small to large, bright metal with green shoulders', { sizes: '(min-width: 60rem) 34vw, 80vw' })}</div>
       <div>
-        <h3><a href="${to('products/#oxygen')}">Oxygen</a></h3>
-        <p>For hospitals, for industry and for cutting metal, from Golden Oxygen and H.M. Oxygen.</p>
+        <h3><a href="${to('products/#industrial-gases')}">Industrial gases</a></h3>
+        <p>Oxygen for hospitals, for industry and for cutting metal, and our own gas filling station at Kumira.</p>
       </div>
+      ${plate('dab-night', 'The DAB filling station at night, its roof edged with green light and the pumps lit from above', { sizes: '(min-width: 60rem) 34vw, 90vw' })}
     </article>
   </div>
 </section>

@@ -11,16 +11,26 @@ ${opening({
   tone: 'green',
   title: 'Our philanthropic initiatives',
   text: 'The family’s welfare foundation has worked in Chattogram since 1977: in schools, hospitals, places of worship and relief.',
-  extra: html`<ul class="jump"><li><a href="#college">The college</a></li><li><a href="#areas">Areas of work</a></li><li><a href="#relief">In times of need</a></li><li><a href="${to('community/institutions/')}">Find an institution</a></li></ul>`,
+  extra: html`<ul class="jump"><li><a href="#institutions">Institutions</a></li><li><a href="#areas">Areas of work</a></li><li><a href="#relief">In times of need</a></li><li><a href="${to('community/institutions/')}">Find an institution</a></li></ul>`,
   picture: plate('college', college.alt, { sizes: '100vw', eager: true }),
 })}
 
-<section class="band wrap college" id="college">
-  <h2 data-roll>${college.name}</h2>
-  <div>
-    <p class="large">${college.lead}</p>
-    ${college.text.map((t) => html`<p>${t}</p>`)}
-    <p class="buttons">${out(college.site.url, college.site.label, 'button')}</p>
+<section class="band wrap" id="institutions">
+  <h2 data-roll>Institutions</h2>
+  <article class="college" id="college">
+    <h3>${college.name}</h3>
+    <div>
+      <p class="large">${college.lead}</p>
+      ${college.text.map((t) => html`<p>${t}</p>`)}
+      <p class="buttons">${out(college.site.url, college.site.label, 'button')}</p>
+    </div>
+  </article>
+  <div class="college more-institutions">
+    <h3>Schools, hospitals and places of worship</h3>
+    <div>
+      <p>The foundation and the trust also support many other institutions, in Chattogram and beyond. The list shows each one with its place.</p>
+      <p class="buttons"><a class="button" href="${to('community/institutions/')}">Find an institution</a></p>
+    </div>
   </div>
 </section>
 

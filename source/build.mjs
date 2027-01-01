@@ -32,8 +32,12 @@ for (const [path, page] of pages) {
 }
 
 // old addresses lead to the new pages, and keep the part after the #
-for (const [from, target] of Object.entries(moved)) {
-  const link = '../'.repeat(from.split('/').filter(Boolean).length) + target;
+for (const [from, to] of Object.entries(moved)) {
+  const { page: target, ...parts } = typeof to === 'string' ? { page: to } : to;
+  const up = '../'.repeat(from.split('/').filter(Boolean).length);
+  const link = up + target;
+  const jump = JSON.stringify(link) + (target.includes('#') ? '' : ' + location.hash');
+  const other = JSON.stringify(Object.fromEntries(Object.entries(parts).map(([part, page]) => [part, up + page])));
   files.set(
     `${from}index.html`,
     `<!doctype html>
@@ -43,7 +47,7 @@ for (const [from, target] of Object.entries(moved)) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This page has moved | ${site.name}</title>
 <meta name="robots" content="noindex">
-<script>location.replace(${JSON.stringify(link)}${target.includes('#') ? '' : ' + location.hash'})</script>
+<script>location.replace(${Object.keys(parts).length ? `${other}[location.hash] ?? ${jump}` : jump})</script>
 <meta http-equiv="refresh" content="0; url=${link}">
 </head>
 <body><p>This page has moved. <a href="${link}">Go to the new page</a></p></body>

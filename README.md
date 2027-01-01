@@ -23,7 +23,8 @@ node source/build.mjs
 | Vision and purpose | `source/content/purpose.mjs` |
 | Chairman, directors and boards | `source/content/leadership.mjs` |
 | Companies, grouped by industry | `source/content/companies.mjs` |
-| The pages of ship recycling, gas and logistics, steel, and construction materials | `source/content/industries.mjs` |
+| The pages of the industries, from ship recycling to industrial gases | `source/content/industries.mjs` |
+| The buildings of the real estate pages | `source/content/buildings.mjs` |
 | The four company pages | `source/content/profiles.mjs` |
 | Products and bar sizes | `source/content/products.mjs` |
 | The foundation, its areas of work and relief work | `source/content/impact.mjs` |
@@ -39,8 +40,10 @@ Do not edit the `index.html` files by hand: the next build overwrites them.
 
 Save each picture in `assets/img/` as `name-width.webp`, for example
 `office-1600.webp` and `office-800.webp`, and add one line for it to
-`source/content/images.json`. [PICTURES.md](PICTURES.md) says where every picture
-comes from.
+`source/content/images.json`. In that line, `credit` names the owner of a photograph and
+what it shows, and `example` marks a picture that stands for something and does not show
+our own. The foot of every page with such a picture then says so.
+[PICTURES.md](PICTURES.md) says where every picture comes from.
 
 ## Putting it online
 

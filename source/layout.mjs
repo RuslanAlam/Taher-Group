@@ -77,16 +77,18 @@ export function toolsFor(path) {
 
   /**
    * Photographs side by side on a laptop, all of the same height; `wide` is the share of the screen they take
-   * together. On a phone they stand one under the other, or in pairs. With `from` they are numbered steps.
+   * together. On a phone they stand one under the other, or in pairs, where the last of an odd number stands
+   * alone. With `from` they are numbered steps.
    */
   const row = (pictures, { wide = 92, pairs = false, from = 0 } = {}) => {
     const shares = pictures.map(([name]) => images[name].w / images[name].h);
     const all = shares.reduce((sum, share) => sum + share);
     const items = pictures.map(([name, alt, caption], i) => {
-      const pair = pairs ? shares[i] / (shares[i] + shares[i ^ 1]) : 1;
+      const beside = pairs && shares[i ^ 1];
+      const pair = beside ? shares[i] / (shares[i] + beside) : 1;
       const sizes = `(min-width: 60rem) ${Math.ceil((shares[i] / all) * wide)}vw, ${Math.ceil(pair * 92)}vw`;
       return html`
-      <li style="--share:${shares[i].toFixed(3)}${pairs && `;--pair:${pair.toFixed(3)}`}">${figure(name, alt, from ? html`<b>${from + i}</b> ${caption}` : caption, { sizes })}</li>`;
+      <li style="--share:${shares[i].toFixed(3)}${beside && `;--pair:${pair.toFixed(3)}`}">${figure(name, alt, from ? html`<b>${from + i}</b> ${caption}` : caption, { sizes })}</li>`;
     });
     const kind = html`class="photo-row${pairs && ' pairs'}"`;
     return from ? html`<ol ${kind}${from > 1 && html` start="${from}"`}>${items}</ol>` : html`<ul ${kind}>${items}</ul>`;
@@ -113,15 +115,23 @@ const graphics = readFileSync(new URL('./graphics.js', import.meta.url), 'utf8')
   .trim();
 new Function(graphics); // stops the build if it does not work on one line
 
+const list = (words) => [...words].join(', ').replace(/, ([^,]*)$/, ' and $1');
+const shown = (text) => Object.values(images).filter((i) => text.includes(`/img/${i.name}-`));
+
+/** Pictures that stand for something and do not show our own. */
+const examples = (text) => {
+  const names = shown(text).flatMap((i) => i.example ?? []);
+  return names.length > 0 && html`<p>The ${names.length > 1 ? 'pictures' : 'picture'} of ${list(names)} ${names.length > 1 ? 'are examples' : 'is an example'}.</p>`;
+};
+
 /** Whose photographs a page shows, where they are not the companies' own. */
 const credits = (text) => {
   const by = new Map();
-  for (const { name, credit } of Object.values(images)) {
-    if (!credit || !text.includes(`/img/${name}-`)) continue;
+  for (const { credit } of shown(text)) {
+    if (!credit) continue;
     const [owner, subject] = credit;
     by.set(owner, (by.get(owner) ?? new Set()).add(subject));
   }
-  const list = (set) => [...set].join(', ').replace(/, ([^,]*)$/, ' and $1');
   return [...by].map(([owner, subjects]) => html`<p>Photographs of ${list(subjects)}: ${owner}, edited for this website.</p>`);
 };
 
@@ -229,7 +239,7 @@ ${html`<footer class="foot navy" id="all-pages">
   </div>
   <div class="wrap foot-end">
     ${/\/view-/.test(body.text) && html`<p>Pictures marked “3D view” were drawn for this website.</p>`}
-    ${credits(body.text + trays.text)}
+    ${examples(body.text)}${credits(body.text + trays.text)}
     <p>© ${site.year} Taher Group</p>
   </div>
 </footer>`}

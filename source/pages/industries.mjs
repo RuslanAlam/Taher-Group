@@ -26,16 +26,26 @@ const entry = ({ to, pic }, sector) => (c) => {
       </article>`;
 };
 
+/** An industry without companies of its own: its words on one side, its photograph on the other. */
+const field = ({ figure }, { id, name, text, photo, note, also = [] }) => html`
+    <div class="wrap" data-search="${[name, text, ...also].join(' ')}" data-sector="${id}">
+      <header>
+        <h2>${name}</h2>
+        <p class="large">${text}</p>
+      </header>
+      ${figure(photo[0], photo[1], note, { sizes: '(min-width: 60rem) 50vw, 100vw', plate: 'sector-photo' })}
+    </div>`;
+
 export const industries = (tools) => {
   const { to, plate } = tools;
   return {
     title: 'Industries',
     description:
-      'The family’s companies in ship recycling, gas and logistics, steel, construction materials, real estate, textiles and jute, with their places of work and official links.',
+      'The family’s fields of work: ship recycling, logistics, steel, construction materials, real estate, industrial gases, textiles and jute, fisheries and agro, with the companies and their official links.',
     body: html`
 ${opening({
   title: 'Industries',
-  text: 'Six fields of work. Five of them join into one chain, from a ship on the beach to a finished home.',
+  text: 'Nine fields of work. Five of them join into one chain, from a ship on the beach to a finished home.',
   extra: html`<ul class="jump">${sectors.map((s) => html`<li><a href="${to(industryPath(s.id))}">${s.name}</a></li>`)}</ul>`,
 })}
 <section class="navy way-band" aria-labelledby="way-title">
@@ -47,7 +57,7 @@ ${opening({
   <div class="wrap">${waySteps(tools)}</div>
 </section>
 <div class="wrap firms-head" id="find">
-  <h2>All companies</h2>
+  <h2>Industries and companies</h2>
 </div>
 <form class="wrap finder" data-directory="companies" role="search">
   <label class="finder-text">Find a company
@@ -61,8 +71,12 @@ ${opening({
 <div class="sectors" id="companies">
   ${sectors.map((sector, i) => {
     const [photo, alt, cutout] = sector.photo;
+    const tone = ['', 'sheet'][i % 2];
+    if (!sector.companies.length) return html`
+  <section class="sector ${tone}" id="${sector.id}" data-group>${field(tools, sector)}
+  </section>`;
     return html`
-  <section class="sector ${['', 'sheet'][i % 2]}" id="${sector.id}" data-group>${sector.was && html`<span id="${sector.was}"></span>`}
+  <section class="sector ${tone}" id="${sector.id}" data-group>${sector.was?.map((id) => html`<span id="${id}"></span>`)}
     <div class="wrap">
       <header>
         <h2>${sector.name}</h2>

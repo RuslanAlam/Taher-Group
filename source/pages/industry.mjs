@@ -1,10 +1,10 @@
 import { html, opening, out } from '../layout.mjs';
 import { sectors } from '../content/companies.mjs';
 import { industries, way } from '../content/industries.mjs';
+import { buildingRows } from './buildings.mjs';
 
-/** Where an industry is shown: its own page, its company's page, or its place in the directory. */
-export const industryPath = (id) =>
-  industries[id] ? `industries/${id}/` : id === 'real-estate' ? 'industries/mostafa-hakim-housing/' : `industries/#${id}`;
+/** Where an industry is shown: on its own page, or in its place on the page of all industries. */
+export const industryPath = (id) => (industries[id] ? `industries/${id}/` : `industries/#${id}`);
 
 /** From the ship to the home, in five steps. Each step leads to its industry. */
 export const waySteps = ({ to, pic }, current) => html`
@@ -22,10 +22,7 @@ export const waySteps = ({ to, pic }, current) => html`
   })}
 </ol>`;
 
-const link = (to, x) =>
-  Array.isArray(x)
-    ? html`<li><a class="link" href="${x[1].startsWith('#') ? to(x[1]) : to(x[1])}">${x[0]}</a></li>`
-    : html`<li>${out(x.url, x.label)}</li>`;
+const link = (to, x) => (Array.isArray(x) ? html`<li><a class="link" href="${to(x[1])}">${x[0]}</a></li>` : html`<li>${out(x.url, x.label)}</li>`);
 
 const facts = (list) =>
   html`<dl class="part-facts">${list.map(([term, value]) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`)}</dl>`;
@@ -54,9 +51,10 @@ const rows = ({ row }, p) => {
 
 const part = (tools, p, flip) => {
   const { to, pic, figure, row } = tools;
-  const [name, alt, caption] = p.view ?? p.photo ?? [];
+  const [name, alt, words, source] = p.view ?? p.photo ?? [];
+  const caption = source ? html`${words} ${out(source.url, source.label)}` : words;
   const sizes = p.wide ? '100vw' : '(min-width: 60rem) 60vw, 100vw';
-  const kind = p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? 'cutout-part' : name ? 'photo-part' : 'text-part';
+  const kind = p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? (p.cutouts.length > 1 ? 'cutouts-part' : 'cutout-part') : name ? 'photo-part' : 'text-part';
   return html`
 <section class="part ${kind}${flip && ' flip'}${p.tone && ` ${p.tone}`}" id="${p.id}" aria-labelledby="${p.id}-title">
   ${name && html`<div class="part-pictures">
@@ -64,7 +62,7 @@ const part = (tools, p, flip) => {
     ${p.second && figure(p.second[0], p.second[1], p.second[2], { sizes })}
     ${p.row && row(p.row, { wide: 56 })}
   </div>`}
-  ${p.cutouts && html`<div class="part-cutout${p.cutouts.length > 1 && ' several'}">${p.cutouts.map(([file, text]) => pic(file, text, { sizes: '(min-width: 60rem) 45vw, 90vw' }))}</div>`}
+  ${p.cutouts && html`<div class="part-cutout">${p.cutouts.map(([file, text]) => pic(file, text, { sizes: '(min-width: 60rem) 45vw, 90vw' }))}</div>`}
   <div class="part-text">
     <h2 id="${p.id}-title">${p.title}</h2>
     <div>
@@ -72,14 +70,14 @@ const part = (tools, p, flip) => {
       ${p.people && html`<ul class="helm">${p.people.map((x) => person(tools, x))}</ul>`}
       ${p.facts && facts(p.facts)}
       ${p.links && html`<ul class="part-links">${p.links.map((x) => link(to, x))}</ul>`}
-      ${p.also && html`<aside class="part-note">
-        <h3>${p.also.title}</h3>
-        <p>${p.also.text}</p>
-        <p>${out(p.also.source.url, p.also.source.label)}</p>
-      </aside>`}
+      ${p.proof && html`<div class="part-proof">
+        <h3>Articles and records</h3>
+        <ul class="part-links">${p.proof.map((x) => link(to, x))}</ul>
+      </div>`}
     </div>
   </div>
   ${p.rows && rows(tools, p)}
+  ${p.buildings && buildingRows(tools)}
 </section>`;
 };
 
@@ -88,6 +86,7 @@ export const industryPage = (id) => (tools) => {
   const page = industries[id];
   const sector = sectors.find((s) => s.id === id);
   const first = page.opening;
+  const ours = sector.companies.length > 1 ? 'Our companies' : 'Our company';
   return {
     title: page.title,
     description: page.description,
@@ -97,7 +96,7 @@ ${opening({
   crumbs: [['Industries', to('industries/')]],
   title: page.title,
   text: page.lead,
-  extra: html`<ul class="jump">${page.parts.map((p) => html`<li><a href="#${p.id}">${p.tab ?? p.title}</a></li>`)}<li><a href="#companies">Our companies</a></li></ul>`,
+  extra: html`<ul class="jump">${page.parts.map((p) => html`<li><a href="#${p.id}">${p.tab ?? p.title}</a></li>`)}<li><a href="#companies">${ours}</a></li></ul>`,
   picture: plate(first.photo, first.alt, { sizes: '100vw', eager: true, cut: 'wide' }),
 })}
 ${page.numbers && html`
@@ -108,7 +107,7 @@ ${page.numbers && html`
 ${page.parts.map((p, i) => part(tools, p, i % 2 === 1))}
 
 <section class="band wrap firms" id="companies" aria-labelledby="firms-title">
-  <h2 id="firms-title">Our companies</h2>
+  <h2 id="firms-title">${ours}</h2>
   <ul>
     ${sector.companies.map((c) => html`
     <li>

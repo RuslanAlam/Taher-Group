@@ -203,14 +203,10 @@ export const profiles = {
       alt: 'Looking up at Mostafa Hakim Valley: blue-grey and cream walls, balconies and a red stairwell against a pale sky',
       caption: 'Mostafa Hakim Valley from the street, Bagan Bari',
     },
-    projects: [
-      { name: 'Mostafa Hakim Valley', place: 'Bagan Bari, North Kattali', text: '90 apartments.', photo: 'project-valley', status: 'Finished' },
-      { name: 'T.M. Tower', place: 'North Ice Factory Road', text: 'Apartments.', photo: 'project-tm-tower', status: 'Handed over' },
-      { name: 'Mostafa Hakim Garden View', place: 'Bagan Bari, North Kattali', text: 'An apartment building.', photo: 'project-garden-view', status: 'Upcoming' },
-      { name: 'Mostafa Hakim City Heights', place: 'P.C. Road, Saraipara', text: 'Two buildings of ten storeys and one of eighteen.', photo: 'project-city-heights', status: 'Upcoming' },
-    ],
+    more: { path: 'industries/real-estate/#buildings', label: 'See our buildings' },
     links: [
       { url: 'https://mostafahakim.com/', label: 'Official website' },
+      { url: 'https://mostafahakim.com/ongoing-projects/', label: 'Projects and floor areas' },
       { url: 'https://www.rehab-bd.org/member-details/1127', label: 'Member page, Real Estate & Housing Association' },
       { url: 'https://www.facebook.com/pages/Alhaj-Mostafa-Hakim-Housing-Real-Estate-Ltd/679856478750202', label: 'Facebook' },
     ],

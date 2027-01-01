@@ -1,9 +1,9 @@
 # Where the pictures come from
 
-Every photograph shows the group's own companies, people and institutions. Most were
-supplied by the family or published on the companies' own websites. They were resized,
-small ones were gently enlarged, and their colours were corrected. Where more was done to
-a picture, the tables below say so.
+The photographs show the group's own ships, companies, people and institutions, apart from
+the two under "Examples". Most were supplied by the family or published on the companies'
+own websites. They were resized, small ones were gently enlarged, and their colours were
+corrected. Where more was done to a picture, the tables below say so.
 
 On a laptop a photograph fills its frame. On a phone it is shown whole.
 
@@ -26,6 +26,27 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 | `cement-bag` | A bag of Mostafa-Hakim cement, cut out of an advertisement |
 | `college` | Al-Haj Mostafa Hakim Degree College, North Kattali |
 
+## From ShipSpotting.com
+
+| Picture | Shows | Published at |
+| --- | --- | --- |
+| `em-vitality` | The tanker EM Vitality from her bow. Sent by the family, enlarged from 600 by 450 pixels | shipspotting.com/photos/3245983 |
+
+This photograph belongs to its photographer. Ask for written permission to use it, or put
+in a photograph that the family took itself. Until then the caption links to the place where
+it was published, and the foot of the page names it.
+
+## Examples
+
+| Picture | Shows |
+| --- | --- |
+| `trawler` | A fishing trawler at sea. Sent by the family; the photographer is not known |
+| `cattle` | Cattle at a feeding trough. Sent by the family; the photographer is not known |
+
+The captions and the foot of each page call these two pictures examples. When they are
+replaced by photographs of the family's own trawler and cattle, take `example` out of their
+lines in `source/content/images.json` and the captions out of `source/content/companies.mjs`.
+
 ## From Google Street View
 
 | Picture | Shows |
@@ -34,8 +55,9 @@ On a laptop a photograph fills its frame. On a phone it is shown whole.
 | `ispat-factory` | The whole Golden Ispat factory from the side. Wires, poles, flags, bicycles, a guard, a dog and litter were taken out, and the name board was lettered again after the painted one |
 | `golden-oxygen` | Golden Oxygen, Sitakunda. Two trees, a mast, poles and wires that hid the name were taken out. The wall, the roof and the bridge behind them were continued, and the names on the board (Unit 1, 2), the bridge and the truck were lettered again after the painted ones |
 | `golden-iron-works` | Golden Iron Works, Sitakunda. An edited view, and its caption says so: the stalls in front were taken out, and the wall, the brick building and the sheds were cleared and renewed after an example from the family |
-| `valley`, `project-valley` | Mostafa Hakim Valley, seen from the railway line. Poles, wires and litter were taken out |
+| `valley` | Mostafa Hakim Valley, seen from the railway line. Poles, wires and litter were taken out |
 | `valley-street` | Mostafa Hakim Valley, seen from the street. Wires and an aerial dish were taken out |
+| `home-white` | A white apartment building in Chattogram: the building of `cut-home`, with a plain sky put behind it |
 
 Some also have a `…-wide` or `…-tall` cut for laptops. The site names Google Street View at the
 foot of each page that shows one of these pictures, until photographs taken by the family take
@@ -54,7 +76,7 @@ their place.
 | `chairman`, `managing-director` | M. A. Taher, Mohammad Manjur Alam | goldenispat.com/message |
 | `director-…` | The directors | goldenispat.com/about-us/board-of-directors |
 | `foundation-…` | Ramadan food distribution | mostafahakim.com/gallery |
-| `project-…` | Housing projects, drawn by their architects | mostafahakim.com, project pages |
+| `project-…` | T.M. Tower, Mostafa Hakim Garden View and Mostafa Hakim City Heights, drawn by their architects. The pictures on the website are small; they were enlarged | mostafahakim.com, project pages |
 | `yarn` | Yarn, cut out of its background | mostafahakim.com, front page |
 | `bricks` | Mostafa-Hakim bricks | mostafahakim.com/concern |
 | `logo-hm-steel`, `logo-golden-ispat`, `logo-mostafa-hakim` | Company logos | each company's website |
@@ -66,7 +88,7 @@ These pictures have no background. Nothing in them is drawn.
 | Picture | Shows | Photograph |
 | --- | --- | --- |
 | `cut-atban` | The Atban | as `atban` |
-| `cut-truck` | A truck of DAB | NeonVids, sent by the family |
+| `cut-truck`, `cut-trailer` | A tipper and a long trailer of DAB | NeonVids, sent by the family |
 | `cut-golden-ispat` | The front of Golden Ispat, Kumira | Google Street View, sent by the family. Wires, poles and stickers were taken out, the gate was straightened and its lettering cleaned |
 | `cut-cement-bricks` | A bag of Mostafa-Hakim cement and bricks | as `cement-bag` and `bricks` |
 | `cut-home` | An apartment building at the Bagan Bari residential area | Google Street View, sent by the family. Power lines, washing, a banner and notices were taken out |

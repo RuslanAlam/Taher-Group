@@ -2,7 +2,7 @@
 export const site = {
   name: 'Taher Group',
   description:
-    'Taher Group is a family enterprise from Chattogram, Bangladesh, with roots in 1960: steel, ship recycling, cement and bricks, industrial gas and logistics, real estate, textiles and jute.',
+    'Taher Group is a family enterprise from Chattogram, Bangladesh, with roots in 1960: ship recycling, logistics, steel, cement and bricks, real estate, industrial gases, textiles and jute, fisheries and agro.',
 
   /**
    * Set this to true once the family has approved the site. Until then every
@@ -46,12 +46,15 @@ export const tabs = [
     title: 'Industries',
     parts: [
       { name: 'From our ship to our skyline', path: '#chain', text: 'Watch how our companies work together', photo: 'chain-truck', menu: false, lead: true },
-      { name: 'Ship recycling', path: 'industries/ship-recycling/', text: 'Taher & Company, H.M. Shipping Lines, H.M. Ship Breaking', photo: 'cut-atban' },
-      { name: 'Gas and logistics', path: 'industries/gas-logistics/', text: 'Golden Oxygen, H.M. Oxygen, DAB', photo: 'cut-truck' },
+      { name: 'Ship recycling', path: 'industries/ship-recycling/', text: 'The Atban, the EM Vitality and our yards', photo: 'cut-atban' },
+      { name: 'Logistics and distribution', path: 'industries/logistics/', text: 'DAB, more than 200 trucks', photo: 'cut-truck' },
       { name: 'Steel', path: 'industries/steel/', text: 'H.M. Steel, Golden Ispat, Golden Iron Works', photo: 'cut-golden-ispat' },
       { name: 'Construction materials', path: 'industries/construction-materials/', text: 'Mostafa-Hakim Cement, Golden Bricks', photo: 'cut-cement-bricks' },
-      { name: 'Real estate', path: 'industries/mostafa-hakim-housing/', text: 'Mostafa-Hakim Housing', photo: 'cut-home' },
+      { name: 'Real estate', path: 'industries/real-estate/', text: 'Our buildings, by Mostafa-Hakim Housing', photo: 'cut-home' },
+      { name: 'Industrial gases', path: 'industries/industrial-gases/', text: 'Oxygen and the DAB filling station', photo: 'dab-station' },
       { name: 'Textiles and jute', path: 'industries/#textiles-jute', text: 'Eagle Star Textile, Mutual Jute Spinners', photo: 'yarn' },
+      { name: 'Fisheries', path: 'industries/#fisheries', text: 'Fishing at sea', photo: 'trawler' },
+      { name: 'Agro', path: 'industries/#agro', text: 'Cattle, mainly for the family', photo: 'cattle' },
       { name: 'All companies', path: 'industries/#find', text: 'Find a company by its name', photo: 'mill-aerial' },
     ],
   },
@@ -63,8 +66,9 @@ export const tabs = [
       { name: 'Reinforcing bar', path: 'products/#bar', text: 'Eleven sizes, 8 to 32 millimetres', photo: 'golden-ispat-bars' },
       { name: 'Billets and other steel', path: 'products/#steel', text: 'From H.M. Steel and Golden Ispat', photo: 'billets' },
       { name: 'Cement and bricks', path: 'products/#cement-bricks', text: 'Taj Mahal cement, three-hole bricks', photo: 'cut-cement-bricks' },
-      { name: 'Oxygen', path: 'products/#oxygen', text: 'For hospitals, industry and cutting metal', photo: 'view-cylinders' },
-      { name: 'More products', path: 'products/#more', text: 'Gas, yarn, jute and others', photo: 'yarn' },
+      { name: 'Industrial gases', path: 'products/#industrial-gases', text: 'Oxygen and the gas filling station', photo: 'view-cylinders' },
+      { name: 'More products', path: 'products/#more', text: 'Yarn, polyester, towels and jute', photo: 'yarn' },
+      { name: 'Real estate', path: 'products/#real-estate', text: 'The buildings of Mostafa-Hakim Housing', photo: 'valley' },
     ],
   },
   {
@@ -72,10 +76,9 @@ export const tabs = [
     label: 'Community',
     title: 'Community',
     parts: [
-      { name: 'Mostafa Hakim Degree College', path: 'community/#college', text: 'Our college in North Kattali', photo: 'college' },
+      { name: 'Institutions', path: 'community/#institutions', text: 'Mostafa Hakim Degree College, schools, hospitals', photo: 'college' },
       { name: 'Areas of work', path: 'community/#areas', text: 'Education, health, relief and more', photo: 'foundation-meeting' },
       { name: 'In times of need', path: 'community/#relief', text: 'Oxygen, food and help after floods', photo: 'foundation-ramadan' },
-      { name: 'Institutions and projects', path: 'community/institutions/', text: 'Find a school, hospital or mosque', photo: 'college' },
       { name: 'Sustainability', path: 'sustainability/', text: 'Our authorised yards and recycled steel', photo: 'yard-drill', menu: false },
     ],
   },
@@ -136,8 +139,12 @@ export const officialSites = [
   },
 ];
 
-/** Old addresses of the site, and where they lead now. */
+/**
+ * Old addresses of the site, and where they lead now. Where the parts of an old page went to
+ * different pages, `page` is the new page and the names of the parts stand below it.
+ */
 export const moved = {
+  'industries/gas-logistics/': { page: 'industries/industrial-gases/', '#logistics': 'industries/logistics/' },
   'legacy/': 'story/',
   'leadership/': 'story/#leadership',
   'businesses/': 'industries/',

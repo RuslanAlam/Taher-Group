@@ -1,6 +1,7 @@
 import { html, opening, out } from '../layout.mjs';
 import { company } from '../content/companies.mjs';
 import { barSizes, barUrl, moreProducts, steelProducts } from '../content/products.mjs';
+import { buildingStrip } from './buildings.mjs';
 import { nameLink } from './home.mjs';
 
 /** Weight of one metre of round steel, from its size in millimetres, at 7,850 kg per cubic metre. */
@@ -10,15 +11,17 @@ const number = (value, digits = 0) =>
 /** The size that is chosen when the page opens. */
 const first = 20;
 
-export const products = ({ to, pic, plate, figure }) => ({
+export const products = (tools) => {
+  const { to, pic, plate, figure } = tools;
+  return {
   title: 'Products',
   description:
-    'What the family’s companies make: reinforcing bar from H.M. Steel and Golden Ispat, billets, cement, bricks, oxygen, gas, yarn and more.',
+    'What the family’s companies make: reinforcing bar from H.M. Steel and Golden Ispat, billets, cement, bricks, industrial gases, yarn and jute, and the buildings of Mostafa-Hakim Housing.',
   body: html`
 ${opening({
   title: 'Products',
   text: 'Steel that holds buildings up, and the cement and bricks that go round it.',
-  extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#steel">Billets and other steel</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#oxygen">Oxygen</a></li><li><a href="#more">More products</a></li></ul>`,
+  extra: html`<ul class="jump"><li><a href="#bar">Reinforcing bar</a></li><li><a href="#steel">Other steel</a></li><li><a href="#cement-bricks">Cement and bricks</a></li><li><a href="#industrial-gases">Industrial gases</a></li><li><a href="#more">More products</a></li><li><a href="#real-estate">Real estate</a></li></ul>`,
   picture: plate('mill-hall', 'Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar', { sizes: '100vw', eager: true }),
 })}
 
@@ -93,14 +96,28 @@ ${opening({
   </div>
 </section>
 
-<section class="air-band navy" id="oxygen">
-  <div class="air-photo">${pic('view-cylinders', 'Seven oxygen cylinders from small to large, bright metal with green shoulders', { sizes: '(min-width: 60rem) 45vw, 90vw' })}</div>
-  <div class="air-text">
-    <h2 data-roll>Oxygen</h2>
-    <p class="large">In cylinders, for hospitals, for industry and for cutting metal.</p>
-    <ul class="names">${['golden-oxygen', 'hm-oxygen'].map((id) => nameLink(to, company(id)))}</ul>
-    <p><a class="button" href="${to('industries/gas-logistics/')}">Gas and logistics</a></p>
-    <p class="meta">3D view, drawn for this website.</p>
+<section class="band navy" id="industrial-gases"><span id="oxygen"></span>
+  <div class="wrap">
+    <h2 data-roll>Industrial gases</h2>
+    <div class="gases">
+      <article>
+        <div class="gases-picture">${pic('view-cylinders', 'Seven oxygen cylinders from small to large, bright metal with green shoulders', { sizes: '(min-width: 60rem) 32vw, 72vw' })}</div>
+        <div>
+          <h3>Oxygen</h3>
+          <p>In cylinders, for hospitals, for industry and for cutting metal. The picture is a 3D view, drawn for this website.</p>
+          <ul class="names">${['golden-oxygen', 'hm-oxygen'].map((id) => nameLink(to, company(id)))}</ul>
+        </div>
+      </article>
+      <article>
+        <div class="gases-picture">${plate('dab-station', 'The DAB filling station by day: a wide white roof on tall columns over rows of fuel pumps, with yellow trucks behind them', { sizes: '(min-width: 60rem) 54vw, 100vw' })}</div>
+        <div>
+          <h3>Gas filling station</h3>
+          <p>DAB Filling Station at Kumira, on the highway between Dhaka and Chattogram. Liquefied petroleum gas comes from Golden LPG.</p>
+          <ul class="names">${['dab-filling-station', 'golden-lpg'].map((id) => nameLink(to, company(id)))}</ul>
+        </div>
+      </article>
+    </div>
+    <p><a class="button" href="${to('industries/industrial-gases/')}">More about industrial gases</a></p>
   </div>
 </section>
 
@@ -117,5 +134,16 @@ ${opening({
       </div>
     </li>`)}
   </ul>
+</section>
+
+<section class="band sheet" id="real-estate">
+  <div class="wrap">
+    <div class="goods-head">
+      <h2 data-roll>Real estate</h2>
+      <p><a class="button" href="${to('industries/real-estate/')}">See our buildings</a></p>
+    </div>
+    ${buildingStrip(tools)}
+  </div>
 </section>`,
-});
+  };
+};

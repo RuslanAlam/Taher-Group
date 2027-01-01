@@ -8,16 +8,18 @@
  * parts    what follows, from top to bottom:
  *   id, title, text   one or more paragraphs
  *   tab               a shorter name for the list of parts at the top
- *   photo or view     name in images.json, description, and a line below the picture
+ *   photo or view     name in images.json, description, and a line below the picture; if it is the
+ *                     work of somebody else, also where it was published: { url, label }
  *   second, row       one more photograph under it, or several side by side
  *   rows              rows of photographs under the text; with steps: true they are numbered,
  *                     with pairs: true two stand side by side on a phone
+ *   buildings         true: the buildings from buildings.mjs stand under the text
  *   cutouts           pictures cut out of photographs: name and description
  *   tone              navy, green or sheet; without it the part stands on off-white
  *   wide              true if the picture takes the whole width
  *   facts             short facts under the text
  *   links             [label, page of this site] or { url, label } for another website
- *   also              a short note of its own at the end: title, text, source
+ *   proof             articles and records to check the facts with: { url, label }
  */
 import { imoList } from './companies.mjs';
 
@@ -30,7 +32,7 @@ export const industries = {
   'ship-recycling': {
     title: 'Ship recycling',
     lead: 'Ships at the end of their working lives come ashore at Sitakunda. Our yards take them apart, and the steel goes back to work.',
-    description: 'The family’s ship recycling yards at Sitakunda: more than 900 ships recycled, the Atban, how a ship is taken apart block by block, safety and compliance, and the leadership.',
+    description: 'The family’s ship recycling yards at Sitakunda: more than 900 ships recycled, the Atban and the EM Vitality, how a ship is taken apart block by block, safety and compliance, and the leadership.',
     opening: { photo: 'atban', alt: atban },
     numbers: {
       list: [
@@ -43,7 +45,7 @@ export const industries = {
     parts: [
       {
         id: 'atban',
-        title: 'Our ship: the Atban',
+        title: 'The Atban, 2019',
         tab: 'The Atban',
         text: [
           'She was a VLCC, a very large crude carrier: one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year.',
@@ -57,15 +59,49 @@ export const industries = {
           ['Length', '340 metres'],
           ['Width', '56 metres'],
           ['Could carry', 'About 300,000 tonnes'],
+          ['Ship’s number', 'IMO 9102253'],
           ['Sold for', 'Almost 25 million US dollars, 2019'],
           ['Recycled by', 'H.M. Ship Breaking Industry'],
         ],
         links: [['Watch: from ship to skyline', '#chain']],
-        also: {
-          title: 'A second ship: the EM Vitality',
-          text: 'Two years later, in July 2021, another tanker of the same size came to H.M. Ship Breaking Industry. With import duty she cost Tk223 crore, about 26 million US dollars. The yard counted her among the ten largest oil carriers in the world.',
-          source: { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The Business Standard, 15 July 2021' },
-        },
+        proof: [
+          { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The group’s tanker of 2019, in a report on the EM Vitality, The Business Standard, 15 July 2021' },
+          { url: 'https://maritime-executive.com/article/does-first-vlcc-sale-in-18-months-signal-beginning-of-demolition-wave', label: 'The Watban, recycled in Bangladesh in 2019, The Maritime Executive' },
+          { url: 'https://www.aukevisser.nl/supertankers/VLCC-W/id160.htm', label: 'Her names, her shipyard and her recycling at Chattogram in September 2019, Auke Visser’s register of supertankers' },
+        ],
+      },
+      {
+        id: 'em-vitality',
+        title: 'The EM Vitality, 2021',
+        tab: 'The EM Vitality',
+        text: [
+          'Two years after the Atban came her sister ship. The EM Vitality was built in the same year at the same shipyard, and she was just as long.',
+          'In July 2021 more than 500 people were taking her apart at H.M. Ship Breaking Industry. The yard counted her among the ten largest oil carriers in the world. Her steel was meant for our own mills, H.M. Steel and Golden Ispat.',
+          'With import duty she cost Tk223 crore, about 26 million US dollars. The Business Standard called it a record price for the last ten years.',
+        ],
+        photo: [
+          'em-vitality',
+          'The EM Vitality from her bow: a long hull, deep blue above and grey below, rises high out of the brown water',
+          'The EM Vitality.',
+          { url: 'https://www.shipspotting.com/photos/3245983', label: 'Photograph on ShipSpotting.com' },
+        ],
+        tone: 'sheet',
+        facts: [
+          ['Type', 'Very large crude carrier (VLCC)'],
+          ['Former name', 'Hawtah'],
+          ['Built', '1996, Nagasaki, Japan'],
+          ['Length', '340 metres'],
+          ['Could carry', 'About 300,000 tonnes'],
+          ['Ship’s number', 'IMO 9102265'],
+          ['Steel to recover', 'About 48,000 tonnes'],
+          ['Cost with duty', 'Tk223 crore, about 26 million US dollars'],
+          ['Recycled by', 'H.M. Ship Breaking Industry'],
+        ],
+        proof: [
+          { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'Tk223 crore supertanker ends its journey, The Business Standard, 15 July 2021' },
+          { url: 'https://www.prothomalo.com/business/economics/%E0%A7%A8%E0%A7%AB-%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87%E0%A6%B0-%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%8B%E0%A6%A8%E0%A7%8B-%E0%A6%A6%E0%A6%BE%E0%A6%AE-%E0%A7%A8%E0%A7%A8%E0%A7%A9-%E0%A6%95%E0%A7%8B%E0%A6%9F%E0%A6%BF', label: '25 years old, price 223 crore, Prothom Alo (in Bengali)' },
+          { url: 'https://www.aukevisser.nl/supertankers/VLCC-H/id541.htm', label: 'The same ship under her former name, Hawtah, Auke Visser’s register of supertankers' },
+        ],
       },
       {
         id: 'blocks',
@@ -74,7 +110,7 @@ export const industries = {
           'A ship leaves our yards in blocks. Torches cut a block free while the crane holds it. Then the crane lifts it off and sets it down.',
           'On the yard floor the parts are cut smaller, gathered and stored. Our own trucks take them to the steel mills.',
         ],
-        links: [['Our trucks', 'industries/gas-logistics/#logistics'], ['Our steel mills', 'industries/steel/']],
+        links: [['Our trucks', 'industries/logistics/'], ['Our steel mills', 'industries/steel/']],
         tone: 'navy',
         steps: true,
         rows: [
@@ -170,6 +206,47 @@ export const industries = {
     ],
   },
 
+  logistics: {
+    title: 'Logistics and distribution',
+    lead: 'DAB is our own carrier. More than 200 trucks bring our steel and our materials where they are needed.',
+    description: 'DAB Logistics and Distribution, the family’s own carrier: more than 200 trucks, tippers and long trailers that carry steel and building materials by road.',
+    opening: { photo: 'dab-trucks', alt: 'A row of yellow DAB trucks under the roof of the filling station, below a blue sky with white clouds' },
+    parts: [
+      {
+        id: 'trucks',
+        title: 'Tippers and long trailers',
+        tab: 'The trucks',
+        text: ['The trucks carry the name DAB on their fronts and doors. Tippers take loose loads, and long trailers take plates and bar.'],
+        cutouts: [
+          ['cut-truck', 'A yellow tipper truck with the name DAB on its front and door'],
+          ['cut-trailer', 'A yellow DAB truck with a long flat trailer behind it'],
+        ],
+        tone: 'navy',
+      },
+      {
+        id: 'fleet',
+        title: 'The DAB fleet',
+        tab: 'The fleet',
+        text: [
+          'The fleet has more than 200 trucks. Here some of them stand in a row at our own filling station at Kumira, on the highway between Dhaka and Chattogram.',
+        ],
+        photo: ['dab-sign', 'Yellow DAB trucks in a row under the roof with the name DAB Filling Station', 'DAB trucks at the DAB Filling Station, Kumira'],
+        links: [['The filling station', 'industries/industrial-gases/#filling-station']],
+      },
+      {
+        id: 'to-the-mills',
+        title: 'From the yard to the mills',
+        tab: 'From yard to mill',
+        text: [
+          'When a ship has been taken apart, our trucks load her plates at the yard and take them to our steel mills.',
+        ],
+        photo: ['chain-truck', 'A yellow DAB truck loaded with steel plates, in front of the half dismantled ship and a crane', 'A scene from our film, put together from photographs'],
+        tone: 'sheet',
+        links: [['Watch: from ship to skyline', '#chain'], ['How a ship is taken apart', 'industries/ship-recycling/#blocks']],
+      },
+    ],
+  },
+
   steel: {
     title: 'Steel',
     lead: 'Billets and reinforcing bar from our own mills. The family opened its first mill in 1984 and its newest in 2021.',
@@ -206,52 +283,6 @@ export const industries = {
     ],
   },
 
-  'gas-logistics': {
-    title: 'Gas and logistics',
-    lead: 'Oxygen for hospitals, for industry and for cutting steel. A filling station at Kumira, and more than 200 trucks on the road.',
-    description: 'Golden Oxygen and H.M. Oxygen, the DAB filling station at Kumira, and DAB, our logistics and distribution company with more than 200 trucks.',
-    opening: {
-      photo: 'golden-oxygen',
-      alt: 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive',
-    },
-    parts: [
-      {
-        id: 'oxygen',
-        title: 'Oxygen',
-        text: [
-          'Golden Oxygen and H.M. Oxygen make oxygen for hospitals and for industry. The same gas feeds the torches that cut ships and steel.',
-          'H.M. Oxygen opened at Juldha in May 2022.',
-        ],
-        view: ['view-cylinders', 'Seven oxygen cylinders from small to large, bright metal with green shoulders', `Oxygen cylinders. ${drawn}`],
-        tall: true,
-        tone: 'navy',
-        links: [{ url: 'https://www.tbsnews.net/economy/industry/mostafa-hakim-group-produce-12000-cubic-metres-oxygen-daily-425550', label: 'Opening of H.M. Oxygen, The Business Standard' }],
-      },
-      {
-        id: 'filling-station',
-        title: 'DAB Filling Station',
-        tab: 'Filling station',
-        text: [
-          'Our gas filling station stands at Kumira, on the highway between Dhaka and Chattogram. It is a dealer of Jamuna Oil Company Ltd.',
-          'The pumps stand in rows under one wide roof. At night its edge lights up in green.',
-        ],
-        photo: ['dab-station', 'The DAB filling station by day: a wide white roof on tall columns over rows of fuel pumps, with yellow trucks behind them', 'DAB Filling Station, Kumira'],
-        row: [
-          ['dab-night', 'The same filling station at night, its roof edged with green light and the pumps lit from above', null],
-          ['dab-sign', 'Yellow DAB trucks in a row under the roof with the name DAB Filling Station', null],
-        ],
-      },
-      {
-        id: 'logistics',
-        title: 'DAB, more than 200 trucks',
-        tab: 'DAB trucks',
-        text: ['DAB is our own logistics and distribution company. Its fleet of more than 200 trucks, tippers and long trailers, carries our steel and our materials by road.'],
-        photo: ['dab-trucks', 'A row of yellow DAB trucks under the roof of the filling station, below a blue sky with white clouds', 'Part of the DAB fleet at the filling station'],
-        tone: 'sheet',
-      },
-    ],
-  },
-
   'construction-materials': {
     title: 'Construction materials',
     lead: 'Cement in 50 kg bags and three-hole bricks, made by machine.',
@@ -274,6 +305,64 @@ export const industries = {
       },
     ],
   },
+
+  'real-estate': {
+    title: 'Real estate',
+    lead: 'Apartment buildings and residential areas in Chattogram, by Mostafa-Hakim Housing.',
+    description: 'The buildings of Mostafa-Hakim Housing & Real Estate in Chattogram: Mostafa Hakim Valley, T.M. Tower, Garden View and City Heights.',
+    opening: {
+      photo: 'valley',
+      alt: 'Mostafa Hakim Valley: a long apartment building in blue-grey and cream, seen over trees and a railway line',
+    },
+    parts: [
+      {
+        id: 'buildings',
+        title: 'Our buildings',
+        text: [
+          'We build at Bagan Bari in North Kattali, on North Ice Factory Road and on P.C. Road.',
+          'The large picture above shows Mostafa Hakim Valley. Our film from ship to skyline ends there.',
+        ],
+        links: [['Watch: from ship to skyline', '#chain']],
+        buildings: true,
+      },
+    ],
+  },
+
+  'industrial-gases': {
+    title: 'Industrial gases',
+    lead: 'Oxygen for hospitals, for industry and for cutting steel, and a gas filling station at Kumira.',
+    description: 'Golden Oxygen and H.M. Oxygen, and the DAB gas filling station at Kumira on the highway between Dhaka and Chattogram.',
+    opening: {
+      photo: 'golden-oxygen',
+      alt: 'Golden Oxygen: a long yellow hall with its name on a white board, a blue truck of H.M. Steel in front and the name once more on a bridge over the drive',
+    },
+    parts: [
+      {
+        id: 'oxygen',
+        title: 'Oxygen',
+        text: [
+          'Golden Oxygen and H.M. Oxygen make oxygen for hospitals and for industry. The same gas feeds the torches that cut ships and steel.',
+          'H.M. Oxygen opened at Juldha in May 2022.',
+        ],
+        view: ['view-cylinders', 'Seven oxygen cylinders from small to large, bright metal with green shoulders', `Oxygen cylinders. ${drawn}`],
+        tall: true,
+        tone: 'navy',
+        links: [{ url: 'https://www.tbsnews.net/economy/industry/mostafa-hakim-group-produce-12000-cubic-metres-oxygen-daily-425550', label: 'Opening of H.M. Oxygen, The Business Standard' }],
+      },
+      {
+        id: 'filling-station',
+        title: 'Gas filling station',
+        tab: 'Filling station',
+        text: [
+          'DAB Filling Station stands at Kumira, on the highway between Dhaka and Chattogram. It is a dealer of Jamuna Oil Company Ltd.',
+          'The pumps stand in rows under one wide roof. At night its edge lights up in green.',
+        ],
+        photo: ['dab-station', 'The DAB filling station by day: a wide white roof on tall columns over rows of fuel pumps, with yellow trucks behind them', 'DAB Filling Station, Kumira'],
+        second: ['dab-night', 'The same filling station at night, its roof edged with green light and the pumps lit from above', 'The same station at night'],
+        links: [['Our trucks', 'industries/logistics/']],
+      },
+    ],
+  },
 };
 
 /** From the ship to the home: how the companies work together. Every picture is cut out of a photograph. */
@@ -285,7 +374,7 @@ export const way = [
     picture: ['cut-atban', 'The tanker Atban'],
   },
   {
-    id: 'gas-logistics',
+    id: 'logistics',
     title: 'Our trucks',
     text: 'DAB, our own carrier, takes the parts to the steel mills.',
     picture: ['cut-truck', 'A yellow DAB truck'],
