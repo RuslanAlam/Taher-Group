@@ -24,6 +24,8 @@ export const site = {
  * The five tabs at the bottom of the screen, the same on a phone and on a laptop. A tab opens a
  * panel with the parts of its section. The same list feeds the menu and the foot of each page.
  *
+ * path    the page of the section; the story stands on the front page itself
+ * open    what stands beside the title in the panel, if it is not "Open the page"
  * all     how the menu on a phone names the page of the whole section
  * parts   name, path, a short line, and a picture from images.json (menu: false keeps a part out of the menu)
  * also    pages outside its folder that belong to the tab
@@ -31,15 +33,17 @@ export const site = {
  */
 export const tabs = [
   {
-    path: 'story/',
+    path: '#story',
     label: 'Story',
     title: 'Our story',
-    all: 'The whole story',
+    open: 'On the front page',
+    all: 'Our story since 1960',
+    also: ['leadership/'],
     parts: [
-      { name: 'Chairman and directors', path: 'story/#leadership', text: 'The family members who lead the companies', photo: 'chairman' },
-      { name: 'History since 1960', path: 'story/#history', text: 'From a construction firm to ships and steel', photo: 'ispat-gate' },
-      { name: 'Vision and purpose', path: 'story/#purpose', text: 'What our companies work for', photo: 'mill-hall' },
-      { name: 'Boards by company', path: 'story/#boards', text: 'Who sits on which board', photo: 'managing-director' },
+      { name: 'Our story since 1960', path: '#story', text: 'From a construction firm to ships and steel', photo: 'ispat-gate', menu: false },
+      { name: 'Mission, purpose, vision', path: '#purpose', text: 'What our companies work for', photo: 'mill-hall' },
+      { name: 'Chairman and directors', path: 'leadership/', text: 'Who leads our companies, and what they say', photo: 'chairman' },
+      { name: 'Boards by company', path: 'leadership/#boards', text: 'Who sits on which board', photo: 'managing-director' },
     ],
   },
   {
@@ -49,7 +53,7 @@ export const tabs = [
     all: 'All industries',
     parts: [
       { name: 'From our ship to our skyline', path: '#chain', text: 'Watch the film: how our companies work together', photo: 'chain-truck', menu: false, lead: true },
-      { name: 'Ship recycling', path: 'industries/ship-recycling/', text: 'The Atban, the EM Vitality and our yards', photo: 'cut-atban' },
+      { name: 'Ship recycling', path: 'industries/ship-recycling/', text: 'Recycled projects, the process and our yards', photo: 'cut-atban' },
       { name: 'Logistics and distribution', path: 'industries/logistics/', text: 'DAB, more than 200 trucks', photo: 'cut-truck' },
       { name: 'Steel', path: 'industries/steel/', text: 'H.M. Steel, Golden Ispat, Golden Iron Works', photo: 'cut-golden-ispat' },
       { name: 'Construction materials', path: 'industries/construction-materials/', text: 'Mostafa-Hakim Cement, Golden Bricks', photo: 'cut-cement-bricks' },
@@ -101,10 +105,11 @@ export const tabs = [
 ];
 
 /** Every page and its parts: the menu, and the foot of each page. */
-const section = ({ path, title, all, parts }) => ({
+const section = ({ path, title, all, also, parts }) => ({
   path,
   label: title,
   all,
+  also: path.startsWith('#') ? also : [], // a section on the front page is marked on its other pages
   parts: parts.filter((p) => p.menu !== false).map((p) => [p.name, p.path]),
 });
 const [story, industries, products, community, contact] = tabs.map(section);
@@ -156,8 +161,8 @@ export const officialSites = [
  */
 export const moved = {
   'industries/gas-logistics/': { page: 'industries/industrial-gases/', '#logistics': 'industries/logistics/' },
-  'legacy/': 'story/',
-  'leadership/': 'story/#leadership',
+  'legacy/': '#story',
+  'story/': { page: '#story', '#leadership': 'leadership/', '#directors': 'leadership/#directors', '#boards': 'leadership/#boards', '#purpose': '#purpose' },
   'businesses/': 'industries/',
   'businesses/hm-steel/': 'industries/hm-steel/',
   'businesses/golden-ispat/': 'industries/golden-ispat/',

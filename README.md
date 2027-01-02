@@ -20,9 +20,9 @@ node source/build.mjs
 | The order of the front page, and its words | `source/pages/home.mjs` |
 | Pictures and place names of the opening | `source/content/film.mjs` |
 | The words of the film "From our ship to our skyline" | `source/content/chain.mjs` |
-| History on Our Story | `source/content/history.mjs` |
-| Vision and purpose | `source/content/purpose.mjs` |
-| Chairman, directors and boards | `source/content/leadership.mjs` |
+| The years in the steel bar | `source/content/history.mjs` |
+| Mission, purpose and vision | `source/content/purpose.mjs` |
+| Chairman and directors, what they have said, and the boards | `source/content/leadership.mjs` |
 | Companies, grouped by industry | `source/content/companies.mjs` |
 | The pages of the eight industries, from ship recycling to fisheries and agro | `source/content/industries.mjs` |
 | The buildings of the real estate pages | `source/content/buildings.mjs` |
@@ -41,16 +41,26 @@ Do not edit the `index.html` files by hand: the next build overwrites them.
 
 Save each picture in `assets/img/` as `name-width.webp`, for example
 `office-1600.webp` and `office-800.webp`, and add one line for it to
-`source/content/images.json`. In that line, `credit` names the owner of a photograph and
-what it shows, and the foot of every page with such a picture then says so.
+`source/content/images.json`. In that line, `credit` notes whose photograph it is; the website
+does not show it. `wide` and `tall` are cuts of the same photograph for laptops.
 [PICTURES.md](PICTURES.md) says where every picture comes from.
 
 ### The order of the front page
 
-Introduction, our story with the vision, the purpose and the next generation, the chairman
-and directors, the film from our ship to our skyline, the industries, the products, the
-community, the news and the contact. Each section in `source/pages/home.mjs` names the tab
-it belongs to (`data-tab`). The line above the tabs follows the part that is being read.
+Introduction; our story, with the steel bar that rolls through the years, and the mission, the
+purpose and the vision right beneath it; the chairman and directors; the film from our ship to our
+skyline; the industries; the products; the community; the news and the contact. Each section in
+`source/pages/home.mjs` names the tab it belongs to (`data-tab`). The line above the tabs follows
+the part that is being read.
+
+The story has no page of its own. The button under the chairman and directors opens `leadership/`,
+where each of them stands with the companies they direct and their own words.
+
+### What a director says
+
+`said` in `source/content/leadership.mjs` holds words that somebody has really said, exactly as they
+were published, with the place and the date. Whoever has none there has not been quoted anywhere yet:
+add a sentence when that person sends one.
 
 ### The bar with the parts of a page
 
@@ -104,9 +114,10 @@ Google, set `searchEngines` to `true` in `source/content/site.mjs` and build onc
   The photographs are laid over a model of about 4,000 plates. There are two ways to follow
   it: press "Watch the film", or scroll slowly. It can be paused, and each of its six steps
   can be opened by its name.
-* `assets/js/bar.js` rolls the glowing steel bar on Our Story: the years stand in the steel and
-  cool down one after the other while the page is scrolled. Without it a line leads through
-  the years.
+* `assets/js/bar.js` rolls the glowing steel bar in the story on the front page. It rolls by itself
+  while it is on the screen: the years stand in the steel and cool down one after the other, and
+  beneath it stands what was founded in each. It can be paused, and any year can be chosen. Without
+  it the years stand one below the other.
 * `assets/js/site.js` opens the menu and the panels above the tabs, searches the lists, moves
   the line above the tabs, and marks the part one is in on the bar under the title of a page.
 * The other small movements need no script.

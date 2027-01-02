@@ -49,17 +49,40 @@ const rows = ({ row }, p) => {
   })}</div>`;
 };
 
+/** A recycled ship: her photograph, a few words, the facts, and the articles that prove them. */
+const ship = (tools, s) => html`
+    <article class="ship" id="${s.id}" aria-labelledby="${s.id}-title">
+      ${tools.figure(s.photo[0], s.photo[1], null, { sizes: '(min-width: 60rem) 45vw, 90vw' })}
+      <h3 id="${s.id}-title">${s.title}</h3>
+      <div class="ship-text">${s.text.map((text) => html`<p>${text}</p>`)}</div>
+      ${facts(s.facts)}
+      <div class="ship-proof">
+        <h4>Articles and records</h4>
+        <ul class="part-links">${s.proof.map((x) => link(tools.to, x))}</ul>
+      </div>
+    </article>`;
+
+/** The last step: a large picture, and beside it what happens then. */
+const last = ({ to, figure }, { picture: [name, alt, caption], title, text, links }, number) => html`
+  <div class="part-last">
+    ${figure(name, alt, html`<b>${number}</b> ${caption}`, { sizes: '(min-width: 60rem) 52vw, 92vw' })}
+    <div>
+      <h3>${title}</h3>
+      ${text.map((t, i) => html`<p${!i && html` class="large"`}>${t}</p>`)}
+      <ul class="part-links">${links.map((x) => link(to, x))}</ul>
+    </div>
+  </div>`;
+
 const part = (tools, p, flip) => {
-  const { to, pic, figure, row } = tools;
+  const { to, pic, figure, row, block } = tools;
   const [name, alt, words, source] = p.view ?? p.photo ?? [];
   const caption = source ? html`${words} ${out(source.url, source.label)}` : words;
   const sizes = p.wide ? '(min-width: 60rem) 100vw, 98vw' : '(min-width: 60rem) 60vw, 90vw';
-  // (a ship: her photograph on one side, and all there is to know about her on one sheet beside it)
-  const kind = p.ship ? 'photo-part ship' : p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? (p.cutouts.length > 1 ? 'cutouts-part' : 'cutout-part') : name ? 'photo-part' : 'text-part';
+  const kind = p.pictures ? 'helm-part' : p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? (p.cutouts.length > 1 ? 'cutouts-part' : 'cutout-part') : name ? 'photo-part' : 'text-part';
   return html`
 <section class="part ${kind}${flip && ' flip'}${p.tone && ` ${p.tone}`}" id="${p.id}" aria-labelledby="${p.id}-title">
   ${name && html`<div class="part-pictures">
-    ${figure(name, alt, caption, { sizes, view: Boolean(p.view) })}
+    ${figure(name, alt, caption, { sizes, view: Boolean(p.view), cut: p.cut })}
     ${p.second && figure(p.second[0], p.second[1], p.second[2], { sizes })}
     ${p.row && row(p.row, { wide: 56 })}
   </div>`}
@@ -67,17 +90,16 @@ const part = (tools, p, flip) => {
   <div class="part-text">
     <h2 id="${p.id}-title">${p.title}</h2>
     <div>
-      ${p.text?.map((text, i) => html`<p${!i && !p.ship && html` class="large"`}>${text}</p>`)}
+      ${p.text?.map((text, i) => html`<p${!i && html` class="large"`}>${text}</p>`)}
       ${p.people && html`<ul class="helm">${p.people.map((x) => person(tools, x))}</ul>`}
       ${p.facts && facts(p.facts)}
       ${p.links && html`<ul class="part-links">${p.links.map((x) => link(to, x))}</ul>`}
-      ${p.proof && html`<div class="part-proof">
-        <h3>Articles and records</h3>
-        <ul class="part-links">${p.proof.map((x) => link(to, x))}</ul>
-      </div>`}
     </div>
   </div>
+  ${p.pictures && block(p.pictures)}
+  ${p.ships && html`<div class="ships">${p.ships.map((s) => ship(tools, s))}</div>`}
   ${p.rows && rows(tools, p)}
+  ${p.last && last(tools, p.last, p.rows.reduce((sum, { pictures }) => sum + pictures.length, 1))}
   ${p.buildings && buildingRows(tools)}
 </section>`;
 };
@@ -99,13 +121,14 @@ ${opening({
   text: page.lead,
   parts: [...page.parts.map((p) => [p.tab ?? p.title, `#${p.id}`]), ...(ours ? [[ours, '#companies']] : [])],
   picture: plate(first.photo, first.alt, { sizes: '100vw', eager: true, cut: 'wide' }),
+  low: first.low,
 })}
 ${page.numbers && html`
 <section class="wrap numbers" aria-label="In numbers">
   <dl>${page.numbers.list.map(([value, label]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
   <p class="meta">${page.numbers.note}</p>
 </section>`}
-${page.parts.map((p, i) => part(tools, p, i % 2 === 1 && !p.ship))}
+${page.parts.map((p, i) => part(tools, p, p.flip ?? i % 2 === 1))}
 
 ${ours && html`<section class="band wrap firms" id="companies" aria-labelledby="firms-title">
   <h2 id="firms-title">${ours}</h2>

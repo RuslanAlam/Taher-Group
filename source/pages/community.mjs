@@ -5,12 +5,12 @@ import { institutions } from '../content/institutions.mjs';
 export const community = ({ to, pic, plate, figure }) => ({
   title: 'Community',
   description:
-    'Colleges, schools, hospitals, places of worship and relief work of the Alhaj Mostafa-Hakim Welfare Foundation and the Alhaj Hosne Ara Manjur Welfare Trust.',
+    'More than 120 philanthropic initiatives: colleges, schools, hospitals, places of worship and relief work of the Alhaj Mostafa-Hakim Welfare Foundation and the Alhaj Hosne Ara Manjur Welfare Trust.',
   body: html`
 ${opening({
   tone: 'green',
   title: 'Our philanthropic initiatives',
-  text: 'The family’s welfare foundation has worked in Chattogram since 1977: in schools, hospitals, places of worship and relief.',
+  text: html`<b>More than 120 philanthropic initiatives</b> since 1977: schools, hospitals, places of worship and relief work, in Chattogram and beyond.`,
   parts: [
     ['Institutions', '#institutions'],
     ['Areas of work', '#areas'],
@@ -33,7 +33,7 @@ ${opening({
   <div class="college more-institutions">
     <h3>Schools, hospitals and places of worship</h3>
     <div>
-      <p>The foundation and the trust also support many other institutions, in Chattogram and beyond. The list shows each one with its place.</p>
+      <p>The foundation and the trust also support many other institutions, in Chattogram and beyond. The list shows many of them, each with its place.</p>
       <p class="buttons"><a class="button" href="${to('community/institutions/')}">Find an institution</a></p>
     </div>
   </div>

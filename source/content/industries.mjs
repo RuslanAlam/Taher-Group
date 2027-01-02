@@ -3,20 +3,26 @@
  * that joins them.
  *
  * lead     the sentence beside the title
- * opening  the large picture at the top
+ * opening  the large picture at the top; with low: true a laptop shows its lower part in the first
+ *          window, right above the tabs: for a long row of trucks
  * numbers  large figures under the opening, and the line that says whose figures they are
  * parts    what follows, from top to bottom:
  *   id, title, text   one or more paragraphs
  *   tab               a shorter name for the list of parts at the top
  *   photo or view     name in images.json, description, and a line below the picture; if it is the
  *                     work of somebody else, also where it was published: { url, label }
+ *   cut               'wide': a laptop gets the wide cut of the photograph, if there is one
  *   second, row       one more photograph under it, or several side by side
  *   rows              rows of photographs under the text; with steps: true they are numbered,
  *                     with pairs: true two stand side by side on a phone
+ *   last              the last step: a large picture with its own title, text and links beside it
+ *   ships             recycled ships side by side: id, title, photo, text, facts and proof of each
+ *   people, pictures  the leaders in a panel, and three photographs beside them, all in one block
  *   buildings         true: the buildings from buildings.mjs stand under the text
  *   cutouts           pictures cut out of photographs: name and description
  *   tone              navy, green or sheet; without it the part stands on off-white
  *   wide              true if the picture takes the whole width
+ *   flip              false: the picture stands on the left; without it the sides take turns
  *   facts             short facts under the text
  *   links             [label, page of this site] or { url, label } for another website
  *   proof             articles and records to check the facts with: { url, label }
@@ -24,7 +30,7 @@
 import { imoList } from './companies.mjs';
 
 /** The line under every drawn picture. */
-export const drawn = '3D view, drawn for this website.';
+export const drawn = '3D view';
 
 const atban = 'The bow of the tanker Atban on the beach, with a deep blue band above a pale grey hull and two anchor chains';
 
@@ -32,7 +38,7 @@ export const industries = {
   'ship-recycling': {
     title: 'Ship recycling',
     lead: 'Ships at the end of their working lives come ashore at Sitakunda. Our yards take them apart, and the steel goes back to work.',
-    description: 'The family’s ship recycling yards at Sitakunda: more than 900 ships recycled, the Atban and the EM Vitality, how a ship is taken apart block by block, safety and compliance, and the leadership.',
+    description: 'The family’s ship recycling yards at Sitakunda: more than 900 ships recycled, the Atban and the EM Vitality, the recycling process from the ship to the steel plate, safety and compliance, and the leadership.',
     opening: { photo: 'atban', alt: atban },
     numbers: {
       list: [
@@ -44,69 +50,69 @@ export const industries = {
     },
     parts: [
       {
-        id: 'atban',
-        title: 'The Atban, 2019',
-        tab: 'The Atban',
-        ship: true,
-        photo: [
-          'atban-stern',
-          'The Atban from behind, with her white deckhouse and her deep blue stern, where her name, Malakal Harbor and IMO 9102253 are painted',
-        ],
-        text: [
-          'A very large crude carrier (VLCC): one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year.',
-          'Mohammed Shahin Alam, the ship’s agent, sold her within the family to Mohammad Manjur Alam. His yard, H.M. Ship Breaking Industry, took her apart.',
-        ],
-        facts: [
-          ['Built', '1996, Nagasaki'],
-          ['Length', '340 metres'],
-          ['Could carry', '300,000 tonnes'],
-          ['Formerly', 'Watban'],
-          ['IMO number', '9102253'],
-          ['Price', 'Tk180 crore, US$21 million'],
-        ],
-        proof: [
-          { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The Business Standard' },
-          { url: 'https://maritime-executive.com/article/does-first-vlcc-sale-in-18-months-signal-beginning-of-demolition-wave', label: 'The Maritime Executive' },
-          { url: 'https://www.aukevisser.nl/supertankers/VLCC-W/id160.htm', label: 'Ship register' },
+        id: 'projects',
+        title: 'Recycled projects',
+        text: ['Two sister ships, each 340 metres long, were both recycled at our H.M. yard.'],
+        ships: [
+          {
+            id: 'atban',
+            title: 'The Atban, 2019',
+            photo: [
+              'atban-stern',
+              'The Atban from behind, with her white deckhouse and her deep blue stern, where her name, Malakal Harbor and IMO 9102253 are painted',
+            ],
+            text: [
+              'A very large crude carrier (VLCC): one of the biggest ships recycled in Bangladesh at that time, and one of the ten largest tankers recycled anywhere in the world that year.',
+              'Mohammed Shahin Alam, the ship’s agent, sold her within the family to Mohammad Manjur Alam. His yard, H.M. Ship Breaking Industry, took her apart.',
+            ],
+            facts: [
+              ['Built', '1996, Nagasaki'],
+              ['Length', '340 metres'],
+              ['Could carry', '300,000 tonnes'],
+              ['Formerly', 'Watban'],
+              ['IMO number', '9102253'],
+              ['Price', 'Tk180 crore, US$21 million'],
+            ],
+            proof: [
+              { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The Business Standard' },
+              { url: 'https://maritime-executive.com/article/does-first-vlcc-sale-in-18-months-signal-beginning-of-demolition-wave', label: 'The Maritime Executive' },
+              { url: 'https://www.aukevisser.nl/supertankers/VLCC-W/id160.htm', label: 'Ship register' },
+            ],
+          },
+          {
+            id: 'em-vitality',
+            title: 'The EM Vitality, 2021',
+            photo: [
+              'em-vitality',
+              'The EM Vitality from her bow: a long hull, deep blue above and grey below, rises high out of the brown water in front of our yard',
+            ],
+            text: [
+              'One of the ten largest oil carriers in the world by the yard’s count. Her price was the highest in ten years, The Business Standard reported.',
+              'In July 2021 more than 500 people were taking her apart at H.M. Ship Breaking Industry. Her steel, about 48,000 tonnes, was meant for our own mills.',
+            ],
+            facts: [
+              ['Built', '1996, Nagasaki'],
+              ['Length', '340 metres'],
+              ['Could carry', '300,000 tonnes'],
+              ['Formerly', 'Hawtah'],
+              ['IMO number', '9102265'],
+              ['Price with duty', 'Tk223 crore, US$26 million'],
+            ],
+            proof: [
+              { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The Business Standard' },
+              { url: 'https://www.prothomalo.com/business/economics/%E0%A7%A8%E0%A7%AB-%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87%E0%A6%B0-%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%8B%E0%A6%A8%E0%A7%8B-%E0%A6%A6%E0%A6%BE%E0%A6%AE-%E0%A7%A8%E0%A7%A8%E0%A7%A9-%E0%A6%95%E0%A7%8B%E0%A6%9F%E0%A6%BF', label: 'Prothom Alo' },
+              { url: 'https://www.aukevisser.nl/supertankers/VLCC-H/id541.htm', label: 'Ship register' },
+              { url: 'https://www.shipspotting.com/photos/3245983', label: 'ShipSpotting' },
+            ],
+          },
         ],
       },
       {
-        id: 'em-vitality',
-        title: 'The EM Vitality, 2021',
-        tab: 'The EM Vitality',
-        ship: true,
+        id: 'process',
+        title: 'Recycling process',
         text: [
-          'The sister ship of the Atban, built in the same year at the same shipyard, and one of the ten largest oil carriers in the world by the yard’s count. Her price was the highest in ten years, The Business Standard reported.',
-          'In July 2021 more than 500 people were taking her apart at H.M. Ship Breaking Industry. Her steel, about 48,000 tonnes, was meant for our own mills.',
+          'Our yards take a ship apart step by step. While the crane holds a block, torches cut it free. Then the crane lifts it off and sets it down on the yard floor.',
         ],
-        photo: [
-          'em-vitality',
-          'The EM Vitality from her bow: a long hull, deep blue above and grey below, rises high out of the brown water in front of our yard',
-        ],
-        tone: 'sheet',
-        facts: [
-          ['Built', '1996, Nagasaki'],
-          ['Length', '340 metres'],
-          ['Could carry', '300,000 tonnes'],
-          ['Formerly', 'Hawtah'],
-          ['IMO number', '9102265'],
-          ['Price with duty', 'Tk223 crore, US$26 million'],
-        ],
-        proof: [
-          { url: 'https://www.tbsnews.net/economy/tk223-crore-supertanker-ends-its-journey-ctg-275437', label: 'The Business Standard' },
-          { url: 'https://www.prothomalo.com/business/economics/%E0%A7%A8%E0%A7%AB-%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87%E0%A6%B0-%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A7%8B%E0%A6%A8%E0%A7%8B-%E0%A6%A6%E0%A6%BE%E0%A6%AE-%E0%A7%A8%E0%A7%A8%E0%A7%A9-%E0%A6%95%E0%A7%8B%E0%A6%9F%E0%A6%BF', label: 'Prothom Alo' },
-          { url: 'https://www.aukevisser.nl/supertankers/VLCC-H/id541.htm', label: 'Ship register' },
-          { url: 'https://www.shipspotting.com/photos/3245983', label: 'ShipSpotting' },
-        ],
-      },
-      {
-        id: 'blocks',
-        title: 'Block by block',
-        text: [
-          'A ship leaves our yards in blocks. Torches cut a block free while the crane holds it. Then the crane lifts it off and sets it down.',
-          'On the yard floor the parts are cut smaller, gathered and stored. Our own trucks take them to the steel mills.',
-        ],
-        links: [['Our trucks', 'industries/logistics/'], ['Our steel mills', 'industries/steel/']],
         tone: 'navy',
         steps: true,
         rows: [
@@ -121,20 +127,35 @@ export const industries = {
           },
           {
             pictures: [
-              ['ship-hold', 'The open hull of a ship seen from the front, with cut plates on its floor', 'In the open hull the plates are cut and gathered'],
+              ['ship-hold', 'The open hull of a ship seen from the front, with cut plates on its floor', 'The open hull is taken down from inside'],
               ['ship-side', 'A ship with a large part of her side and deck already gone, under a blue sky', 'Her side goes, part by part'],
               ['ship-stern', 'The stern of a ship on the beach, cut through so that one can look into her decks', 'The stern is the last to go'],
             ],
           },
         ],
+        last: {
+          picture: ['steel-plates', 'Stacks of large steel plates in many sizes, side by side in a high hall', 'The plates are stored by size'],
+          title: 'From blocks to steel plates',
+          text: [
+            'After that, the blocks are cut further, into steel plates.',
+            'The plates are of different sizes, and each size is stored in its own area of the yard. Our own trucks then take them to the steel mills.',
+          ],
+          links: [['Our trucks', 'industries/logistics/'], ['Our steel mills', 'industries/steel/']],
+        },
       },
       {
         id: 'yard',
         title: 'Taher & Company’s yard',
         tab: 'The yard',
         text: ['A wide paved court leads to the beach where the ships lie. Walkways and safety lines are marked on the ground.'],
-        photo: ['yard-court', 'The paved court and the light blue building of Taher & Company’s yard, with safety markings on the ground', 'The court and the office of Taher & Company, Sitalpur'],
-        second: ['yard-front', 'The wide paved court in front of Taher & Company’s yard, with two ships on the beach behind it', 'The front of the yard, with two ships on the beach'],
+        rows: [
+          {
+            pictures: [
+              ['yard-front', 'The wide paved court in front of Taher & Company’s yard, with two ships on the beach behind it', 'The front of the yard, with two ships on the beach'],
+              ['yard-court', 'The paved court and the light blue building of Taher & Company’s yard, with safety markings on the ground', 'The court and the office, Sitalpur'],
+            ],
+          },
+        ],
         tone: 'sheet',
         links: [['About Taher & Company', 'industries/taher-and-company/']],
       },
@@ -144,18 +165,25 @@ export const industries = {
         tab: 'Safety',
         text: [
           'Our yards train their people in the classroom and on the yard floor, with the fire hose and with extinguishers.',
-          'Workers wear helmets, protective suits and boots. An eye wash station stands beside the court.',
+          'The yard follows the “Gate to Gate PPE” principle: everyone wears protective equipment from the moment they come in until they leave. A medical room, an ambulance and an eye wash station stand ready.',
+          'The project management board in the yard lists the work of the day, its dangers and what is done against them.',
           'Two of our yards at Sitalpur, Taher & Company and H.M. Shipping Lines, are authorised under the Hong Kong Convention, the international treaty on safe ship recycling.',
         ],
         photo: ['yard-drill', 'Workers in helmets and orange suits aim a fire hose across Taher & Company’s ship recycling yard', 'Water drill at Taher & Company’s yard'],
-        wide: true,
+        flip: false,
         tone: 'green',
         rows: [
           {
             pictures: [
               ['safety-classroom', 'Workers in blue helmets sit in a classroom while an instructor in a green helmet writes on the board', 'Training: safety lessons in the classroom'],
               ['safety-extinguisher', 'A worker aims a fire extinguisher at a smoking pan while others in yellow helmets watch, in front of the opened hull of a ship', 'Fire drill: practice with extinguishers'],
-              ['safety-eye-wash', 'A worker in a yellow helmet and an orange suit rinses one eye at a basin under the sign Eye Wash, Taher & Company Limited', 'Health: an eye wash station at the yard'],
+            ],
+          },
+          {
+            pictures: [
+              ['medical-room', 'The entrance of the medical room of Taher & Company Limited, a blue-grey building with flowers on both sides of the steps', 'Health: the medical room at the yard'],
+              ['yard-board', 'The project management board of Taher & Company Limited, with lists for the workers and the dangers of each job, and a white ambulance beside it', 'Planning: the project management board, and the yard’s ambulance'],
+              ['safety-eye-wash', 'A worker in a yellow helmet and an orange suit rinses one eye at a basin under the sign Eye Wash, Taher & Company Limited', 'Health: an eye wash station'],
             ],
           },
         ],
@@ -170,7 +198,7 @@ export const industries = {
             name: 'Mohammed Shahin Alam',
             photo: 'director-shahin-alam',
             role: 'Leads the family’s ship recycling; Director, Golden Ispat',
-            text: 'He has more than 25 years of experience in the industry. Under his vision, Taher & Company and the family’s H.M. yard at Sitalpur gained their green certification under the Hong Kong Convention (HKC), with the Indian Register of Shipping (IRS).',
+            text: 'More than 25 years of experience in the industry. Under his vision, Taher & Company and the family’s H.M. yard at Sitalpur gained their green certification under the Hong Kong Convention (HKC), with the Indian Register of Shipping (IRS).',
           },
           {
             name: 'Mohammad Manjur Alam',
@@ -182,7 +210,7 @@ export const industries = {
             name: 'M. A. Taher',
             photo: 'chairman',
             role: 'Chairman, Mostafa-Hakim Group',
-            text: 'He was first elected president of the Bangladesh Ship Breakers and Recyclers Association in 2014, and re-elected in 2023.',
+            text: 'First elected president of the Bangladesh Ship Breakers and Recyclers Association in 2014, and re-elected in 2023.',
           },
           {
             name: 'Mohammad Saiful Alam',
@@ -195,9 +223,12 @@ export const industries = {
             },
           },
         ],
-        photo: ['shahin-yard', 'A group in helmets, some of them under blue Golden Ispat umbrellas, talks on the quay in front of a large ship', null],
-        second: ['shahin-office', 'Two men in white shirts hold a black paper bag together in an office with blue walls', null],
-        links: [['Chairman and directors', 'story/#leadership']],
+        pictures: [
+          ['yard-inspection', 'People in red and white helmets stand on the deck of a pontoon at the beach, under umbrellas, in front of a large red and blue ship', 'Compliance inspection at the yard'],
+          ['forum-2026', 'Three men in dark suits meet in a hall, and two of them shake hands', 'TradeWinds Ship Recycling Forum, Turkey 2026'],
+          ['golf-tournament', 'A speaker in a blue suit at a lectern with flowers, in front of a green banner for the 5th Golden Ispat and HM Steel Golf Tournament 2023', 'Golf tournament sponsored by Golden Ispat and H.M. Steel, 2023'],
+        ],
+        links: [['Chairman and directors', 'leadership/']],
       },
     ],
   },
@@ -206,7 +237,7 @@ export const industries = {
     title: 'Logistics and distribution',
     lead: 'DAB is our own carrier. More than 200 trucks bring our steel and our materials where they are needed.',
     description: 'DAB Logistics and Distribution, the family’s own carrier: more than 200 trucks, tippers and long trailers that carry steel and building materials by road.',
-    opening: { photo: 'dab-trucks', alt: 'A row of yellow DAB trucks under the roof of the filling station, below a blue sky with white clouds' },
+    opening: { photo: 'dab-trucks', alt: 'A row of yellow DAB trucks under the roof of the filling station, below a blue sky with white clouds', low: true },
     parts: [
       {
         id: 'trucks',
@@ -226,7 +257,8 @@ export const industries = {
         text: [
           'The fleet has more than 200 trucks. Here some of them stand in a row at our own filling station at Kumira, on the highway between Dhaka and Chattogram.',
         ],
-        photo: ['dab-sign', 'Yellow DAB trucks in a row under the roof with the name DAB Filling Station', 'DAB trucks at the DAB Filling Station, Kumira'],
+        photo: ['dab-sign', 'Yellow DAB trucks in a row under the roof of the DAB filling station', 'DAB trucks at the DAB Filling Station, Kumira'],
+        cut: 'wide',
         links: [['The filling station', 'industries/industrial-gases/#filling-station']],
       },
       {
@@ -238,7 +270,7 @@ export const industries = {
         ],
         photo: ['chain-truck', 'A yellow DAB truck loaded with steel plates, in front of the half dismantled ship and a crane', 'A scene from our film, put together from photographs'],
         tone: 'sheet',
-        links: [['Watch: from ship to skyline', '#chain'], ['How a ship is taken apart', 'industries/ship-recycling/#blocks']],
+        links: [['Watch: from ship to skyline', '#chain'], ['The recycling process', 'industries/ship-recycling/#process']],
       },
     ],
   },

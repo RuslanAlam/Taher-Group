@@ -51,14 +51,15 @@ export function toolsFor(path) {
    * A picture from source/content/images.json, in every size we have. With cut: 'wide' or
    * 'tall' a laptop gets that cut of the same photograph, if there is one. sizes says how
    * wide it is shown. Where it fills a box on a laptop, give the height of that box in vw as fill
-   * instead, and its width on a phone as phone: then a wide photograph is loaded wide enough.
+   * instead, its width as least, and its width on a phone as phone: then a wide photograph is loaded
+   * wide enough.
    */
-  const pic = (name, alt, { sizes = '100vw', fill, phone = '90vw', className = '', eager = false, cut } = {}) => {
+  const pic = (name, alt, { sizes = '100vw', fill, least = 0, phone = '90vw', className = '', eager = false, cut } = {}) => {
     const image = images[name];
     if (!image) throw new Error(`No picture "${name}"`);
     const file = (width, of = name) => `${root}assets/img/${of}${width ? `-${width}` : ''}.webp`;
     const { widths, w, h } = image;
-    const room = (of) => (fill ? `(min-width: 60rem) ${Math.ceil((fill * of.w) / of.h)}vw, ${phone}` : sizes);
+    const room = (of) => (fill ? `(min-width: 60rem) ${Math.ceil(Math.max(least, (fill * of.w) / of.h))}vw, ${phone}` : sizes);
     const other = image[cut];
     if (other) {
       return html`<picture><source media="(min-width: 60rem)" srcset="${other.widths.map((x) => `${file(x, other.name)} ${x}w`).join(', ')}" sizes="${room(other)}" width="${other.w}" height="${other.h}">${pic(name, alt, { sizes: room(image), className, eager })}</picture>`;
@@ -98,7 +99,20 @@ export function toolsFor(path) {
     return from ? html`<ol ${kind}${from > 1 && html` start="${from}"`}>${items}</ol>` : html`<ul ${kind}>${items}</ul>`;
   };
 
-  return { path, root, to, pic, plate, view, figure, row };
+  /**
+   * Three photographs in one block on a laptop: the first across the whole width, the other two side by side
+   * below it and equally high, all of them whole. On a phone they stand one under the other.
+   */
+  const block = (pictures) => {
+    const [, second, third] = pictures.map(([name]) => images[name].w / images[name].h);
+    const share = [1, second / (second + third), third / (second + third)];
+    return html`
+  <ul class="photo-block">
+    ${pictures.map(([name, alt, caption], i) => html`<li style="--share:${(share[i] * 100).toFixed(2)}">${figure(name, alt, caption, { sizes: `(min-width: 60rem) ${Math.ceil(share[i] * 54)}vw, 92vw` })}</li>`)}
+  </ul>`;
+  };
+
+  return { path, root, to, pic, plate, view, figure, row, block };
 }
 
 /**
@@ -114,7 +128,7 @@ const jump = (parts, title) => {
 };
 
 /** The opening of every inner page: a large title, a sentence beside it, then the parts of the page and a photograph. */
-export const opening = ({ title, text, crumbs, picture, extra, parts, tone = '' }) => html`
+export const opening = ({ title, text, crumbs, picture, low, extra, parts, tone = '' }) => html`
 <section class="opening${tone && ` ${tone}`}">
   <div class="wrap opening-text">
     ${crumbs && html`<nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([label, link]) => html`<li><a href="${link}">${label}</a></li>`)}</ol></nav>`}
@@ -123,7 +137,7 @@ export const opening = ({ title, text, crumbs, picture, extra, parts, tone = '' 
   </div>
 </section>
 ${parts && jump(parts, title)}
-${picture && html`<div class="opening-photo">${picture}</div>`}`;
+${picture && html`<div class="opening-photo${low && ' low'}">${picture}</div>`}`;
 
 /** The check for 3D graphics, short enough to stand in the page itself. */
 const graphics = readFileSync(new URL('./graphics.js', import.meta.url), 'utf8')
@@ -132,28 +146,14 @@ const graphics = readFileSync(new URL('./graphics.js', import.meta.url), 'utf8')
   .trim();
 new Function(graphics); // stops the build if it does not work on one line
 
-const list = (words) => [...words].join(', ').replace(/, ([^,]*)$/, ' and $1');
-const shown = (text) => Object.values(images).filter((i) => text.includes(`/img/${i.name}-`));
-
-/** Whose photographs a page shows, where they are not the companies' own. */
-const credits = (text) => {
-  const by = new Map();
-  for (const { credit } of shown(text)) {
-    if (!credit) continue;
-    const [owner, subject] = credit;
-    by.set(owner, (by.get(owner) ?? new Set()).add(subject));
-  }
-  return [...by].map(([owner, subjects]) => html`<p>Photographs of ${list(subjects)}: ${owner}, edited for this website.</p>`);
-};
-
 const lines = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"/></svg>');
 const down = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>');
 const cross = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>');
 
 /** The panel of a tab: every part of its section, with a picture. It stays hidden without JavaScript. */
-const tray = ({ to, pic }, { path, label, title, parts, sites }) => html`
+const tray = ({ to, pic }, { path, label, title, open = 'Open the page', parts, sites }) => html`
     <div class="tray" id="tab-${label.toLowerCase()}" role="group" aria-label="${title}" hidden>
-      <p class="tray-title"><a href="${to(path)}">${title} <span>Open the page</span></a></p>
+      <p class="tray-title"><a href="${to(path)}">${title} <span>${open}</span></a></p>
       <ul>
         ${parts.map((p) => html`
         <li${p.lead && html` class="lead"`}><a href="${to(p.path)}">${pic(p.photo, '', { sizes: p.lead ? '12rem' : '5.5rem', className: p.photo.startsWith('cut-') || p.photo.startsWith('view-') || p.photo === 'yarn' ? 'whole' : '' })}<span><b>${p.name}</b> <span>${p.text}</span></span></a></li>`)}
@@ -163,12 +163,12 @@ const tray = ({ to, pic }, { path, label, title, parts, sites }) => html`
     </div>`;
 
 /** The menu. On a phone a section opens its parts below its name, on a laptop they stand in columns. */
-const menuEntry = (to, current) => ({ path, label, all, parts = [] }) => {
+const menuEntry = (to, current) => ({ path, label, all, also, parts = [] }) => {
   const id = `menu-${path.replace(/\W/g, '')}`;
   if (!parts.length) return html`
         <li><a href="${to(path)}"${current(path)}>${label}</a></li>`;
   return html`
-        <li><a href="${to(path)}"${current(path)} data-opens="${id}">${label}${down}</a>
+        <li><a href="${to(path)}"${current(path, also)} data-opens="${id}">${label}${down}</a>
           <ul id="${id}">
             <li class="menu-all"><a href="${to(path)}">${all}</a></li>
             ${parts.map(([name, target]) => html`<li><a href="${to(target)}">${name}</a></li>`)}
@@ -263,8 +263,6 @@ ${html`<footer class="foot navy" id="all-pages">
     </nav>
   </div>
   <div class="wrap foot-end">
-    ${/\/view-/.test(body.text) && html`<p>Pictures marked “3D view” were drawn for this website.</p>`}
-    ${credits(body.text + trays.text)}
     <p>© ${site.year} Taher Group</p>
   </div>
 </footer>`}

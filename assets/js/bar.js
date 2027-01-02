@@ -1,23 +1,26 @@
 /*
- * The years of Our Story on one long ribbed steel bar, drawn with WebGL. It comes glowing out of the mill
- * on the right, turns as the page scrolls, and has cooled by the time it leaves on the left.
- * The dates themselves are ordinary text. Without 3D graphics a line joins the years instead.
+ * "Our story" on the front page: the years on one long ribbed steel bar, drawn with WebGL. It comes glowing out of
+ * the mill on the right, rolls on by itself from year to year, and has cooled by the time it leaves on the left.
+ * What the family founded in each year pops up below it. After the last year the bar begins again with the first.
+ *
+ * It rolls while it is on the screen. A year can be chosen, and a button stops it. The words are ordinary text:
+ * without this file, without 3D graphics, or for readers who have asked for less movement, they stand there as a list.
  */
 (() => {
   const section = document.querySelector('[data-rolled]');
   const gl = section?.gl; // made in the page itself, so that its layout is right from the first moment
   if (!gl) return;
   const { canvas } = gl;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const stage = section.querySelector('.rolled-stage');
   const items = [...section.querySelectorAll('[data-year]')];
-  const years = items.map((item) => item.dataset.year);
+  const years = items.map((item) => item.dataset.year), ALL = years.length;
   canvas.setAttribute('aria-hidden', 'true');
   stage.append(canvas);
 
   const COLUMNS = 2, WIDE = 1.86, HIGH = 0.62; // the years on their sheet; half the width and half the height of one on the bar
-  const GAP = 5.7, TWIST = 1.95; // from one year to the next: along the bar, and round it
+  // from one year to the next: along the bar, and round it. After all of them the bar has turned once, so that it can go on for ever
+  const GAP = 4.5, TWIST = (2 * Math.PI) / ALL;
   const vertex =
     'precision highp float;attribute vec2 p;uniform vec2 view;varying vec2 v;void main(){v=p*view;gl_Position=vec4(p,0.,1.);}';
   const fragment = `
@@ -40,13 +43,13 @@ float turned(float a) { return mod(a + PI, 2. * PI) - PI; }
 
 // height of the surface: marks in x, everything in y
 vec2 relief(float x, float a) {
-  float k = clamp(floor(x / marks_.x + .5), 0., marks_.z - 1.);
+  float k = max(floor(x / marks_.x + .5), 0.), n = k - marks_.z * floor((k + .5) / marks_.z); // the years again and again
   vec2 q = vec2(x - k * marks_.x, turned(a - k * marks_.y));
   float mark = 0.;
   if (abs(q.x) < cell.z && abs(q.y) < cell.w) {
     vec2 uv = q / cell.zw * .5 + .5;
     uv.y = 1. - uv.y;
-    mark = texture2D(marks, (vec2(mod(k, cell.x), floor(k / cell.x)) + uv) / cell.xy).r;
+    mark = texture2D(marks, (vec2(mod(n, cell.x), floor(n / cell.x)) + uv) / cell.xy).r;
   }
   float clear = max(smoothstep(cell.z - .1, cell.z + .18, abs(q.x)), smoothstep(cell.w, cell.w + .3, abs(q.y)));
   float side = cos(a) > 0. ? 1. : -1.;
@@ -155,54 +158,118 @@ void main() {
     /** Draws the bar with year number `shown` in the middle. */
     return (shown, time) => {
       const { width, height } = stage.getBoundingClientRect();
-      const radius = Math.min(height * 0.31, width * 0.225), density = Math.min(devicePixelRatio || 1, 2);
-      const [x, y] = [width, height].map((size) => Math.max(2, Math.round(size * density)));
+      const radius = Math.min(height * 0.33, width * 0.225), fine = Math.min(devicePixelRatio || 1, density);
+      const [x, y] = [width, height].map((size) => Math.max(2, Math.round(size * fine)));
       if (canvas.width !== x || canvas.height !== y) {
         canvas.width = x;
         canvas.height = y;
       }
       gl.viewport(0, 0, x, y);
       gl.uniform2f(at.view, width / 2 / radius, height / 2 / radius);
-      gl.uniform4f(at.state, shown * GAP, shown * TWIST, 1 / (radius * density), time);
+      gl.uniform4f(at.state, shown * GAP, shown * TWIST, 1 / (radius * fine), time);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   };
 
-  let bar = null, wanted = 0, shown = null, clock = 0;
+  /* ---------- the way from year to year ----------
+   * `place` is the year in the middle of the picture, counted from 0, and goes on past the last one. At a year the bar
+   * only creeps, as long as the words below need to be read; then it rolls on to the next. */
 
-  /** The year whose text stands just under the bar. */
-  const read = () => {
-    const line = stage.getBoundingClientRect().bottom + innerHeight * 0.12;
-    const tops = items.map((item) => item.getBoundingClientRect().top);
-    const next = tops.findIndex((top) => top > line);
-    if (next === 0) wanted = Math.max(-0.5, -(tops[0] - line) / innerHeight);
-    else if (next < 0) {
-      const last = items.at(-1).getBoundingClientRect();
-      wanted = items.length - 1 + clamp((line - last.top) / last.height) * 0.9;
-    } else {
-      // rest at each year, then travel on
-      const s = clamp(((line - tops[next - 1]) / (tops[next] - tops[next - 1]) - 0.42) / 0.58);
-      wanted = next - 1 + s * s * (3 - 2 * s);
+  const CREEP = 0.055; // how far it creeps before and after the middle of a year
+  const WAY = 1.5; // seconds to the next year
+  const RESTS = items.map((item) => 1.7 + 0.17 * item.textContent.trim().split(/\s+/).length); // seconds at each year
+  const row = section.querySelector('.rolled-row ol'), stops = [...row.querySelectorAll('button')], button = section.querySelector('.rolled-stop');
+  const which = (n) => ((n % ALL) + ALL) % ALL;
+  let bar = null, place = -0.9, goal = 0, move = null, rest = 0, longer = 0, clock = 0, on = -1;
+  let playing = true, reading = false, frame = 0, seen = 0, last = 0, density = 2, paces = [];
+
+  /** Rolls on, or back, to year number n. */
+  const go = (n, seconds = WAY) => {
+    const pace = move || !playing ? 0 : (2 * CREEP) / RESTS[which(goal)];
+    goal = n;
+    move = { from: place, to: n - CREEP, a: pace * seconds, b: ((2 * CREEP) / RESTS[which(n)]) * seconds, seconds, t: 0 };
+    rest = 0;
+  };
+  const step = (seconds) => {
+    clock += seconds;
+    if (move) {
+      const t = (move.t = Math.min(1, move.t + seconds / move.seconds)), { from, to, a, b } = move, u = 1 - t;
+      place = from * u * u * (1 + 2 * t) + a * t * u * u + to * t * t * (3 - 2 * t) - b * t * t * u;
+      if (t === 1) move = null;
+    } else if (playing && !reading) {
+      const whole = RESTS[which(goal)];
+      rest += seconds;
+      place = Math.min(goal + CREEP, place + ((2 * CREEP) / whole) * seconds);
+      if (rest > whole + longer) {
+        longer = 0;
+        go(goal + 1);
+      }
     }
   };
+  /** Shows the words of the year in the middle, and where it stands among the others. */
+  const say = () => {
+    const now = which(Math.max(0, Math.round(place)));
+    stops[now].style.setProperty('--done', (move ? 0 : clamp(rest / (RESTS[now] + longer))).toFixed(3));
+    if (now === on) return;
+    on = now;
+    items.forEach((item, i) => item.classList.toggle('on', i === on));
+    stops.forEach((stop, i) => {
+      i === on ? stop.setAttribute('aria-current', 'true') : stop.removeAttribute('aria-current');
+      if (i !== on) stop.style.setProperty('--done', i < on ? 1 : 0);
+    });
+    // on a phone the row is wider than the screen: this brings the year to its middle
+    const cell = stops[on].parentElement;
+    if (!row.matches(':active')) row.scrollTo({ left: cell.offsetLeft - (row.clientWidth - cell.offsetWidth) / 2, behavior: 'smooth' });
+  };
 
-  // it is drawn while it is on the screen, also when nobody scrolls: hot steel is never quite still
-  let frame = 0, seen = false, last = 0;
   const draw = (stamp) => {
     frame = 0;
-    if (!bar || !seen || document.hidden) return;
-    const seconds = last ? Math.min(60, stamp - last) / 1000 : 0.016;
+    if (!bar || !seen || document.hidden) return (last = 0);
+    const passed = last ? stamp - last : 16;
     last = stamp;
-    clock += seconds;
-    shown ??= wanted;
-    shown += (wanted - shown) * (1 - Math.exp(-seconds / 0.12));
-    bar(shown, clock);
-    if (!calm.matches || Math.abs(wanted - shown) > 0.0004) wake();
+    if (seen > 0.4) step(Math.min(passed, 60) / 1000);
+    say();
+    bar(place, clock);
+    // a device that is too slow gets a coarser picture
+    if (passed < 400) paces.push(passed);
+    if (paces.length > 20) {
+      if (paces.sort((a, b) => a - b)[10] > 40) density = Math.max(0.6, Math.min(density, devicePixelRatio || 1) * 0.75);
+      paces = [];
+    }
+    if (playing || move) wake();
     else last = 0;
   };
   const wake = () => {
     if (!frame && bar && seen && !document.hidden) frame = requestAnimationFrame(draw);
   };
+
+  const SIGNS = { Pause: 'M6 4h4v16H6zM14 4h4v16h-4z', Play: 'M7 4v16l13-8z' };
+  button.addEventListener('click', () => {
+    playing = !playing;
+    const word = playing ? 'Pause' : 'Play';
+    button.querySelector('span').textContent = word;
+    button.querySelector('path').setAttribute('d', SIGNS[word]);
+    wake();
+  });
+  /** Goes to a year that somebody has chosen, and stays there longer. */
+  const choose = (i) => {
+    const n = Math.floor(Math.max(0, goal) / ALL) * ALL + i;
+    if (n === goal) return;
+    longer = 5;
+    go(n, clamp(0.9 + 0.22 * Math.abs(n - place), 1.1, 2.4));
+    wake();
+  };
+  stops.forEach((stop, i) => stop.addEventListener('click', () => choose(i)));
+  // a link that gets the keyboard's focus brings its year, and the bar waits
+  items.forEach((item, i) => {
+    item.addEventListener('focusin', ({ target }) => {
+      reading = target.matches(':focus-visible');
+      if (reading) choose(i);
+    });
+    item.addEventListener('focusout', () => (reading = false));
+  });
+
+  /* ---------- begin, and what to do when it does not work ---------- */
 
   const plain = () => {
     if (!section.classList.contains('live')) return;
@@ -211,31 +278,33 @@ void main() {
       canvas.remove();
       section.classList.remove('live');
     };
-    window.graphics.steady(section, change, items[clamp(Math.round(shown ?? 0), 0, items.length - 1)]);
+    window.graphics.steady(section, change, items[Math.max(0, on)]);
   };
   const start = async () => {
     await (document.fonts?.load('700 40px "Mona Sans"').catch(() => {}) ?? null);
     bar = await makeBar();
-    read();
     wake();
   };
   window.graphics.lasting(canvas, { stop: () => (bar = null), again: start, plain });
+  go(0, 2.2); // the first year rolls in as soon as the bar is seen
+  say();
   start().catch(plain);
 
   new IntersectionObserver((entries) => {
-    seen = entries.at(-1).isIntersecting;
-    last = 0;
+    seen = entries.at(-1).isIntersecting ? Math.max(0.01, entries.at(-1).intersectionRatio) : 0;
+    if (!seen && place > ALL) (place -= ALL * Math.floor(goal / ALL)), (goal = which(goal)), (move = null); // the numbers stay small
     wake();
-  }, { rootMargin: '10% 0px' }).observe(section);
+  }, { threshold: [0, 0.2, 0.41, 0.6, 1] }).observe(stage);
   document.addEventListener('visibilitychange', wake);
-  const moved = () => {
-    read();
-    wake();
-  };
-  addEventListener('scroll', moved, { passive: true });
-  addEventListener('resize', moved);
-  section.addEventListener('bar:still', ({ detail }) => { // for the checks: one year at a time
-    shown = wanted = detail.at;
-    bar?.(shown, clock);
+  addEventListener('resize', () => {
+    if (bar && seen) bar(place, clock);
+  });
+  section.addEventListener('bar:still', ({ detail }) => { // for the checks and for pictures: one place, standing still
+    playing = false;
+    move = null;
+    place = detail.at;
+    goal = Math.round(place);
+    say();
+    bar?.(place, clock);
   });
 })();

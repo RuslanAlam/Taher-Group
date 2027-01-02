@@ -10,7 +10,7 @@
  *                                   in the background: stops, asks for it back and draws again, or
  *                                   leaves the still pictures if it does not come back
  * graphics.steady(part, change, at) changes a part of the page while the reader stays in place: at the
- *                                   element `at` if they are in that part, or where they are below it
+ *                                   element `at` if they were reading it, or where they are below the part
  */
 window.graphics = (canvas, kind, options) => {
   const gl = canvas.getContext(kind, { ...options, failIfMajorPerformanceCaveat: true });
@@ -48,7 +48,8 @@ window.graphics.lasting = (canvas, { stop, again, plain }) => {
 };
 window.graphics.steady = (part, change, at) => {
   const before = part.getBoundingClientRect();
+  const seen = () => at.getBoundingClientRect().top < innerHeight && at.getBoundingClientRect().bottom > 0, read = seen();
   change();
   if (before.bottom < innerHeight / 2) scrollBy({ top: part.getBoundingClientRect().bottom - before.bottom, behavior: 'instant' });
-  else if (before.top < 0) at.scrollIntoView({ block: 'center', behavior: 'instant' });
+  else if (before.top < 0 || (read && !seen())) at.scrollIntoView({ block: 'center', behavior: 'instant' });
 };

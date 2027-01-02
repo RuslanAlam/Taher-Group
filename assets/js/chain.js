@@ -1197,17 +1197,8 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   const blend = (a, b, t) => a.map((x, i) => mix(x, b[i], t));
 
   let lenses, frames, way, tall; // way: how far the mill is from the beach, for the drive of the truck
-  /** Puts the two ways to follow the film on the lower part of its first picture, below the ship's name. */
-  const putWays = () => {
-    const box = stage.getBoundingClientRect(), text = steps[0].querySelector('.chain-text').getBoundingClientRect(), wide = box.width > box.height;
-    const top = head.querySelector('nav').getBoundingClientRect().bottom - head.getBoundingClientRect().top;
-    chain.style.setProperty('--x', `${round(wide ? (text.right - box.left + box.width) / 2 : box.width / 2)}px`);
-    const end = wide ? box.height - 84 : text.top - box.top;
-    chain.style.setProperty('--y', `${round(min(mix(top, end, 0.73), end - ways.offsetHeight / 2 - 10))}px`);
-  };
   /** Where the photographs stand at each step: beside the words on a wide screen, above them on a tall one. */
   const measure = () => {
-    putWays();
     const w = stage.clientWidth, h = stage.clientHeight, left = stage.getBoundingClientRect().left;
     tall = w < h;
     const words = steps.map((step) => step.querySelector('.chain-text p').getBoundingClientRect().right - left);
@@ -1494,7 +1485,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   };
 
   /* ---------- the film ----------
-   * `now` is its time in seconds. At the beginning it waits, with two ways to follow it on the picture: a button
+   * `now` is its time in seconds. At the beginning it waits, with two ways to follow it under its first words: a button
    * that plays it, while it is on the screen, and scrolling, which moves it on or back at any time.
    * The page is longer than the screen by as much as the film still has to go: who scrolls through sees all of it,
    * and who has watched it goes straight on to the rest of the page. Nothing scrolls the page but the reader. */
@@ -1681,7 +1672,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   steps.forEach((step, k) => {
     step.addEventListener('focusin', (event) => {
       if (over) return;
-      reading = event.target.matches(':focus-visible');
+      reading = event.target.matches(':focus-visible') && !ways.contains(event.target);
       if (reading && !step.classList.contains('on')) seek(RESTS[k]);
     });
     step.addEventListener('focusout', () => {
@@ -1793,7 +1784,6 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   ways.hidden = false;
   fitPage();
   say();
-  putWays();
   document.addEventListener('visibilitychange', wake);
   new IntersectionObserver((entries) => {
     share = entries.at(-1).intersectionRatio; // the newest: several can arrive at once

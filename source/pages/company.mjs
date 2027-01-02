@@ -7,7 +7,7 @@ import { industryPath } from './industry.mjs';
 const plainLink = ({ url, label }) => html`<a class="link" href="${url}">${label}</a>`;
 
 export const companyPage = (id) => (tools) => {
-  const { to, pic, plate, figure } = tools;
+  const { to, pic, plate, figure, row } = tools;
   const c = company(id);
   const p = profiles[id];
   return {
@@ -36,6 +36,8 @@ ${opening({
 </section>
 
 ${p.wide && html`<div class="wide">${figure(p.wide.photo, p.wide.alt, p.wide.caption, { sizes: '(min-width: 60rem) 100vw, 98vw' })}</div>`}
+
+${p.row && html`<div class="wrap photo-pair">${row(p.row)}</div>`}
 
 ${p.quote && html`
 <section class="band navy">

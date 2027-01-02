@@ -1,62 +1,60 @@
-/** The dates on Our Story. "home" marks the dates shown on the front page. */
+/**
+ * The years of "Our story" on the front page. They stand on a steel bar that rolls on by itself (bar.js), and what was
+ * founded in each year pops up below it. Short words: each year is on the screen for a few seconds.
+ * photo   shown beside the words on a laptop
+ */
 export const history = [
   {
     year: '1960',
     title: 'A construction firm',
     text: 'The late Abdul Hakim founds the family’s construction firm in Chattogram.',
-    home: 'The late Abdul Hakim founds a construction firm.',
   },
   {
     year: '1977',
-    title: 'A foundation',
-    text: 'The Alhaj Mostafa-Hakim Welfare Foundation is established. Its work now covers colleges, schools, hospitals and places of worship.',
+    title: 'The welfare foundation',
+    text: 'The Alhaj Mostafa-Hakim Welfare Foundation is established. Today it supports colleges, schools, hospitals and places of worship.',
     link: { path: 'community/', label: 'Community' },
-    home: 'The family’s welfare foundation is established.',
   },
   {
     year: '1984',
-    title: 'Ships and steel',
-    text: 'Abdul Hakim’s sons take the business into ship recycling. In the same year they open its first steel mill, Golden Iron Works.',
-    home: 'Ship recycling begins, and the first steel mill opens.',
+    title: 'Ship recycling and Golden Iron Works',
+    text: 'Abdul Hakim’s sons take the business into ship recycling. In the same year they open its first steel mill.',
+    link: { path: 'industries/ship-recycling/', label: 'Ship recycling' },
   },
   {
     year: '1987',
-    title: 'A second mill',
-    text: 'Golden Steel Alloy Works opens.',
+    title: 'Golden Steel Alloy Works',
+    text: 'A second steel mill opens.',
+    link: { path: 'industries/steel/', label: 'Steel' },
   },
   {
     year: '2006',
-    title: 'Textiles',
-    text: 'Eagle Star Textile Mills, founded in the early 1970s, joins the group.',
-    photo: 'yarn',
-    alt: 'Three cones of white yarn',
-    caption: 'Yarn, one of the mill’s products',
-    cutout: true,
+    title: 'Eagle Star Textile Mills',
+    text: 'The textile mill, founded in the early 1970s, joins the group.',
+    link: { path: 'industries/textiles-jute/', label: 'Textiles and jute' },
+    photo: 'yarn-store',
+    alt: 'Large cones of white yarn, with more of them in the dark behind',
   },
   {
     year: '2017',
     title: 'Golden Ispat',
-    text: 'An automatic rolling mill opens at Kumira, Sitakunda. Golden Ispat makes its own billets and rolls them into reinforcing bar.',
+    text: 'An automatic rolling mill opens at Kumira, Sitakunda. It makes its own billets and rolls them into reinforcing bar.',
     link: { path: 'industries/golden-ispat/', label: 'Golden Ispat' },
-    photo: 'ispat-gate',
-    alt: 'The gate of Golden Ispat at Kumira: a long blue gate with the name in orange, the office building and the mill behind it',
-    caption: 'The gate of Golden Ispat, Kumira',
-    home: 'Golden Ispat opens at Kumira.',
+    photo: 'ispat-factory',
+    alt: 'The whole Golden Ispat factory from the side: the white office with its name board and the long mill hall',
   },
   {
     year: '2021',
     title: 'H.M. Steel',
-    text: 'H.M. Steel & Industry begins production at Juldha, Karnaphuli, in March. In August the foundation opens a 50-bed Covid-19 isolation centre in North Kattali.',
+    text: 'The family’s newest steel mill begins production at Juldha, Karnaphuli.',
     link: { path: 'industries/hm-steel/', label: 'H.M. Steel' },
-    photo: 'mill-hall',
-    alt: 'Inside the H.M. Steel mill: a yellow overhead crane lifts a bundle of steel bar above stacks of finished bar',
-    caption: 'The finishing hall at H.M. Steel',
-    home: 'H.M. Steel begins production at Juldha.',
+    photo: 'mill-aerial',
+    alt: 'The H.M. Steel mill from the air: a long blue hall among fields and trees',
   },
   {
     year: '2022',
     title: 'H.M. Oxygen',
-    text: 'An oxygen plant opens at Juldha in May to supply hospitals and industry.',
+    text: 'An oxygen plant opens at Juldha to supply hospitals and industry.',
     link: { path: 'industries/industrial-gases/', label: 'Industrial gases' },
   },
   {
@@ -66,6 +64,5 @@ export const history = [
     link: { path: 'sustainability/', label: 'Sustainability' },
     photo: 'yard-court',
     alt: 'The paved court and the light blue building of Taher & Company’s yard, with safety markings on the ground',
-    caption: 'Taher & Company’s yard at Sitalpur',
   },
 ];

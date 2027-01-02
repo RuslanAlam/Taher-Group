@@ -1,29 +1,36 @@
 # Where the pictures come from
 
 The photographs show the group's own ships, companies, people and institutions. Most were
-supplied by the family or published on the companies' own websites. They were resized, small
-ones were gently enlarged, and their colours were corrected. Where more was done to a
-picture, the tables below say so.
+supplied by the family or published on the companies' own websites. They were resized and their
+colours were corrected. Small or blurry ones were enlarged and cleared a little: the clearer
+version is always mixed with the original, and faces come from the original. Where more was
+done to a picture, the tables below say so.
 
-On a laptop a photograph fills its frame. On a phone it is shown whole.
+On a laptop a photograph fills its frame, but a row of trucks is always shown whole, and so is
+the back of a ship. On a phone every photograph is shown whole.
 
 ## Supplied by the family, December 2026 and January 2027
 
 | Picture | Shows |
 | --- | --- |
-| `yard-front` | The front of Taher & Company's ship recycling yard, with two ships behind it |
+| `yard-front` | The front of Taher & Company's ship recycling yard, with two ships behind it. Enlarged from 372 by 169 pixels; the sky was evened out |
 | `yard-court` | The court and the light blue office of Taher & Company's yard |
 | `yard-drill` | A drill with the water hose at Taher & Company's yard |
-| `shahin-yard`, `shahin-office` | Two photographs with Mohammed Shahin Alam. Made brighter and a little clearer; the faces were not changed |
+| `yard-inspection` | A compliance inspection at the yard |
+| `forum-2026` | At the TradeWinds Ship Recycling Forum, Turkey 2026. Not changed |
+| `golf-tournament` | The 5th Golden Ispat & H.M. Steel Golf Tournament, December 2023, sponsored by the two companies |
+| `medical-room` | The medical room at Taher & Company's yard. The photographer's reflection in the glass door was taken out |
+| `yard-board` | The project management board of Taher & Company and the yard's ambulance. The lower edge was trimmed, and the number plate cannot be read |
+| `steel-plates` | Steel plates in many sizes, stored in a hall. Sent by the family for the recycling process; where it was taken is not known |
 | `atban` | The tanker Atban on the beach. The picture had been pressed flat; it has its true proportions again. Round the ship the sky and the sand were continued: `atban-wide` and `atban-tall` are the cuts for laptops |
-| `atban-stern` | The Atban from behind, with her name, her home port and her number on the stern. Enlarged from 720 by 397 pixels |
+| `atban-stern` | The Atban from behind, with her name, her home port and her number on the stern. Enlarged from 720 by 397 pixels. The photograph ended right at the left corner of her stern. To show her whole back, the frame was widened, the last small piece of that corner was completed after the other side, sky and water were continued round her, and the burnt-out sky is a pale blue. Her name, port and number are the letters of the photograph |
 | `em-vitality` | The tanker EM Vitality from her bow, photographed in front of the ship recycling yard. By the family's word, the photographer works for their company and the picture is theirs. Enlarged from 600 by 450 pixels. It is also published at shipspotting.com/photos/3245983 |
 | `ship-hook`, `ship-cut`, `ship-lift`, `ship-block` | A crane lifts the first block off the bow of a ship, October 2023. Four photographs out of one picture; the time stamps were taken out |
 | `ship-hold`, `ship-side`, `ship-stern` | Ships at later stages of recycling. Three photographs out of one picture; a time stamp was taken out |
 | `safety-classroom` | Safety training at Taher & Company. The mark of the camera was taken out |
 | `safety-extinguisher` | A drill with fire extinguishers in a yard |
 | `safety-eye-wash` | The eye wash station at Taher & Company's yard |
-| `dab-station`, `dab-night`, `dab-sign`, `dab-trucks` | The DAB filling station at Kumira and the DAB trucks. The photographer is not known. Passers-by, a heap of bricks, price lists, a board with a portrait, the prints of a film and the number plates were taken out |
+| `dab-station`, `dab-night`, `dab-sign`, `dab-trucks` | The DAB filling station at Kumira and the DAB trucks. The photographer is not known. Passers-by, a heap of bricks, price lists, a board with a portrait, the prints of a film and the number plates were taken out. So was the slice of a truck at the left edge of `dab-sign` and `dab-trucks`: every truck in the pictures is whole. `dab-trucks-tall` is the same photograph with more sky above it, for a tall frame on laptops |
 | `trawler` | A fishing trawler at sea. Sent by the family as a picture of one of its own trawlers |
 | `cattle` | Cattle at a feeding trough. Sent by the family as a picture of its own cattle |
 | `golden-bricks` | Stacked bricks inside the Golden Bricks factory |
@@ -45,9 +52,7 @@ more. Save them under the same names.
 | `bagan-bari-street` | The same building, seen from the street. Wires and an aerial dish were taken out |
 | `mostafa-hakim-valley` | Mostafa Hakim Valley: the building of `cut-home`, with a plain sky put behind it |
 
-Some also have a `…-wide` or `…-tall` cut for laptops. The site names Google Street View at the
-foot of each page that shows one of these pictures, until photographs taken by the family take
-their place.
+Some also have a `…-wide` or `…-tall` cut for laptops.
 
 ## From the companies' websites
 
@@ -58,7 +63,7 @@ their place.
 | `rolling-line`, `billets` | Rolling line at H.M. Steel | hmsteel.com.bd/production-process |
 | `testing-lab`, `testing-machine` | H.M. Steel laboratory | hmsteel.com.bd/quality-assurance |
 | `golden-ispat-bars`, `golden-ispat-name` | Golden Ispat bar, and a close view of the name rolled into it | goldenispat.com |
-| `iso-award` | ISO certificate ceremony, June 2018 | goldenispat.com/news-event |
+| `iso-award` | ISO certificate ceremony, June 2018. Enlarged from 644 by 362 pixels | goldenispat.com/news-event |
 | `chairman`, `managing-director` | M. A. Taher, Mohammad Manjur Alam | goldenispat.com/message |
 | `director-…` | The directors | goldenispat.com/about-us/board-of-directors |
 | `foundation-…` | Ramadan food distribution | mostafahakim.com/gallery |
@@ -79,17 +84,16 @@ These pictures have no background. Nothing in them is drawn.
 | `cut-cement-bricks` | A bag of Mostafa-Hakim cement and bricks | as `cement-bag` and `bricks` |
 | `cut-home` | Mostafa Hakim Valley | Google Street View, sent by the family. Power lines, washing, a banner and notices were taken out |
 
-The pages that show photographs by NeonVids or from Google Street View name them in the
-small print at the foot. Google's own terms do not normally allow such use: replace these
-pictures with the family's own photographs as soon as there are some. To do that, save the
-new picture under the same name, and take `credit` out of its line in
+Google's own terms do not normally allow such use of Street View. Replace these pictures, and
+those by NeonVids, with the family's own photographs as soon as there are some: save the new
+picture under the same name. Which ones they are is noted as `credit` in
 `source/content/images.json`.
 
 ## Made for this website
 
 | Picture | What it is |
 | --- | --- |
-| `view-cylinders` | A 3D view, not a photograph: there is no good photograph of the cylinders yet. They follow the small picture on mostafahakim.com. Each page with this view says so |
+| `view-cylinders` | A 3D view, not a photograph: there is no good photograph of the cylinders yet. They follow the small picture on mostafahakim.com. The pages on products and on industrial gases say “3D view” below it |
 | `film/…` | The opening: six of the photographs above, as `…-wide` for laptops and whole for phones. Round the Atban, the sky and the sand were continued to fill a laptop's screen. The files called `…-map` say how near each part of a picture is; the movement is added on the screen |
 | `chain/…` | What the film "From our ship to our skyline" is made of, all cut from real photographs: the Atban and the beach, the rolling line of H.M. Steel (from `rolling-line`), the Golden Ispat bars (from `golden-ispat-bars`), and the apartment buildings at Bagan Bari with their plot (from `bagan-bari`; the plot without the building was painted in). The DAB truck is `cut-truck`. The steel frames inside the hull and the building are drawn, and so is the crane, after the one in `ship-hook` and `ship-hold` |
 | `yarn-store` | Cones of yarn in a dark room, composed from `yarn`: the cones in front are the photograph, those behind them are the same cones, out of focus |

@@ -2,6 +2,7 @@
  * The companies that have a page of their own (industries/<id>/).
  * photo   the large picture at the top
  * real    a photograph beside the history
+ * wide    a photograph across the whole window; row: two side by side, for smaller originals
  * next    the two companies shown at the end of the page
  */
 import { imoList } from './companies.mjs';
@@ -156,11 +157,10 @@ export const profiles = {
       ['Valid until', '29 October 2030'],
     ],
     heading: 'The yard',
-    wide: {
-      photo: 'yard-front',
-      alt: 'The wide paved court in front of Taher & Company’s yard, with two ships on the beach behind it',
-      caption: 'The front of the yard, with two ships on the beach',
-    },
+    row: [
+      ['yard-front', 'The wide paved court in front of Taher & Company’s yard, with two ships on the beach behind it', 'The front of the yard, with two ships on the beach'],
+      ['yard-board', 'The project management board of Taher & Company Limited, with lists for the workers and the dangers of each job, and a white ambulance beside it', 'The project management board, and the yard’s ambulance'],
+    ],
     history: [
       'The family has worked in ship recycling since 1984. At the yard, ships at the end of their working lives are taken apart, and their steel goes back into use. Mohammed Shahin Alam leads this work today.',
       'The Bangladesh Ship Recycling Board has authorised the yard under the Hong Kong Convention, the international treaty on safe ship recycling. The International Maritime Organization includes it in its list of authorised yards.',
@@ -168,7 +168,7 @@ export const profiles = {
     ],
     quality: {
       title: 'Safety at the yard',
-      text: 'Workers learn the safety rules in the classroom and train together with the fire hose. An eye wash station stands beside the court.',
+      text: 'Workers learn the safety rules in the classroom and train together with the fire hose. A medical room, an ambulance and an eye wash station stand ready.',
       more: { path: 'industries/ship-recycling/#safety', label: 'Safety and compliance in our yards' },
       photo: 'yard-drill',
       alt: 'Workers in helmets and orange suits aim a fire hose across Taher & Company’s yard',

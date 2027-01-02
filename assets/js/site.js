@@ -209,6 +209,19 @@
     { passive: true },
   );
 
+  /* ---------- the industries on the front page: plates that slide over each other ---------- */
+
+  // who goes through the links with the keyboard sees the whole plate, before the next one covers it
+  const stack = document.querySelector('.plates-stack');
+  stack?.addEventListener('focusin', ({ target }) => requestAnimationFrame(() => {
+    const plates = [...stack.children], at = plates.findIndex((plate) => plate.contains(target));
+    const { position, top } = getComputedStyle(plates[at]);
+    if (!target.matches(':focus-visible') || position !== 'sticky') return;
+    const place = plates.slice(0, at).reduce((sum, plate) => sum + plate.offsetHeight, stack.getBoundingClientRect().top);
+    const inside = target.getBoundingClientRect().top - plates[at].getBoundingClientRect().top;
+    scrollBy({ top: place - Math.max(parseFloat(top), 100 - inside), behavior: 'instant' });
+  }));
+
   /* ---------- movement ---------- */
 
   if (!calm && 'IntersectionObserver' in window) {
@@ -271,7 +284,6 @@
     (document.fonts?.ready ?? Promise.resolve()).then(() => once(headings, { rootMargin: '0px 0px -14% 0px' }, roll));
 
     // on a phone the industries cover each other like plates in a stack, so all are made equally tall
-    const stack = document.querySelector('.plates-stack');
     if (stack) {
       let width;
       const level = () => {

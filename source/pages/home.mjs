@@ -16,6 +16,7 @@ export const nameLink = (to, c) =>
 /** The colours of the industries, one after the other. */
 const tones = ['navy', 'sheet', 'navy', 'green', 'sheet', 'navy', 'sheet', 'green'];
 const play = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500v19L21 12z"/></svg>');
+const pause = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>');
 const arrow = raw('<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13.500l7 7 7-7"/></svg>');
 
 const filmFile = (scene, cut, width) => `assets/img/film/${scene.id}-${cut}-${width}.webp`;
@@ -54,11 +55,11 @@ const opening = ({ to }) => {
 };
 
 export const home = (tools) => {
-  const { to, pic, plate, figure } = tools;
+  const { to, pic, plate } = tools;
   return {
     title: null,
     page: 'home',
-    scripts: ['film', 'chain'],
+    scripts: ['film', 'bar', 'chain'],
     body: html`${opening(tools)}
 
 <section class="band tale" id="story" data-tab="story" aria-labelledby="story-title">
@@ -66,19 +67,33 @@ export const home = (tools) => {
     <h2 id="story-title" data-roll>Our story</h2>
     <p class="huge" data-words>It began in 1960, when the late Abdul Hakim founded a construction firm in Chattogram. His sons took it into ships and steel. Today our family enterprise brings together industrial businesses and long-standing community initiatives.</p>
   </div>
-  <div class="wrap tale-years">
-    ${figure('yard-front', 'The wide paved court in front of Taher & Company’s yard, with two ships on the beach behind it', 'The front of Taher & Company’s yard, with two ships on the beach', { sizes: '(min-width: 60rem) 48vw, 90vw' })}
-    <ol>${history.filter((h) => h.home).map((h) => html`<li><b>${h.year}</b><span>${h.home}</span></li>`)}</ol>
+  <div class="rolled navy" data-rolled role="group" aria-label="The years since 1960">
+    <script>{ const s = document.currentScript.parentElement; s.gl = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : window.graphics?.(document.createElement('canvas'), 'webgl', { alpha: true, antialias: false, depth: false }); s.classList.toggle('live', Boolean(s.gl)); }</script>
+    <div class="rolled-stage"></div>
+    <div class="wrap rolled-row">
+      <ol>${history.map((h) => html`<li><button type="button">${h.year}<span class="sr">, ${h.title}</span></button></li>`)}</ol>
+      <button class="rolled-stop" type="button">${pause}<span>Pause</span></button>
+    </div>
+    <ol class="wrap rolled-items">
+      ${history.map((h, i) => html`
+      <li data-year="${h.year}"${(h.photo || !i) && html` class="${[h.photo && 'pictured', !i && 'on'].filter(Boolean).join(' ')}"`}>
+        <h3><span class="when">${h.year}</span> ${h.title}</h3>
+        <div class="year-text">
+          <p class="large">${h.text}</p>
+          ${h.link && html`<p><a class="link" href="${to(h.link.path)}">${h.link.label}</a></p>`}
+        </div>
+        ${h.photo && html`<div class="year-photo">${pic(h.photo, h.alt, { sizes: '(min-width: 60rem) 26vw, 90vw' })}</div>`}
+      </li>`)}
+    </ol>
   </div>
-  <div class="wrap aims">
-    ${purpose.filter((p) => p.home).map((p) => html`
+  <div class="wrap aims" id="purpose">
+    ${purpose.map((p) => html`
     <figure>
       <h3>${p.title}</h3>
       <blockquote><p>“${p.quote}”</p></blockquote>
-      <figcaption>${p.by}</figcaption>
+      <figcaption>${out(p.url, p.by)}</figcaption>
     </figure>`)}
   </div>
-  <p class="wrap"><a class="button" href="${to('story/')}">The whole story</a></p>
 </section>
 
 <section class="band navy board" id="board" data-tab="story" aria-labelledby="board-title">
@@ -86,7 +101,7 @@ export const home = (tools) => {
     <div class="board-head">
       <h2 id="board-title" data-roll>Led by the family</h2>
       <p class="large">The chairman, the managing director and the directors of our companies.</p>
-      <p><a class="button" href="${to('story/#leadership')}">Chairman and directors</a></p>
+      <p><a class="button" href="${to('leadership/')}">Chairman and directors</a></p>
     </div>
     <ul class="leads">
       ${leads.map((p) => html`
@@ -103,7 +118,7 @@ export const home = (tools) => {
         <h3>${p.name}</h3>
         <p>${p.short}</p>
       </li>`)}
-      <li class="faces-more"><a href="${to('story/#boards')}">Boards by company</a></li>
+      <li class="faces-more"><a href="${to('leadership/#boards')}">Boards by company</a></li>
     </ul>
   </div>
 </section>
@@ -121,18 +136,18 @@ export const home = (tools) => {
         </ol>
       </nav>
     </div>
-    <div class="chain-ways" hidden>
-      <button type="button">${play}<span>Watch the film</span></button>
-      <button type="button">${arrow}<span>or scroll slowly</span></button>
-    </div>
     <ol class="chain-steps">
-      ${chain.map((step) => html`
+      ${chain.map((step, i) => html`
       <li class="chain-step${step.night && ' navy'}" id="step-${step.id}">
         <div class="chain-still">${pic(step.photo, step.alt, { sizes: '(min-width: 60rem) 60vw, 94vw' })}</div>
         <div class="chain-text">
           <h3>${step.title}</h3>
           <p>${step.text}</p>
           <p class="chain-more"><a class="link" href="${to(step.link.path)}">${step.link.label}</a></p>
+          ${!i && html`<div class="chain-ways" hidden>
+            <button type="button">${play}<span>Watch the film</span></button>
+            <button type="button">${arrow}<span>or scroll <span>slowly</span></span></button>
+          </div>`}
         </div>
       </li>`)}
     </ol>
@@ -154,7 +169,7 @@ export const home = (tools) => {
         <p>${sector.text}</p>
         <ul class="names">${sector.companies.map((c) => nameLink(to, c))}${sector.fields?.map((f) => html`<li><a href="${to(`${industryPath(sector.id)}#${f.id}`)}">${f.name}</a></li>`)}</ul>
       </div>
-      <div class="plate-photo">${pic(photo, alt, { fill: 55, phone: '94vw', cut: 'tall' })}</div>
+      <div class="plate-photo">${pic(photo, alt, { fill: 55, least: 58, phone: '94vw', cut: 'tall' })}</div>
     </article>`;
     })}
   </div>
@@ -191,9 +206,9 @@ export const home = (tools) => {
 <section class="giving green" data-tab="community" aria-labelledby="giving-title">
   <div class="giving-photo">${plate('college', 'The buildings of Al-Haj Mostafa Hakim Degree College around a paved court', { sizes: '100vw' })}</div>
   <div class="wrap giving-text">
-    <h2 id="giving-title" data-roll>A foundation since 1977</h2>
+    <h2 id="giving-title" data-roll>More than 120 philanthropic initiatives</h2>
     <div>
-      <p class="large">The Alhaj Mostafa-Hakim Welfare Foundation and the Alhaj Hosne Ara Manjur Welfare Trust support colleges, schools, hospitals, places of worship and relief work in Chattogram and beyond.</p>
+      <p class="large">The Alhaj Mostafa-Hakim Welfare Foundation, established in 1977, and the Alhaj Hosne Ara Manjur Welfare Trust support colleges, schools, hospitals, places of worship and relief work in Chattogram and beyond.</p>
       <p>The picture shows <a class="link" href="${to('community/#college')}">Al-Haj Mostafa Hakim Degree College</a> in North Kattali.</p>
       <p class="buttons"><a class="button" href="${to('community/')}">Our philanthropic initiatives</a><a class="button line" href="${to('community/institutions/')}">Find an institution</a></p>
     </div>
