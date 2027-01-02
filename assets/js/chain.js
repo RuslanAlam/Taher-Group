@@ -1339,9 +1339,10 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     // the right end of the beach, behind the crane, meets the left end of the mill
     const endOf = ([x, offset], u, camera) => offset + (x * (u - camera.u)) / camera.f;
     way = endOf(lenses[2], 2830, SHIP) - endOf(lenses[3], 40, MILL);
+    const start = (room) => max(room[2] - h * 0.03, below + 6); // the picture begins clear of the names of the steps
     frames = rooms.map((room, k) => tall
       ? [-0.3, -0.2, 1 - room[3] / h, 1 - room[3] / h + 0.09, 1 - (room[2] + 46) / h, 1 - (room[2] - 4) / h]
-      : [(words[k] + 4) / w, (words[k] + 4) / w + (k === 4 ? 0.06 : 0.13), -0.3, -0.2, 1 - (room[2] + h * 0.07) / h, 1 - (room[2] - h * 0.03) / h]);
+      : [(words[k] + 4) / w, (words[k] + 4) / w + (k === 4 ? 0.06 : 0.13), -0.3, -0.2, 1 - max(room[2] + h * 0.07, start(room) + 40) / h, 1 - start(room) / h]);
   };
 
   /** For still pictures: no words, and the given box of the ship's photograph fills the stage. */
