@@ -299,7 +299,7 @@ export const sectors = [
     was: ['fisheries', 'agro'],
     photo: ['trawler', 'A fishing trawler at sea, with a net on each side and gulls behind it'],
     name: 'Fisheries and agro',
-    text: 'We have three fishing trawlers and sell the catch. The cattle we keep are mainly for our own family.',
+    text: 'We have three fishing trawlers and sell the catch. We keep our cattle for our own family and to distribute through our philanthropic work.',
     second: ['cattle', 'Black and white cattle eat from a long trough in an airy shed'],
     also: ['fish', 'fishing', 'trawler', 'boat', 'sea', 'agriculture', 'cattle', 'cows', 'livestock'],
     page: false,
