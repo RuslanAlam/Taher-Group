@@ -13,8 +13,20 @@ export const shortName = (name) => name.replace(/ Limited$/, '').replace(/^Alhaj
 export const nameLink = (to, c) =>
   html`<li><a href="${to(c.page ? `industries/${c.id}/` : `industries/#${c.id}`)}">${shortName(c.name)}</a></li>`;
 
+/** What somebody is, in a few words: a sentence on a laptop, and on a phone a line for each company. */
+const brief = (short) => html`<p class="brief">${short.map(([post, ...names], i) => html`${i > 0 && html`<span class="join">; </span>`}<span class="post">${post}</span>${names.map((name, n) => html`<span class="join">${n && n === names.length - 1 ? ' and ' : ', '}</span><span>${name}</span>`)}`)}</p>`;
+
 /** The colours of the industries, one after the other. */
 const tones = ['navy', 'sheet', 'navy', 'green', 'sheet', 'navy', 'sheet', 'green'];
+
+/*
+ * The photograph of an industry fills a box beside the words: 58% of the window wide, as high as the window, at most
+ * 64rem. Where that box is no wider than this many times its height, the tall cut of the photograph is shown. In wider
+ * ones the tall cut would lose its top (a roof, a sign), so they get the whole photograph.
+ */
+const tall = { atban: 1.5, 'dab-trucks': 1.28, 'bagan-bari': 1.08, 'golden-oxygen': 1.08, 'yarn-store': 1.08 };
+const windows = (share) =>
+  `(min-width: 60rem) and (max-width: ${Math.floor((share * 64) / 0.58)}rem) and (min-height: 36rem) and (max-aspect-ratio: ${Math.floor((share / 0.58) * 100)}/100)`;
 const play = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500v19L21 12z"/></svg>');
 const pause = raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>');
 const arrow = raw('<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13.500l7 7 7-7"/></svg>');
@@ -100,7 +112,7 @@ export const home = (tools) => {
   <div class="wrap board-grid">
     <div class="board-head">
       <h2 id="board-title" data-roll>Led by the family</h2>
-      <p class="large">The chairman, the managing director and the directors of our companies.</p>
+      <p class="large">The chairman, the managing directors and the directors of our companies.</p>
       <p><a class="button" href="${to('leadership/')}">Chairman and directors</a></p>
     </div>
     <ul class="leads">
@@ -108,7 +120,7 @@ export const home = (tools) => {
       <li>
         ${plate(p.photo, p.alt, { sizes: '(min-width: 60rem) 28vw, 50vw' })}
         <h3>${p.name}</h3>
-        <p>${p.short}</p>
+        ${brief(p.short)}
       </li>`)}
     </ul>
     <ul class="faces" aria-label="Directors">
@@ -116,7 +128,7 @@ export const home = (tools) => {
       <li>
         ${pic(`director-${p.id}`, '', { sizes: '(min-width: 60rem) 12vw, (min-width: 44rem) 22vw, 30vw' })}
         <h3>${p.name}</h3>
-        <p>${p.short}</p>
+        ${brief(p.short)}
       </li>`)}
       <li class="faces-more"><a href="${to('leadership/#boards')}">Boards by company</a></li>
     </ul>
@@ -162,14 +174,15 @@ export const home = (tools) => {
   <div class="plates-stack">
     ${sectors.map((sector, i) => {
       const [photo, alt] = sector.photo;
+      const own = sector.page !== false; // the last one has no page and no links, but a second photograph
       return html`
-    <article class="plate ${tones[i]}">
+    <article class="plate ${tones[i]}${!own && ' both'}">
       <div class="plate-text">
-        <h3><a href="${to(industryPath(sector.id))}">${sector.name}</a></h3>
+        <h3>${own ? html`<a href="${to(industryPath(sector.id))}">${sector.name}</a>` : sector.name}</h3>
         <p>${sector.text}</p>
-        <ul class="names">${sector.companies.map((c) => nameLink(to, c))}${sector.fields?.map((f) => html`<li><a href="${to(`${industryPath(sector.id)}#${f.id}`)}">${f.name}</a></li>`)}</ul>
+        ${own ? html`<ul class="names">${sector.companies.map((c) => nameLink(to, c))}</ul>` : plate(...sector.second, { sizes: '(min-width: 60rem) 38vw, 90vw', plate: 'plate-second' })}
       </div>
-      <div class="plate-photo">${pic(photo, alt, { fill: 55, least: 58, phone: '94vw', cut: 'tall' })}</div>
+      <div class="plate-photo">${pic(photo, alt, { fill: 55, least: 58, phone: '94vw', ...(tall[photo] && { cut: 'tall', media: windows(tall[photo]) }) })}</div>
     </article>`;
     })}
   </div>

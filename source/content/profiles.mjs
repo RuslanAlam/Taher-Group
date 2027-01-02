@@ -162,7 +162,7 @@ export const profiles = {
       ['yard-board', 'The project management board of Taher & Company Limited, with lists for the workers and the dangers of each job, and a white ambulance beside it', 'The project management board, and the yard’s ambulance'],
     ],
     history: [
-      'The family has worked in ship recycling since 1984. At the yard, ships at the end of their working lives are taken apart, and their steel goes back into use. Mohammed Shahin Alam leads this work today.',
+      'The family has worked in ship recycling since 1984. At the yard, ships at the end of their working lives are taken apart, and their steel goes back into use. Mohammed Shahin Alam, the managing director, leads this work today.',
       'The Bangladesh Ship Recycling Board has authorised the yard under the Hong Kong Convention, the international treaty on safe ship recycling. The International Maritime Organization includes it in its list of authorised yards.',
       'Our second authorised yard, H.M. Shipping Lines, is also at Sitalpur.',
     ],

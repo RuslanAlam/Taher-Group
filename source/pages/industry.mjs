@@ -73,12 +73,23 @@ const last = ({ to, figure }, { picture: [name, alt, caption], title, text, link
     </div>
   </div>`;
 
+/** Who leads: the first of them with the photographs beside them, then the others. */
+const helm = (tools, { id, title, people: [first, ...others], pictures, links }) => html`
+<section class="part helm-part" id="${id}" aria-labelledby="${id}-title">
+  <h2 id="${id}-title">${title}</h2>
+  <ul class="helm">${person(tools, first)}</ul>
+  ${tools.block(pictures)}
+  <ul class="helm">${others.map((x) => person(tools, x))}</ul>
+  <ul class="part-links">${links.map((x) => link(tools.to, x))}</ul>
+</section>`;
+
 const part = (tools, p, flip) => {
-  const { to, pic, figure, row, block } = tools;
+  if (p.people) return helm(tools, p);
+  const { to, pic, figure, row } = tools;
   const [name, alt, words, source] = p.view ?? p.photo ?? [];
   const caption = source ? html`${words} ${out(source.url, source.label)}` : words;
   const sizes = p.wide ? '(min-width: 60rem) 100vw, 98vw' : '(min-width: 60rem) 60vw, 90vw';
-  const kind = p.pictures ? 'helm-part' : p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? (p.cutouts.length > 1 ? 'cutouts-part' : 'cutout-part') : name ? 'photo-part' : 'text-part';
+  const kind = p.wide ? 'wide-part' : p.view ? `view-part${p.tall ? ' tall' : ''}` : p.cutouts ? (p.cutouts.length > 1 ? 'cutouts-part' : 'cutout-part') : name ? 'photo-part' : 'text-part';
   return html`
 <section class="part ${kind}${flip && ' flip'}${p.tone && ` ${p.tone}`}" id="${p.id}" aria-labelledby="${p.id}-title">
   ${name && html`<div class="part-pictures">
@@ -91,12 +102,10 @@ const part = (tools, p, flip) => {
     <h2 id="${p.id}-title">${p.title}</h2>
     <div>
       ${p.text?.map((text, i) => html`<p${!i && html` class="large"`}>${text}</p>`)}
-      ${p.people && html`<ul class="helm">${p.people.map((x) => person(tools, x))}</ul>`}
       ${p.facts && facts(p.facts)}
       ${p.links && html`<ul class="part-links">${p.links.map((x) => link(to, x))}</ul>`}
     </div>
   </div>
-  ${p.pictures && block(p.pictures)}
   ${p.ships && html`<div class="ships">${p.ships.map((s) => ship(tools, s))}</div>`}
   ${p.rows && rows(tools, p)}
   ${p.last && last(tools, p.last, p.rows.reduce((sum, { pictures }) => sum + pictures.length, 1))}

@@ -6,12 +6,16 @@
  *   https://hmsteel.com.bd/board-of-directors/
  *   https://mostafahakim.com/our-family/
  *
- * short   stands under the portrait on the front page
- * also    posts besides those on the three boards below
+ * The directors stand in the family's own order: do not sort them. The boards at the end stay as they are.
+ *
+ * taherGroup  the post in Taher Group, as the family gives it; the group has no published board
+ * short   stands under the portrait on the front page: [[post, company, …], …]
+ * also    posts besides those in Taher Group and on the three boards below
  * about   what the person does, in our own words
  * said    the person's own words, exactly as they were published, and where. Never write words for somebody:
  *         whoever has not been quoted anywhere simply has none here until the family sends a sentence.
  */
+const taher = 'Taher Group';
 const golden = 'Golden Ispat';
 const steel = 'H.M. Steel & Industry';
 const group = 'Mostafa-Hakim Group';
@@ -25,7 +29,8 @@ export const leads = [
     name: 'M. A. Taher',
     photo: 'chairman',
     alt: 'M. A. Taher at his desk',
-    short: `Chairman, ${group} and ${golden}`,
+    taherGroup: 'Chairman',
+    short: [['Chairman', taher, group, golden]],
     about: 'He was first elected president of the Bangladesh Ship Breakers and Recyclers Association in 2014, and re-elected in 2023.',
     said: [
       {
@@ -43,7 +48,7 @@ export const leads = [
     name: 'Mohammad Manjur Alam',
     photo: 'managing-director',
     alt: 'Mohammad Manjur Alam seated in his office',
-    short: `Managing Director, ${group} and ${golden}; Chairman, ${steel}`,
+    short: [['Managing Director', group, golden], ['Chairman', steel]],
     about: 'He also runs the family’s H.M. ship recycling yard. He was elected Mayor of Chattogram in 2010.',
     said: [
       {
@@ -65,9 +70,24 @@ export const leads = [
 
 export const directors = [
   {
+    id: 'shahin-alam',
+    name: 'Mohammed Shahin Alam',
+    taherGroup: 'Managing Director',
+    also: [['Managing Director', 'Taher & Company Limited']],
+    short: [['Managing Director', taher]],
+    about: 'He leads the family’s ship recycling and has more than 25 years of experience in the industry. Under his vision, Taher & Company and the H.M. yard at Sitalpur gained their green certification under the Hong Kong Convention.',
+    more: { path: 'industries/ship-recycling/#leadership', label: 'Leadership at the yards' },
+  },
+  {
+    id: 'didarul-alam',
+    name: 'Didarul Alam',
+    taherGroup: 'Director',
+    short: [['Director', taher, golden]],
+  },
+  {
     id: 'nizamul-alam',
     name: 'Mohammad Nizamul Alam',
-    short: 'Managing Director, H.M. Steel',
+    short: [['Managing Director', 'H.M. Steel']],
     also: [['Managing Director', 'H.M. Shipping Lines']],
     said: [
       {
@@ -88,7 +108,7 @@ export const directors = [
   {
     id: 'sarwar-alam',
     name: 'Mohammad Sarwar Alam',
-    short: 'Director, H.M. Steel and Golden Ispat',
+    short: [['Director', 'H.M. Steel', golden]],
     said: [
       {
         text: 'My father is my mentor. He taught me three things – how to run a business, how to live an honest life, and how to make a living honestly.',
@@ -108,19 +128,11 @@ export const directors = [
       },
     ],
   },
-  { id: 'didarul-alam', name: 'Didarul Alam', short: `Director, ${golden}` },
-  {
-    id: 'shahin-alam',
-    name: 'Mohammed Shahin Alam',
-    short: 'Leads our ship recycling',
-    about: 'He leads the family’s ship recycling and has more than 25 years of experience in the industry. Under his vision, Taher & Company and the H.M. yard at Sitalpur gained their green certification under the Hong Kong Convention.',
-    more: { path: 'industries/ship-recycling/#leadership', label: 'Leadership at the yards' },
-  },
-  { id: 'faruk-azam', name: 'Mohammad Faruk Azam', short: 'Director, H.M. Steel and Golden Ispat' },
+  { id: 'faruk-azam', name: 'Mohammad Faruk Azam', short: [['Director', 'H.M. Steel', golden]] },
   {
     id: 'saiful-alam',
     name: 'Mohammad Saiful Alam',
-    short: 'Director, H.M. Steel and Golden Ispat',
+    short: [['Director', 'H.M. Steel', golden]],
     said: [
       {
         text: ['The dismantling of the gigantic ship is a gigantic task.', 'Salvaged iron will go to our HM Steel and Golden Ispat factory for steel making.'],
@@ -132,7 +144,7 @@ export const directors = [
       },
     ],
   },
-  { id: 'shahidul-alam', name: 'Mohammad Shahidul Alam', short: 'Director, H.M. Steel and Golden Ispat' },
+  { id: 'shahidul-alam', name: 'Mohammad Shahidul Alam', short: [['Director', 'H.M. Steel', golden]] },
 ];
 
 /** Each board as the company itself publishes it. */
@@ -169,10 +181,11 @@ export const boards = [
   },
 ];
 
-/** The posts of one person, [post, [companies]] each: first those on the boards, then any others. */
-export const posts = ({ name, also = [] }) => {
+/** The posts of one person, [post, [companies]] each: first Taher Group, then the boards, then any others. */
+export const posts = ({ name, taherGroup, also = [] }) => {
   const all = new Map();
   const add = (post, company) => all.set(post, [...(all.get(post) ?? []), company]);
+  if (taherGroup) add(taherGroup, taher);
   for (const { company, people } of boards) {
     for (const [post, names] of people) if (names.includes(name)) add(post.replace(/s$/, ''), company);
   }

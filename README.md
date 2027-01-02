@@ -24,7 +24,7 @@ node source/build.mjs
 | Mission, purpose and vision | `source/content/purpose.mjs` |
 | Chairman and directors, what they have said, and the boards | `source/content/leadership.mjs` |
 | Companies, grouped by industry | `source/content/companies.mjs` |
-| The pages of the eight industries, from ship recycling to fisheries and agro | `source/content/industries.mjs` |
+| The pages of the industries, from ship recycling to textiles and jute | `source/content/industries.mjs` |
 | The buildings of the real estate pages | `source/content/buildings.mjs` |
 | The four company pages | `source/content/profiles.mjs` |
 | Products and bar sizes | `source/content/products.mjs` |
@@ -61,6 +61,17 @@ where each of them stands with the companies they direct and their own words.
 `said` in `source/content/leadership.mjs` holds words that somebody has really said, exactly as they
 were published, with the place and the date. Whoever has none there has not been quoted anywhere yet:
 add a sentence when that person sends one.
+
+### Phone and laptop
+
+Every page has one text and two layouts. Text sizes stand at the top of `assets/css/site.css`, first
+for the phone and then for the laptop: `--text` is the running text, `--small` the captions and second
+lines, and `--type` makes every heading smaller on a phone. Give a new style one of these instead of a
+fixed size. On a phone a picture stands whole, as wide as the screen. On a tablet pictures stand beside
+each other, and on a laptop they fill their frames. In wide windows an industry on the front page
+shows its whole photograph, in narrower ones the cut `tall` (`tall` in `source/pages/home.mjs`).
+
+The build keeps names such as Mostafa-Hakim on one line.
 
 ### The bar with the parts of a page
 

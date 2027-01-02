@@ -18,13 +18,19 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const check = process.argv.includes('--check');
 const files = new Map();
 
-/** Keeps a name such as Mostafa-Hakim on one line where it stands in a heading. */
+/**
+ * Keeps words with a hyphen on one line: every one of them in a heading or in the small line under one,
+ * and in running text the family's name, Mostafa-Hakim, and “machine-made”.
+ */
+const keep = '<span class="keep">$&</span>';
 const keepNames = (page) =>
-  page.replace(/<h([1-4])\b.*?<\/h\1>/gs, (heading) =>
-    heading.replace(/>[^<]+/g, (text) =>
-      text.replace(/[\w’]+(?:-[\w’]+)+/g, '<span class="keep">$&</span>'),
-    ),
-  );
+  page
+    .replace(/<h([1-4])\b.*?<\/h\1>|<p class="meta">.*?<\/p>/gs, (line) =>
+      line.replace(/>[^<]+/g, (text) => text.replace(/[\w’]+(?:-[\w’]+)+/g, keep)),
+    )
+    .replace(/<span class="keep">.*?<\/span>|<(script|style|title|option)\b.*?<\/\1>|<[^>]*>|[^<]+/gs, (part) =>
+      part.startsWith('<') ? part : part.replace(/Mostafa-Hakim|[Mm]achine-made/g, keep),
+    );
 
 for (const [path, page] of pages) {
   const tools = toolsFor(path);

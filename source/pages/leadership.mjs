@@ -14,7 +14,7 @@ const words = ({ said = [] }) => said.map(({ text, from, source }) => html`
 export const leadership = ({ to, pic, plate }) => ({
   title: 'Chairman and directors',
   description:
-    'The family members who lead our companies: the chairman, the managing director and the directors, what each of them says, and the boards of H.M. Steel, Golden Ispat and the Mostafa-Hakim Group.',
+    'The family members who lead our companies: the chairman, the managing directors and the directors, what each of them says, and the boards of H.M. Steel, Golden Ispat and the Mostafa-Hakim Group.',
   body: html`
 ${opening({
   tone: 'navy',

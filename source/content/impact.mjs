@@ -1,16 +1,12 @@
 /** The college, the two welfare bodies, their areas of work, and reported relief work. */
 
-/** Year, name and founder as they stand on the signs of the college itself. */
+/** The college stands first among the areas of work, under Education. Year and founder as on the signs of the college itself. */
 export const college = {
   id: 'mostafa-hakim-university-college',
   name: 'Al-Haj Mostafa Hakim Degree College',
   alt: 'The buildings of Al-Haj Mostafa Hakim Degree College around a paved court, with college buses under a roof',
-  lead: 'The foundation established the college in North Kattali in 1994.',
-  text: [
-    'It teaches higher secondary, degree and honours courses. The foundation also paid for the college’s new building.',
-    'The full name on its sign is North Kattali Al-Haj Mostafa Hakim Degree College. It is also known as Mostafa-Hakim University College.',
-  ],
-  site: { url: 'https://www.mhdc.edu.bd/', label: 'mhdc.edu.bd' },
+  text: 'The foundation established the college in North Kattali in 1994 and later paid for its new building. It teaches higher secondary, degree and honours courses.',
+  site: { url: 'https://www.mhdc.edu.bd/' },
 };
 
 export const bodies = [
@@ -28,7 +24,8 @@ export const areas = [
   {
     id: 'education',
     name: 'Education',
-    text: 'Al-Haj Mostafa Hakim Degree College in North Kattali, Taher Manjur College in Sitakunda, schools, a vocational institute and madrasas.',
+    college: true,
+    text: 'Also Taher Manjur College in Sitakunda, schools, a vocational institute and madrasas.',
   },
   {
     id: 'healthcare',

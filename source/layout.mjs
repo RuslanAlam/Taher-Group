@@ -49,12 +49,12 @@ export function toolsFor(path) {
 
   /**
    * A picture from source/content/images.json, in every size we have. With cut: 'wide' or
-   * 'tall' a laptop gets that cut of the same photograph, if there is one. sizes says how
-   * wide it is shown. Where it fills a box on a laptop, give the height of that box in vw as fill
+   * 'tall' a laptop gets that cut of the same photograph, if there is one; media says in which
+   * windows, if not on every laptop. sizes says how wide it is shown. Where it fills a box on a laptop, give the height of that box in vw as fill
    * instead, its width as least, and its width on a phone as phone: then a wide photograph is loaded
    * wide enough.
    */
-  const pic = (name, alt, { sizes = '100vw', fill, least = 0, phone = '90vw', className = '', eager = false, cut } = {}) => {
+  const pic = (name, alt, { sizes = '100vw', fill, least = 0, phone = '90vw', className = '', eager = false, cut, media = '(min-width: 60rem)' } = {}) => {
     const image = images[name];
     if (!image) throw new Error(`No picture "${name}"`);
     const file = (width, of = name) => `${root}assets/img/${of}${width ? `-${width}` : ''}.webp`;
@@ -62,7 +62,7 @@ export function toolsFor(path) {
     const room = (of) => (fill ? `(min-width: 60rem) ${Math.ceil(Math.max(least, (fill * of.w) / of.h))}vw, ${phone}` : sizes);
     const other = image[cut];
     if (other) {
-      return html`<picture><source media="(min-width: 60rem)" srcset="${other.widths.map((x) => `${file(x, other.name)} ${x}w`).join(', ')}" sizes="${room(other)}" width="${other.w}" height="${other.h}">${pic(name, alt, { sizes: room(image), className, eager })}</picture>`;
+      return html`<picture><source media="${media}" srcset="${other.widths.map((x) => `${file(x, other.name)} ${x}w`).join(', ')}" sizes="${room(other)}" width="${other.w}" height="${other.h}">${pic(name, alt, { sizes: room(image), className, eager })}</picture>`;
     }
     return html`<img${className && html` class="${className}"`} src="${file(widths[0])}"${
       widths.length > 1 && html` srcset="${widths.map((x) => `${file(x)} ${x}w`).join(', ')}" sizes="${room(image)}"`
@@ -100,17 +100,13 @@ export function toolsFor(path) {
   };
 
   /**
-   * Three photographs in one block on a laptop: the first across the whole width, the other two side by side
-   * below it and equally high, all of them whole. On a phone they stand one under the other.
+   * Three photographs in one block on a laptop: an upright one, and beside it the other two, one above the other
+   * and whole; the first is as high as both together. On a phone they stand one under the other.
    */
-  const block = (pictures) => {
-    const [, second, third] = pictures.map(([name]) => images[name].w / images[name].h);
-    const share = [1, second / (second + third), third / (second + third)];
-    return html`
+  const block = (pictures) => html`
   <ul class="photo-block">
-    ${pictures.map(([name, alt, caption], i) => html`<li style="--share:${(share[i] * 100).toFixed(2)}">${figure(name, alt, caption, { sizes: `(min-width: 60rem) ${Math.ceil(share[i] * 54)}vw, 92vw` })}</li>`)}
+    ${pictures.map(([name, alt, caption]) => html`<li>${figure(name, alt, caption, { sizes: '(min-width: 60rem) 30vw, 92vw' })}</li>`)}
   </ul>`;
-  };
 
   return { path, root, to, pic, plate, view, figure, row, block };
 }

@@ -60,7 +60,7 @@ export const tabs = [
       { name: 'Real estate', path: 'industries/real-estate/', text: 'Our buildings, by Mostafa-Hakim Housing', photo: 'cut-home' },
       { name: 'Industrial gases', path: 'industries/industrial-gases/', text: 'Oxygen and the DAB filling station', photo: 'dab-station' },
       { name: 'Textiles and jute', path: 'industries/textiles-jute/', text: 'Eagle Star Textile, Mutual Jute Spinners', photo: 'yarn' },
-      { name: 'Fisheries and agro', path: 'industries/fisheries-agro/', text: 'Fishing at sea, and our own cattle', photo: 'trawler' },
+      { name: 'Fisheries and agro', path: 'industries/#fisheries-agro', text: 'Three fishing trawlers, and our own cattle', photo: 'trawler' },
       { name: 'All companies', path: 'industries/#find', text: 'Find a company by its name', photo: 'mill-aerial' },
     ],
   },
@@ -85,8 +85,8 @@ export const tabs = [
     all: 'Our philanthropic initiatives',
     also: ['sustainability/'],
     parts: [
-      { name: 'Institutions', path: 'community/#institutions', text: 'Mostafa Hakim Degree College, schools, hospitals', photo: 'college' },
-      { name: 'Areas of work', path: 'community/#areas', text: 'Education, health, relief and more', photo: 'foundation-meeting' },
+      { name: 'The foundation and the trust', path: 'community/#foundation', text: 'Established in 1977', photo: 'foundation-meeting' },
+      { name: 'Areas of work', path: 'community/#areas', text: 'Education, healthcare, relief and more', photo: 'college' },
       { name: 'In times of need', path: 'community/#relief', text: 'Oxygen, food and help after floods', photo: 'foundation-ramadan' },
       { name: 'Sustainability', path: 'sustainability/', text: 'Our authorised yards and recycled steel', photo: 'yard-drill', menu: false },
     ],
@@ -160,6 +160,7 @@ export const officialSites = [
  * different pages, `page` is the new page and the names of the parts stand below it.
  */
 export const moved = {
+  'industries/fisheries-agro/': 'industries/#fisheries-agro',
   'industries/gas-logistics/': { page: 'industries/industrial-gases/', '#logistics': 'industries/logistics/' },
   'legacy/': '#story',
   'story/': { page: '#story', '#leadership': 'leadership/', '#directors': 'leadership/#directors', '#boards': 'leadership/#boards', '#purpose': '#purpose' },

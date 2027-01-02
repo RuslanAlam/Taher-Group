@@ -9,7 +9,7 @@
  * also      other spellings; the search finds these too
  */
 export const institutions = [
-  { id: 'mostafa-hakim-university-college', name: 'Alhaj Mostafa-Hakim University College', type: 'College', areas: ['education'], place: 'North Kattali, Akbarshah', district: 'Chattogram', also: ['Alhaj Mostafa-Hakim Degree College', 'Al-Haj Mostafa Hakim Degree College', 'Mostafa-Hakim College', 'MHDC'] },
+  { id: 'mostafa-hakim-university-college', name: 'Al-Haj Mostafa Hakim Degree College', type: 'College', areas: ['education'], place: 'North Kattali, Akbarshah', district: 'Chattogram', also: ['Alhaj Mostafa-Hakim Degree College', 'North Kattali Al-Haj Mostafa Hakim Degree College', 'Alhaj Mostafa-Hakim University College', 'Mostafa-Hakim College', 'MHDC'] },
   { id: 'taher-manjur-college', name: 'Taher Manjur College', type: 'College', areas: ['education'], place: 'Chhota Darogarhat, Baraiyadhala, Sitakunda', district: 'Chattogram', also: ['Chhota Darogarhat Taher Manjur College'] },
   { id: 'mostafa-hakim-vocational-institute', name: 'Alhaj Mostafa-Hakim Vocational Institute', type: 'Vocational institute', areas: ['education', 'livelihoods'], place: 'College Road, North Kattali', district: 'Chattogram' },
   { id: 'mostafa-hakim-kg-high-school-north-kattali', name: 'Alhaj Mostafa-Hakim K.G. and High School, North Kattali', type: 'School', areas: ['education'], place: 'North Kattali, Akbarshah', district: 'Chattogram', also: ['Kindergarten'] },

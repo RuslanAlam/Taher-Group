@@ -16,9 +16,9 @@ the back of a ship. On a phone every photograph is shown whole.
 | `yard-front` | The front of Taher & Company's ship recycling yard, with two ships behind it. Enlarged from 372 by 169 pixels; the sky was evened out |
 | `yard-court` | The court and the light blue office of Taher & Company's yard |
 | `yard-drill` | A drill with the water hose at Taher & Company's yard |
-| `yard-inspection` | A compliance inspection at the yard |
+| `yard-inspection` | A compliance inspection at the yard. Cut to the people in front, standing upright |
 | `forum-2026` | At the TradeWinds Ship Recycling Forum, Turkey 2026. Not changed |
-| `golf-tournament` | The 5th Golden Ispat & H.M. Steel Golf Tournament, December 2023, sponsored by the two companies |
+| `golf-tournament` | The 5th Golden Ispat & H.M. Steel Golf Tournament, December 2023, sponsored by the two companies. Sharpened a little |
 | `medical-room` | The medical room at Taher & Company's yard. The photographer's reflection in the glass door was taken out |
 | `yard-board` | The project management board of Taher & Company and the yard's ambulance. The lower edge was trimmed, and the number plate cannot be read |
 | `steel-plates` | Steel plates in many sizes, stored in a hall. Sent by the family for the recycling process; where it was taken is not known |
@@ -31,7 +31,7 @@ the back of a ship. On a phone every photograph is shown whole.
 | `safety-extinguisher` | A drill with fire extinguishers in a yard |
 | `safety-eye-wash` | The eye wash station at Taher & Company's yard |
 | `dab-station`, `dab-night`, `dab-sign`, `dab-trucks` | The DAB filling station at Kumira and the DAB trucks. The photographer is not known. Passers-by, a heap of bricks, price lists, a board with a portrait, the prints of a film and the number plates were taken out. So was the slice of a truck at the left edge of `dab-sign` and `dab-trucks`: every truck in the pictures is whole. `dab-trucks-tall` is the same photograph with more sky above it, for a tall frame on laptops |
-| `trawler` | A fishing trawler at sea. Sent by the family as a picture of one of its own trawlers |
+| `trawler` | A fishing trawler at sea. Sent by the family as a picture of one of its own trawlers. At the family's word the flag on the mast was changed to the flag of Bangladesh |
 | `cattle` | Cattle at a feeding trough. Sent by the family as a picture of its own cattle |
 | `golden-bricks` | Stacked bricks inside the Golden Bricks factory |
 | `cement-bag` | A bag of Mostafa-Hakim cement, cut out of an advertisement |
@@ -93,7 +93,7 @@ picture under the same name. Which ones they are is noted as `credit` in
 
 | Picture | What it is |
 | --- | --- |
-| `view-cylinders` | A 3D view, not a photograph: there is no good photograph of the cylinders yet. They follow the small picture on mostafahakim.com. The pages on products and on industrial gases say “3D view” below it |
+| `view-cylinders` | A 3D view, not a photograph: there is no good photograph of the cylinders yet. They follow the small picture on mostafahakim.com |
 | `film/…` | The opening: six of the photographs above, as `…-wide` for laptops and whole for phones. Round the Atban, the sky and the sand were continued to fill a laptop's screen. The files called `…-map` say how near each part of a picture is; the movement is added on the screen |
 | `chain/…` | What the film "From our ship to our skyline" is made of, all cut from real photographs: the Atban and the beach, the rolling line of H.M. Steel (from `rolling-line`), the Golden Ispat bars (from `golden-ispat-bars`), and the apartment buildings at Bagan Bari with their plot (from `bagan-bari`; the plot without the building was painted in). The DAB truck is `cut-truck`. The steel frames inside the hull and the building are drawn, and so is the crane, after the one in `ship-hook` and `ship-hold` |
 | `yarn-store` | Cones of yarn in a dark room, composed from `yarn`: the cones in front are the photograph, those behind them are the same cones, out of focus |

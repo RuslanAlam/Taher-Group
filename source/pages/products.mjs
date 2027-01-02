@@ -111,7 +111,7 @@ ${opening({
         <div class="gases-picture">${pic('view-cylinders', 'Seven oxygen cylinders from small to large, bright metal with green shoulders', { sizes: '(min-width: 60rem) 32vw, 68vw' })}</div>
         <div>
           <h3>Oxygen</h3>
-          <p>In cylinders, for hospitals, for industry and for cutting metal. The picture is a 3D view</p>
+          <p>In cylinders, for hospitals, for industry and for cutting metal.</p>
           <ul class="names">${['golden-oxygen', 'hm-oxygen'].map((id) => nameLink(to, company(id)))}</ul>
         </div>
       </article>

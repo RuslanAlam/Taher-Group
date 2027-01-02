@@ -150,7 +150,7 @@
     const parts = [...jump.querySelectorAll('a[href^="#"]')]
       .map((link) => ({ link, place: document.getElementById(link.hash.slice(1)) }))
       .filter(({ place }) => place);
-    let now = null, due = 0, chosen = location.hash;
+    let now = null, due = 0, chosen = location.hash, begun = false; // begun: the first part has been reached
     // on a phone the bar is wider than the screen: this brings a name to its middle
     const show = (link, behavior = calm ? 'instant' : 'smooth') => {
       const cell = link?.parentElement;
@@ -170,7 +170,8 @@
         i = parts.indexOf(beside.find(({ link }) => link.hash === chosen) ?? beside[0]);
       }
       const next = at && (at.place.closest('section') ?? at.place).getBoundingClientRect().bottom > line ? parts[i].link : null;
-      if (next === now) return;
+      if (next === now && begun === !!at) return;
+      begun = !!at;
       now?.removeAttribute('aria-current');
       next?.setAttribute('aria-current', 'location');
       now = next;
@@ -283,13 +284,14 @@
     const headings = [...document.querySelectorAll('[data-roll]')];
     (document.fonts?.ready ?? Promise.resolve()).then(() => once(headings, { rootMargin: '0px 0px -14% 0px' }, roll));
 
-    // on a phone the industries cover each other like plates in a stack, so all are made equally tall
+    // on a phone the industries cover each other like plates in a stack, so all are made equally tall;
+    // the last one, which nothing covers, has a second photograph and may be taller
     if (stack) {
       let width;
       const level = () => {
         const { bottom } = stack.getBoundingClientRect();
         stack.classList.remove('level');
-        stack.style.setProperty('--h', `${Math.max(...[...stack.children].map((plate) => Math.ceil(plate.getBoundingClientRect().height)))}px`);
+        stack.style.setProperty('--h', `${Math.max(...[...stack.children].slice(0, -1).map((plate) => Math.ceil(plate.getBoundingClientRect().height)))}px`);
         stack.classList.add('level');
         // a reader who is further down the page stays there
         if (bottom < 0) scrollBy({ top: stack.getBoundingClientRect().bottom - bottom, behavior: 'instant' });

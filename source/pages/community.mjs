@@ -12,34 +12,14 @@ ${opening({
   title: 'Our philanthropic initiatives',
   text: html`<b>More than 120 philanthropic initiatives</b> since 1977: schools, hospitals, places of worship and relief work, in Chattogram and beyond.`,
   parts: [
-    ['Institutions', '#institutions'],
+    ['The foundation and the trust', '#foundation'],
     ['Areas of work', '#areas'],
     ['In times of need', '#relief'],
-    ['Find an institution', to('community/institutions/')],
   ],
   picture: plate('college', college.alt, { sizes: '100vw', eager: true }),
 })}
 
-<section class="band wrap" id="institutions">
-  <h2 data-roll>Institutions</h2>
-  <article class="college" id="college">
-    <h3>${college.name}</h3>
-    <div>
-      <p class="large">${college.lead}</p>
-      ${college.text.map((t) => html`<p>${t}</p>`)}
-      <p class="buttons">${out(college.site.url, college.site.label, 'button')}</p>
-    </div>
-  </article>
-  <div class="college more-institutions">
-    <h3>Schools, hospitals and places of worship</h3>
-    <div>
-      <p>The foundation and the trust also support many other institutions, in Chattogram and beyond. The list shows many of them, each with its place.</p>
-      <p class="buttons"><a class="button" href="${to('community/institutions/')}">Find an institution</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band sheet">
+<section class="band sheet" id="foundation">
   <div class="wrap bodies">
     <h2>The foundation and the trust</h2>
     <dl>
@@ -48,13 +28,17 @@ ${opening({
   </div>
 </section>
 
-<section class="band wrap" id="areas">
+<section class="band wrap" id="areas"><span id="institutions"></span>
   <h2 data-roll>Areas of work</h2>
   <ul class="areas">
     ${areas.map((a) => html`
-    <li>
+    <li${a.college && html` id="college"`}>
       <h3><a href="${to(`community/institutions/#${a.id}`)}">${a.name}</a></h3>
-      <p>${a.text}</p>
+      <div>
+        ${a.college && html`<p class="area-college">${out(college.site.url, college.name)}</p>
+        <p>${college.text}</p>`}
+        <p>${a.text}</p>
+      </div>
     </li>`)}
   </ul>
   <p><a class="button" href="${to('community/institutions/')}">All institutions and projects</a></p>
@@ -119,7 +103,7 @@ ${opening({
     <ul>
       ${g.entries.map((i) => html`
       <li data-search="${[i.name, ...(i.also ?? []), i.type, i.place, i.district, g.name].filter(Boolean).join(' ')}" data-areas="${i.areas.join(' ')}" data-district="${i.district}">
-        <h3>${i.id === college.id ? html`<a href="${to('community/#college')}">${i.name}</a>` : i.name}</h3>
+        <h3>${i.id === college.id ? out(college.site.url, i.name, '') : i.name}</h3>
         <p>${i.type}. ${[i.place, i.district].filter(Boolean).join(', ')}${i.note && html`. ${i.note.replace(/\.$/, '')}`}.</p>
       </li>`)}
     </ul>

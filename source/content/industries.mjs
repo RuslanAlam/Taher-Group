@@ -29,9 +29,6 @@
  */
 import { imoList } from './companies.mjs';
 
-/** The line under every drawn picture. */
-export const drawn = '3D view';
-
 const atban = 'The bow of the tanker Atban on the beach, with a deep blue band above a pale grey hull and two anchor chains';
 
 export const industries = {
@@ -197,8 +194,8 @@ export const industries = {
           {
             name: 'Mohammed Shahin Alam',
             photo: 'director-shahin-alam',
-            role: 'Leads the family’s ship recycling; Director, Golden Ispat',
-            text: 'More than 25 years of experience in the industry. Under his vision, Taher & Company and the family’s H.M. yard at Sitalpur gained their green certification under the Hong Kong Convention (HKC), with the Indian Register of Shipping (IRS).',
+            role: 'Managing Director, Taher Group and Taher & Company Limited; Director, Golden Ispat',
+            text: 'He leads the family’s ship recycling and has more than 25 years of experience in the industry. Under his vision, Taher & Company and the family’s H.M. yard at Sitalpur gained their green certification under the Hong Kong Convention (HKC), with the Indian Register of Shipping (IRS).',
           },
           {
             name: 'Mohammad Manjur Alam',
@@ -209,7 +206,7 @@ export const industries = {
           {
             name: 'M. A. Taher',
             photo: 'chairman',
-            role: 'Chairman, Mostafa-Hakim Group',
+            role: 'Chairman, Taher Group and Mostafa-Hakim Group',
             text: 'First elected president of the Bangladesh Ship Breakers and Recyclers Association in 2014, and re-elected in 2023.',
           },
           {
@@ -372,7 +369,7 @@ export const industries = {
           'Golden Oxygen and H.M. Oxygen make oxygen for hospitals and for industry. The same gas feeds the torches that cut ships and steel.',
           'H.M. Oxygen opened at Juldha in May 2022.',
         ],
-        view: ['view-cylinders', 'Seven oxygen cylinders from small to large, bright metal with green shoulders', `Oxygen cylinders. ${drawn}`],
+        view: ['view-cylinders', 'Seven oxygen cylinders from small to large, bright metal with green shoulders', 'Oxygen cylinders'],
         tall: true,
         tone: 'navy',
         links: [{ url: 'https://www.tbsnews.net/economy/industry/mostafa-hakim-group-produce-12000-cubic-metres-oxygen-daily-425550', label: 'Opening of H.M. Oxygen, The Business Standard' }],
@@ -414,27 +411,6 @@ export const industries = {
         text: ['Jute is a strong natural fibre that grows in Bangladesh. Mutual Jute Spinners spins it into yarn.'],
         tone: 'sheet',
         links: [{ url: 'https://goldenispat.com/about-us/sister-concern/', label: 'Listing on goldenispat.com' }],
-      },
-    ],
-  },
-
-  'fisheries-agro': {
-    title: 'Fisheries and agro',
-    lead: 'Fishing at sea with trawlers, and cattle that we keep mainly for our own family.',
-    description: 'Fisheries and agro in the family’s group: fishing at sea with trawlers, and cattle kept mainly for the family.',
-    opening: { photo: 'trawler', alt: 'A fishing trawler at sea, with a net on each side and gulls behind it' },
-    parts: [
-      {
-        id: 'fisheries',
-        title: 'Fisheries',
-        text: ['We fish at sea with trawlers and sell the catch.', 'The boats tow their nets through the water, one on each side.'],
-        tone: 'navy',
-      },
-      {
-        id: 'agro',
-        title: 'Agro',
-        text: ['We keep cattle, mainly for our own family. The animals are not for sale.'],
-        photo: ['cattle', 'Black and white cattle eat from a long trough in an airy shed', null],
       },
     ],
   },

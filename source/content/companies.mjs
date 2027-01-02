@@ -12,12 +12,12 @@
  *
  * short   (industries) a shorter name for its button
  * was     (industries) the names its section had in earlier links, so that they still work
- * fields  (industries) parts of an industry that are not companies; they are listed like companies
- *         and lead to the part of the same id on the industry's page
+ * page    (industries) false for one without companies and without a page of its own: it has no links,
+ *         and its two photographs, photo and second, stand together in its section
  *
  * Each industry has a picture of its own. Pictures whose name begins with "cut-" are cut out
- * of a photograph, those with "view-" are 3D views: both have no background. Every industry has
- * a page in industries.mjs. The first five form the chain from the ship to the home.
+ * of a photograph, those with "view-" are 3D views: both have no background. The other industries have
+ * their pages in industries.mjs. The first five form the chain from the ship to the home.
  */
 const concerns = { url: 'https://mostafahakim.com/concern/', label: 'Listing on mostafahakim.com' };
 const hmSister = { url: 'https://hmsteel.com.bd/sister-concern/', label: 'Listing on hmsteel.com.bd' };
@@ -296,25 +296,14 @@ export const sectors = [
   },
   {
     id: 'fisheries-agro',
+    was: ['fisheries', 'agro'],
     photo: ['trawler', 'A fishing trawler at sea, with a net on each side and gulls behind it'],
     name: 'Fisheries and agro',
-    text: 'Fishing at sea with trawlers, and cattle that we keep mainly for our own family.',
+    text: 'We have three fishing trawlers and sell the catch. The cattle we keep are mainly for our own family.',
+    second: ['cattle', 'Black and white cattle eat from a long trough in an airy shed'],
+    also: ['fish', 'fishing', 'trawler', 'boat', 'sea', 'agriculture', 'cattle', 'cows', 'livestock'],
+    page: false,
     companies: [],
-    fields: [
-      {
-        id: 'fisheries',
-        name: 'Fisheries',
-        also: ['fish', 'fishing', 'trawler', 'boat', 'sea'],
-        text: 'Fishing at sea with trawlers. We sell the catch.',
-      },
-      {
-        id: 'agro',
-        name: 'Agro',
-        also: ['agriculture', 'cattle', 'cows', 'livestock'],
-        text: 'Cattle, kept mainly for our own family.',
-        photo: ['cattle', 'Black and white cattle eat from a long trough in an airy shed'],
-      },
-    ],
   },
 ];
 

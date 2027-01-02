@@ -962,12 +962,12 @@ void main() {
   }
   result = vec4(sum, 1.);
 }`;
-  const addFragment = `${common}
+  const addFragment = `${common}${framed}
 in vec2 uv;
 uniform sampler2D photo, mask;
 uniform float strength;
 out vec4 result;
-void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rgb * .75) * strength, 0.); }`;
+void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rgb * .75) * strength * frame(), 0.); }`;
 
   const program = (vertexText, fragmentText) => {
     const made = gl.createProgram();
@@ -1201,7 +1201,8 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   const measure = () => {
     const w = stage.clientWidth, h = stage.clientHeight, left = stage.getBoundingClientRect().left;
     tall = w < h;
-    const words = steps.map((step) => step.querySelector('.chain-text p').getBoundingClientRect().right - left);
+    // where the widest line of the words ends, and a little air: no picture comes nearer
+    const words = steps.map((step) => max(...[...step.querySelectorAll('h3, p, .chain-ways')].map((part) => part.getBoundingClientRect().right)) - left + w * 0.01 + 6);
     const top = head.offsetHeight, below = head.querySelector('nav').getBoundingClientRect().bottom - head.getBoundingClientRect().top;
     const rooms = steps.map((step, k) => (tall ? [0, w, top, h - step.offsetHeight] : [words[k] + w * 0.04, w, max(h * 0.1, below + 8), h - 84]));
     const lens = ({ f, u, v }, s, x, y) => [(2 * s * f) / w, (2 * (x + s * u)) / w - 1, (2 * s * f) / h, 1 - (2 * (y + s * v)) / h];
@@ -1272,7 +1273,9 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   const render = (position, time) => {
     fit();
     const k = clamp(floor(position), 0, 4), go = position - k, night = nightAt(k, go), onBeach = k < 2 || (k === 2 && go < 0.66);
-    const page = PAPER.map((c, i) => mix(c, NAVY[i], night) / 255), edges = blend(frames[k], frames[k + 1], span(go, 0.25, 0.75));
+    const page = PAPER.map((c, i) => mix(c, NAVY[i], night) / 255);
+    // where the next words need more room, the picture makes way before they come, and otherwise once the last ones have gone
+    const edges = frames[k].map((from, i) => mix(from, frames[k + 1][i], frames[k + 1][i] > from ? span(go, 0, WORDS[k]) : span(go, WORDS[k] + 0.06, 0.8)));
     const pan = k === 2 ? span(go, 0.02, 0.6) : 0;
 
     // the camera on the beach
@@ -1477,7 +1480,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     if (glowing) {
       bind(1, halo.steps[0].texture);
       bind(2, halo.steps[2].texture);
-      whole('add', { photo: 1, mask: 2, strength: 1 });
+      whole('add', { ...screen_(...full), photo: 1, mask: 2, strength: 1 });
     }
     gl.disable(gl.BLEND);
     chain.style.setProperty('--night', night.toFixed(3));
@@ -1487,12 +1490,15 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   /* ---------- the film ----------
    * `now` is its time in seconds. At the beginning it waits, with two ways to follow it under its first words: a button
    * that plays it, while it is on the screen, and scrolling, which moves it on or back at any time.
+   * There is room to choose between the two: before 0 the first picture stands still. The scrolling that brings the reader
+   * here ends there, however fast it is, and only the next one moves on, after a short way.
    * The page is longer than the screen by as much as the film still has to go: who scrolls through sees all of it,
    * and who has watched it goes straight on to the rest of the page. Nothing scrolls the page but the reader. */
 
   const REST = [2.6, 2.4, 2.4, 2.8, 3, 4], WAY = [5.8, 5, 5.6, 4.8, 5.8]; // seconds at each step, and on the way to the next
   const WORDS = [0.16, 0.12, 0.34, 0.22, 0.3]; // where in each change the words of the next step come in
   const SCREENS = 5; // how far one scrolls from the beginning to the end: about one screen for each step
+  const ROOM = 21, CALM = 2.6; // the seconds before the beginning: for the scrolling that arrives, and for the next one
   const RESTS = REST.map((_, k) => WAY.slice(0, k).reduce((sum, way_, i) => sum + REST[i] + way_, 0));
   const WHOLE = RESTS.at(-1) + REST.at(-1), LAST = steps.length - 1;
   const soft = (x) => mix(x, ease(x), 0.55);
@@ -1503,13 +1509,14 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     return RESTS[k - 1] + REST[k - 1] + a * WAY[k - 1];
   });
   const positionAt = (time) => {
-    const k = RESTS.filter((at) => at <= time).length - 1, gone = time - RESTS[k] - REST[k];
+    const k = max(RESTS.filter((at) => at <= time).length - 1, 0), gone = time - RESTS[k] - REST[k];
     return k === LAST || gone <= 0 ? k : k + soft(min(gone / WAY[k], 1));
   };
 
   const root = document.documentElement;
   const names = [...head.querySelectorAll('.chain-nav a')];
-  let now = 0, wanted = 0, playing = location.hash === '#chain', share = 0, offset = 0, quiet = 0, fitted = 0;
+  let playing = location.hash === '#chain', now = playing ? 0 : -ROOM, wanted = now, share = 0, offset = 0, quiet = 0, scrolled = 0, fitted = 0;
+  let gliding = 0; // the slow scrolling that shows the way to the next step
   let clock = 2, last = 0, frame = 0, drawn = -1, paces = [], finest = 1, ready = false, held = false, over = false, reading = false, begun = null;
 
   const button = document.createElement('button');
@@ -1517,6 +1524,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   button.className = 'chain-play';
   button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span>';
   const SIGNS = { Pause: 'M6 4h4v16H6zM14 4h4v16h-4z', Play: 'M7 4v16l13-8z', 'Play again': 'M12 5V1L6 6l6 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z' };
+  const stepNow = () => max(BEGINS.filter((at) => at <= now).length - 1, 0);
   const ended = () => wanted > WHOLE - 0.1; // a page that is scrolled to its end can stop between two pixels
   const label = () => {
     const word = ended() ? 'Play again' : playing ? 'Pause' : 'Play';
@@ -1528,16 +1536,19 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   const play = () => {
     playing = true;
     if (ended()) return seek(0);
+    now = max(now, 0);
+    wanted = max(wanted, 0);
     quiet = 0;
     say();
     wake();
   };
 
   const say = () => {
-    const k = BEGINS.filter((at) => at <= now).length - 1;
+    const k = stepNow();
     steps.forEach((step, i) => step.classList.toggle('on', i === k));
     names.forEach((name, i) => {
-      name.style.setProperty('--done', clamp((now - BEGINS[i]) / ((BEGINS[i + 1] ?? WHOLE) - BEGINS[i])).toFixed(3));
+      const begins = i || playing ? BEGINS[i] : -CALM;
+      name.style.setProperty('--done', clamp((now - begins) / ((BEGINS[i + 1] ?? WHOLE) - begins)).toFixed(3));
       i === k ? name.setAttribute('aria-current', 'step') : name.removeAttribute('aria-current');
     });
     // the two ways stand there until it has begun
@@ -1557,14 +1568,19 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     offset = offsetOf(chain.getBoundingClientRect());
   };
   const follow = () => {
-    const box = chain.getBoundingClientRect(), at = offsetOf(box), moved = at - offset;
+    const box = chain.getBoundingClientRect(), at = offsetOf(box), moved = at - offset, stamp = performance.now(), free = !playing && !gliding;
     offset = at;
     if (moved) {
-      wanted = clamp(wanted + moved / perSecond(), 0, WHOLE);
-      quiet = performance.now() + 1000;
+      const by = moved / perSecond(), before = wanted;
+      const rested = at !== moved && stamp > scrolled + 220; // the reader had come to rest here, and scrolls again
+      const next = (free && rested ? max(before, -CALM) : before) + by;
+      wanted = free && !at && next < 0 ? -ROOM : clamp(next, free ? -ROOM : 0, WHOLE);
+      if (min(before, wanted) < 0 && abs(wanted - before - by) > 0.001) fitPage();
+      scrolled = stamp;
+      quiet = stamp + 1000;
     } else if (box.top > innerHeight && wanted > WHOLE - 2) {
       // the reader is above it again: it can begin anew
-      now = wanted = 0;
+      now = wanted = -ROOM;
       playing = false;
       fitPage();
     }
@@ -1622,7 +1638,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       quiet = 0;
       wake();
     };
-    if (abs(time - now) < 2.2) return arrive();
+    if (abs(max(time, 0) - max(now, 0)) < 2.2) return arrive();
     chain.classList.add('turning');
     turning_ = setTimeout(() => {
       now = wanted;
@@ -1634,7 +1650,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   const fill = (behavior) => scrollTo({ top: scrollY + chain.getBoundingClientRect().top + 1, behavior });
   const open = (k) => {
     if (chain.getBoundingClientRect().top > 4) fill('instant');
-    seek(playing ? BEGINS[k] : RESTS[k]);
+    seek(playing ? BEGINS[k] : k ? RESTS[k] : -CALM);
   };
   button.addEventListener('click', () => {
     if (!playing || ended()) return play();
@@ -1643,14 +1659,15 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     wake();
   });
   watch.addEventListener('click', (event) => {
-    if (abs(chain.getBoundingClientRect().top) > 4) fill('smooth');
+    if (chain.getBoundingClientRect().top > 4) fill('smooth');
     play();
     begin();
     if (!event.detail && ready) button.focus({ preventScroll: true }); // with the keyboard: on to the button for a pause
   });
   /* shows the other way: the page scrolls slowly to the next step, until the reader takes over */
-  let gliding = 0;
   scroll.addEventListener('click', () => {
+    wanted = max(wanted, 0);
+    fitPage();
     const from = scrollY, way_ = max(0, chain.getBoundingClientRect().top) + (RESTS[1] - wanted) * perSecond(), began = performance.now();
     const glide = (stamp) => {
       const t = clamp((stamp - began) / 6000);
@@ -1659,7 +1676,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     };
     gliding = requestAnimationFrame(glide);
   });
-  for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(name, () => cancelAnimationFrame(gliding), { passive: true });
+  for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(name, () => (gliding = cancelAnimationFrame(gliding)), { passive: true });
   head.addEventListener('click', (event) => {
     const k = names.indexOf(event.target.closest('a'));
     if (k < 0 || over) return;
@@ -1722,7 +1739,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       root.classList.remove('filled');
       for (const element of [chain, ...steps, ...names]) element.removeAttribute('style');
     };
-    window.graphics.steady(chain, change, steps[BEGINS.filter((at) => at <= now).length - 1]);
+    window.graphics.steady(chain, change, steps[stepNow()]);
   };
   const start = async () => {
     try {
@@ -1760,7 +1777,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       wake();
     });
     offset = offsetOf(chain.getBoundingClientRect());
-    wanted = now = max(now, offset / perSecond());
+    wanted = now = min(now + offset / perSecond(), WHOLE);
     const named = names.findIndex((name) => name.hash === location.hash);
     if (named > 0) open(named);
     say();
