@@ -265,7 +265,7 @@ export const industries = {
         text: [
           'When a ship has been taken apart, our trucks load her plates at the yard and take them to our steel mills.',
         ],
-        photo: ['chain-truck', 'A yellow DAB truck loaded with steel plates, in front of the half dismantled ship and a crane', 'A scene from our film, put together from photographs'],
+        photo: ['chain-truck', 'A yellow DAB truck loaded with steel plates, in front of the half dismantled ship and a green Kobelco crane', 'A scene from our film'],
         tone: 'sheet',
         links: [['Watch: from ship to skyline', '#chain'], ['The recycling process', 'industries/ship-recycling/#process']],
       },

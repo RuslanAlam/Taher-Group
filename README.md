@@ -122,9 +122,9 @@ Google, set `searchEngines` to `true` in `source/content/site.mjs` and build onc
 * `assets/js/chain.js` plays the film "From our ship to our skyline": torches cut the Atban
   into parts, a crane lifts a block off her, a DAB truck carries the plates to H.M. Steel, the
   steel becomes Golden Ispat bar, and the bar becomes the apartment buildings at Bagan Bari.
-  The photographs are laid over a model of about 4,000 plates. There are two ways to follow
-  it: press "Watch the film", or scroll slowly. It can be paused, and each of its six steps
-  can be opened by its name.
+  The photographs are laid over a model of about 4,000 plates; the crane is a model of its own,
+  with its light worked out beforehand. There are two ways to follow it: press "Watch the film",
+  or scroll slowly. It can be paused, and each of its six steps can be opened by its name.
 * `assets/js/bar.js` rolls the glowing steel bar in the story on the front page. It rolls by itself
   while it is on the screen: the years stand in the steel and cool down one after the other, and
   beneath it stands what was founded in each. It can be paused, and any year can be chosen. Without

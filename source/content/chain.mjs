@@ -21,7 +21,7 @@ export const chain = [
     text: 'The yard cuts her down with machines and heavy equipment. Cranes gather the parts, which are cut into plates and stored by size until they are loaded.',
     link: { path: 'industries/ship-recycling/#process', label: 'The recycling process' },
     photo: 'chain-yard',
-    alt: 'The Atban at dusk, cut into sections: a crane holds a block of her hull in the air, torches glow at the cuts, and plates are stacked on the sand',
+    alt: 'The Atban at dusk, cut into sections: a green Kobelco crane holds a block of her hull in the air, torches glow at the cuts, and plates are stacked on the sand',
     night: true,
   },
   {
@@ -31,7 +31,7 @@ export const chain = [
     text: 'DAB is our own carrier, with more than 200 trucks. They take the parts from the yard to the steel mills.',
     link: { path: 'industries/logistics/', label: 'Our trucks' },
     photo: 'chain-truck',
-    alt: 'A yellow DAB truck loaded with steel plates, in front of the half dismantled ship and a crane',
+    alt: 'A yellow DAB truck loaded with steel plates, in front of the half dismantled ship and a green Kobelco crane',
   },
   {
     id: 'steel',

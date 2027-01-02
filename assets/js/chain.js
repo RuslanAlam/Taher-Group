@@ -227,11 +227,14 @@
   };
 
   /* ---------- the crane ----------
-   * Modelled after the crane on the photographs of the yard. It is made of straight parts between two points. Each point
-   * belongs to the tracks, the house, the boom, the hook or the load, and moves with it. The measures are metres; the house
-   * and the boom look along x. */
+   * A crawler crane in the green of the Japanese maker that the yard works with. The tracks and the upper part that turns on
+   * them are one shape (chain/crane.json); the light of the day and of the evening was worked out for it beforehand and lies
+   * on it as a picture. What is thin, such as the boom, the ropes and the rails, is made of straight parts between two points.
+   * Each point belongs to the tracks, the house, the boom, the hook or the load, and moves with it. The measures are metres;
+   * the house and the boom look along x. */
 
-  const CRANE = { at: [-30, 0, -52], foot: [1.4, 2.7], long: 54 };
+  const CRANE = { at: [-16, 0, -50], road: 0.628, size: 1.3, high: 0.42, foot: [2.02, 4.51], long: 59.8 }; // road: the way it comes, from x towards z; high: how far the house is lifted onto the tracks
+  const LAMP = [0.855, 0.415, 0.311]; // where the lamp of the yard stands that lights it in the evening
   const BLOCK = { wide: 6, row: 8, deep: 3.4, slings: 4.6, hook: null }; // the plates beside the first cut, from this row upwards
   const TRACKS = 0, HOUSING = 1, BOOM = 2, HOOK = 3, LOAD = 4;
 
@@ -251,61 +254,77 @@
   };
 
   const buildCrane = () => {
-    const parts = [], RED = [0.24, 0.04, 0.028], BROWN = [0.19, 0.058, 0.04], YELLOW = [0.5, 0.31, 0.06], DARK = [0.032, 0.032, 0.036], PALE = [0.3, 0.37, 0.4];
-    const part = (from, to, wide, high, colour, round_ = 0, lamp = 0) => parts.push({ from, to, wide, high, colour, round_, lamp });
+    const parts = [], GREEN = [0.006, 0.3, 0.27], YELLOW = [0.5, 0.31, 0.06], DARK = [0.032, 0.032, 0.036], PALE = [0.38, 0.41, 0.4], BELT = [0.3, 0.45, 0.45];
+    const sized = ([x, y, z, on]) => (on < HOOK ? [x * CRANE.size, y * CRANE.size, z * CRANE.size, on] : [x, y, z, on]);
+    const part = (from, to, wide, high, colour, round_ = 0, lamp = 0) => {
+      const size = from[3] < HOOK ? CRANE.size : 1;
+      parts.push({ from: sized(from), to: sized(to), wide: wide * size, high: high * size, colour, round_, lamp });
+    };
     const box = (on, [x0, x1], [y0, y1], [z0, z1], colour, lamp) => part([x0, (y0 + y1) / 2, (z0 + z1) / 2, on], [x1, (y0 + y1) / 2, (z0 + z1) / 2, on], (z1 - z0) / 2, (y1 - y0) / 2, colour, 0, lamp);
     const line = (from, to, thick, colour) => part(from, to, thick, thick, colour, 1);
-    for (const z of [-3, 3]) {
-      box(TRACKS, [-4.1, 4.1], [0.04, 1.56], [z - 0.55, z + 0.55], DARK);
-      const wheel = (x, y, size, colour) => part([x, y, z - 0.58, TRACKS], [x, y, z + 0.58, TRACKS], size, size, colour, 1);
-      for (const x of [-4.1, 4.1]) wheel(x, 0.8, 0.8, DARK);
-      for (const x of [-4.1, -3, -1.5, 0, 1.5, 3, 4.1]) wheel(x, 0.66, 0.42, BROWN);
+    const onHouse = (a, b, thick, colour) => line([a[0], a[1] + CRANE.high, a[2], HOUSING], [b[0], b[1] + CRANE.high, b[2], HOUSING], thick, colour);
+    // the rails round the walkway, the ladder, and what is fixed to the cab
+    for (const z of [-2.76, -1.3]) {
+      for (const y of [4.84, 5.38]) onHouse([-4.7, y, z], [0.6, y, z], 0.026, PALE);
+      for (let k = 0; k < 7; k++) onHouse([-4.7 + k * 0.883, 4.3, z], [-4.7 + k * 0.883, 5.38, z], 0.026, PALE);
     }
-    box(TRACKS, [-2.3, 2.3], [0.7, 1.5], [-2.4, 2.4], BROWN);
-    part([0, 1.4, 0, TRACKS], [0, 2.2, 0, TRACKS], 1.5, 1.5, DARK, 1);
-    box(HOUSING, [-6.8, 1.8], [1.9, 2.3], [-1.9, 1.9], DARK);
-    box(HOUSING, [-6.4, 0.5], [2.3, 4.6], [-1.6, 1.6], RED);
-    for (const x of [-5.9, -4.3, -2.7, -1.1]) box(HOUSING, [x, x + 1.2], [2.6, 4.1], [-1.66, 1.66], BROWN);
-    box(HOUSING, [-8, -6.5], [1.8, 4.4], [-2.2, 2.2], BROWN);
-    // the cab, with light in its windows
-    box(HOUSING, [-0.3, 1.9], [2.1, 4.6], [-3.1, -1.7], PALE);
-    box(HOUSING, [-0.4, 2.1], [4.6, 4.75], [-3.2, -1.6], DARK);
-    for (const [x0, x1] of [[-0.1, 0.75], [0.9, 1.96]]) box(HOUSING, [x0, x1], [3.35, 4.4], [-3.16, -1.78], [0.86, 0.5, 0.2], 0.9);
-    for (const z of [-1.5, 1.5]) for (const y of [5.1, 5.6]) line([-6.3, y, z, HOUSING], [0.4, y, z, HOUSING], 0.03, RED);
-    for (const z of [-1.5, 1.5]) for (const x of [-6.3, -4, -1.8, 0.4]) line([x, 4.6, z, HOUSING], [x, 5.6, z, HOUSING], 0.03, RED);
-    for (const z of [-1.2, 1.2]) {
-      line([-1.2, 4.7, z, HOUSING], [-4.8, 10.8, z * 0.8, HOUSING], 0.12, RED);
-      line([-7.2, 4.5, z, HOUSING], [-4.8, 10.8, z * 0.8, HOUSING], 0.12, RED);
+    for (const x of [-4.7, 0.6]) for (const y of [4.84, 5.38]) onHouse([x, y, -2.76], [x, y, -1.3], 0.026, PALE);
+    for (const x of [-4.34, -3.82]) onHouse([x, 1.95, -2.98], [x, 5.35, -2.98], 0.028, PALE);
+    for (let k = 0; k < 10; k++) onHouse([-4.34, 2.15 + k * 0.3, -2.98], [-3.82, 2.15 + k * 0.3, -2.98], 0.02, PALE);
+    for (const z of [-2.7, -1.66]) onHouse([1.3, 4.95, z], [3.1, 4.95, z], 0.02, PALE);
+    onHouse([3.5, 3.9, -2.84], [3.75, 3.75, -3.01], 0.02, PALE);
+    onHouse([3.62, 1.9, -2.9], [3.48, 3.4, -2.9], 0.022, PALE);
+    for (const z of [-2.62, -1.74]) box(HOUSING, [3.3, 3.42], [5.04, 5.2], [z - 0.1, z + 0.1], [1, 0.9, 0.7], 1);
+    // the ropes that hang from the head of the leaning frame
+    for (const s of [-1, 1]) {
+      for (let k = 0; k < 5; k++) onHouse([-6.35 + 0.05 * k, 13.3, s * (0.18 + 0.11 * k)], [-6.45 + 0.13 * k, 2.5, s * (0.16 + 0.13 * k)], 0.016, DARK);
+      onHouse([-5.9, 12.4, 0.5 * s], [-4.2, 4.2, 0.62 * s], 0.016, DARK);
     }
-    line([-4.8, 10.8, -1.1, HOUSING], [-4.8, 10.8, 1.1, HOUSING], 0.14, RED);
-    // the boom: four long tubes with a zigzag of thin ones between them, narrower at both ends
-    const wideAt = (x) => (x < 8 ? mix(0.5, 1.05, x / 8) : x > 45 ? mix(1.05, 0.4, (x - 45) / 9) : 1.05), paint = (x) => (x < 9 ? RED : x < 31 ? YELLOW : BROWN);
-    const corner = (x, i) => [x, wideAt(x) * (i & 1 ? 1 : -1), wideAt(x) * (i & 2 ? 1 : -1), BOOM], SIDES = [[0, 1], [1, 3], [3, 2], [2, 0]];
-    for (let i = 0; i < 4; i++) for (const [a, b] of [[0, 8], [8, 9], [9, 31], [31, 45], [45, 54]]) line(corner(a, i), corner(b, i), 0.11, paint((a + b) / 2));
-    for (let n = 0; n < 30; n++) for (const [i, j] of SIDES) line(corner(n * 1.8, n % 2 ? i : j), corner(n * 1.8 + 1.8, n % 2 ? j : i), 0.05, paint(n * 1.8 + 0.9));
-    for (const x of [0.2, 9, 20, 31, 45, 54]) for (const [i, j] of SIDES) line(corner(x, i), corner(x, j), 0.13, paint(x - 0.5));
-    part([54.2, 0, -0.5, BOOM], [54.2, 0, 0.5, BOOM], 0.6, 0.6, BROWN, 1);
-    box(BOOM, [54.5, 54.9], [0.5, 0.9], [-0.2, 0.2], [1, 0.1, 0.04], 1);
-    for (const z of [-0.45, 0.45]) {
-      line([-4.8, 10.8, z * 2, HOUSING], [53, 0.5, z, BOOM], 0.035, DARK);
+    // the boom: four tubes, a zigzag on each side, double frames where two lengths meet, and the long belt of the walkway
+    const LONG = CRANE.long / CRANE.size, half = (x) => (x < 7.5 ? mix(0.32, 1.38, x / 7.5) : x > LONG - 7 ? mix(1.38, 0.6, (x - LONG + 7) / 7) : 1.38);
+    const corner = (x, i) => [x, half(x) * (i & 1 ? 1 : -1), half(x) * (i & 2 ? 1 : -1), BOOM], SIDES = [[0, 1], [1, 3], [3, 2], [2, 0]], JOINTS = [7.5, 16.5, 25.5, 34.5, LONG - 7];
+    const shade = (i, j) => GREEN.map((c) => c * (i & j & 2 ? 0.6 : (i | j) & 2 ? 0.8 : 1)); // the side behind gets less of the sky
+    for (let i = 0; i < 4; i++) for (const [a, b] of [[0, 7.5], [7.5, LONG - 7], [LONG - 7, LONG]]) line(corner(a, i), corner(b, i), 0.125, shade(i, i));
+    const cells = [0, 2.2, 4.3, 6, 7.1];
+    for (let j = 0; j < 4; j++) for (let n = 0; n < 7; n++) cells.push(mix(JOINTS[j] + 0.35, JOINTS[j + 1] - 0.35, n / 6));
+    cells.push(LONG - 6.6, LONG - 4.6, LONG - 2.6, LONG - 0.9);
+    for (let n = 0; n + 1 < cells.length; n++) for (const [i, j] of SIDES) line(corner(cells[n], n % 2 ? i : j), corner(cells[n + 1], n % 2 ? j : i), 0.05, shade(i, j));
+    for (const [i, j] of SIDES) {
+      for (const x of JOINTS) for (const e of [-0.35, 0.35]) line(corner(x + e, i), corner(x + e, j), 0.066, shade(i, j));
+      for (const x of [0.15, LONG]) line(corner(x, i), corner(x, j), 0.09, shade(i, j));
+    }
+    part([3, 1.47, -0.78, BOOM], [LONG - 4, 1.47, -0.78, BOOM], 0.27, 0.03, BELT, 0, -1);
+    part([LONG + 0.2, 0, -0.55, BOOM], [LONG + 0.2, 0, 0.55, BOOM], 0.62, 0.62, DARK, 1);
+    box(BOOM, [LONG + 0.5, LONG + 0.9], [0.5, 0.9], [-0.2, 0.2], [1, 0.1, 0.04], 1);
+    for (const s of [-1, 1]) {
+      // the struts that keep it from falling back, and the ropes that hold it, with the links between their lengths
+      line([7.2, 1.3, 1.25 * s, BOOM], [-3.3, 4.5 + CRANE.high, 1.1 * s, HOUSING], 0.15, GREEN);
+      for (const z of [0.55, 0.75]) {
+        const ends = [[-6.25, 13.95 + CRANE.high, z * s, HOUSING], [LONG - 0.6, 0.6, z * s * 0.8, BOOM]];
+        line(...ends, 0.034, DARK);
+        for (let k = 0; k < 6; k++) for (const e of [0, 0.014]) part(...ends, 0.085, 0.085, DARK, 1, -2.07 - k * 0.165 - e);
+      }
       for (const x of [-0.3, 0.3]) {
-        line([54.2 + x, 0, z * 0.7, BOOM], [x, 2.2, z * 0.7, HOOK], 0.028, DARK);
-        line([0, 0, 0, HOOK], [x * 21, -BLOCK.slings - 0.5, z * 2, LOAD], 0.045, DARK);
+        line([LONG + 0.2 + x, 0, 0.3 * s, BOOM], [x * 1.3, 2.2, 0.35 * s, HOOK], 0.028, DARK);
+        line([0, 0, 0, HOOK], [x * 21, -BLOCK.slings - 0.5, 0.9 * s, LOAD], 0.05, DARK);
       }
     }
-    line([-3, 4.7, 0.3, HOUSING], [54, 0.9, 0.2, BOOM], 0.03, DARK);
-    for (const z of [-0.32, 0.14]) part([0, 1.75, z, HOOK], [0, 1.75, z + 0.18, HOOK], 0.85, 0.85, YELLOW, 1);
-    part([0, 1.75, -0.2, HOOK], [0, 1.75, 0.2, HOOK], 0.7, 0.7, DARK, 1);
-    box(HOOK, [-0.42, 0.42], [0.55, 1.4], [-0.3, 0.3], YELLOW);
-    for (const [a, b] of [[[0, 0.6], [0, 0.1]], [[0, 0.1], [0.3, -0.15]], [[0.3, -0.15], [0.05, -0.4]], [[0.05, -0.4], [-0.3, -0.15]]]) line([...a, 0, HOOK], [...b, 0, HOOK], 0.11, DARK);
+    line([-2.5, 3.5 + CRANE.high, 0.3, HOUSING], [LONG, 0.9, 0.2, BOOM], 0.022, DARK);
+    // the hook block: two long cheeks with the wheels of the ropes between them, and the neck that the hook turns in
+    for (const z of [-0.4, 0.2]) part([0, 1.66, z, HOOK], [0, 1.66, z + 0.2, HOOK], 0.62, 1.02, YELLOW, 1);
+    for (const [y, r] of [[2.08, 0.56], [1.3, 0.5]]) part([0, y, -0.2, HOOK], [0, y, 0.2, HOOK], r, r, DARK, 1);
+    for (const y of [2.08, 1.3]) part([0, y, -0.47, HOOK], [0, y, 0.47, HOOK], 0.15, 0.15, DARK, 1);
+    part([0, 0.35, 0, HOOK], [0, 0.95, 0, HOOK], 0.24, 0.24, DARK, 1);
+    for (const [a, b] of [[[0, 0.6], [0, 0.1]], [[0, 0.1], [0.3, -0.15]], [[0.3, -0.15], [0.05, -0.4]], [[0.05, -0.4], [-0.3, -0.15]]]) line([...a, 0, HOOK], [...b, 0, HOOK], 0.12, DARK);
     return parts;
   };
 
   /** How the crane stands at a moment: a turn and a point in metres for each of its parts, how far the slings are
    * open, and how far the block has come from its place on the ship. */
   const craneAt = (k, go, time) => {
-    const come = k ? 1 : span(go, 0.03, 0.4), free = k ? 1 - span(go, 0.3, 0.44) : span(go, 0.66, 1); // free: it can swing
-    const base = add(CRANE.at, [0, 0, -46 * (1 - come)]), air = [SLIDES[1] + 2.5, 9.6, -6], ground = [34, BLOCK.row * -HIGH + 1.4, -20];
+    const come = k ? 1 : span(go, 0, 0.34), free = k ? 1 - span(go, 0.3, 0.44) : span(go, 0.66, 1); // free: it can swing
+    const road = [cos(CRANE.road), 0, sin(CRANE.road)], left = -46 * (1 - come), base = add(CRANE.at, road, left);
+    const air = [SLIDES[1] + 2.5, 9.6, -6], ground = [16.6, BLOCK.row * -HIGH + 1.4, -8];
     let way, yaw;
     if (!k) {
       way = [SLIDES[1] * ease((go - 0.6) / 0.36) + 2.5 * span(go, 0.66, 1), 9.6 * span(go, 0.62, 1), -6 * span(go, 0.64, 1)];
@@ -313,21 +332,21 @@
     } else if (k === 1 && go < 0.46) {
       const out = span(go, 0, 0.34), down = span(go, 0.08, 0.46);
       way = [mix(air[0], ground[0], out), mix(air[1], ground[1], down), mix(air[2], ground[2], out)];
-      yaw = mix(-0.2, -1.3, out);
+      yaw = mix(-0.2, -0.9, out);
     } else {
       way = ground;
-      yaw = -1.3;
+      yaw = -0.9;
     }
     yaw += 0.05 * sin(time * 0.55) * free;
     const swing = [0.35 * sin(time * 0.8) * free, 0, 0.35 * sin(time * 0.63 + 1) * free], hang = add(way, swing);
     // before it takes the block and after it has laid it down, the hook has its own way
-    const up = k ? (k === 1 ? span(go, 0.5, 0.95) : 1) : 0, hook = add(add(BLOCK.hook, hang), k ? [-34 * up, 25 * up, 12 * up] : [0, 7 * (1 - span(go, 0.32, 0.48)), -46 * (1 - come)]);
+    const up = k ? (k === 1 ? span(go, 0.5, 0.95) : 1) : 0, hook = add(add(BLOCK.hook, hang), k ? [-7 * up, 27 * up, 2 * up] : add([0, 7 * (1 - span(go, 0.32, 0.48)), 0], road, left));
     const to = sub(hook, base), round_ = about(Y, Math.atan2(-to[2], to[0])), lean = Math.acos(clamp((hypot(to[0], to[2]) - CRANE.foot[0]) / CRANE.long, 0.05, 0.95));
     const sway = both(about(Y, yaw), about(Z, 0.025 * sin(time * 0.7 + 2) * free));
     return {
-      turns: [about(Y, PI / 2), round_, both(round_, about(Z, lean)), round_, sway],
+      turns: [about(Y, -CRANE.road), round_, both(round_, about(Z, lean)), round_, sway],
       spots: [base, base, add(base, spin(round_, [...CRANE.foot, 0])), hook, hook],
-      open: k ? 1 - 0.93 * (k === 1 ? span(go, 0.46, 0.54) : 1) : mix(0.07, 1, span(go, 0.46, 0.54)), sway, hang, show: k ? 1 : span(go, 0.02, 0.1),
+      open: k ? 1 - 0.93 * (k === 1 ? span(go, 0.46, 0.54) : 1) : mix(0.07, 1, span(go, 0.46, 0.54)), sway, hang, show: k ? 1 : span(go, 0, 0.05),
     };
   };
 
@@ -531,6 +550,13 @@ uniform sampler2DShadow shade;
 uniform mat4 sun;
 uniform float shaded;
 uniform vec4 torch[${TORCHES}];
+uniform vec4 flood; // the foot of the crane, and how bright the lamp of the yard is there
+uniform vec3 toLamp;
+vec3 yard(vec3 p, vec3 n) {
+  if (flood.w <= 0.) return vec3(0.);
+  vec3 d = (p - flood.xyz) / ${SCALE.toFixed(3)};
+  return vec3(1., .9, .72) * flood.w * (.45 + .55 * max(dot(n, toLamp), 0.)) * exp(-dot(d.xz, d.xz) / 1100.) * exp(-max(d.y, 0.) / 11.);
+}
 float lit(vec3 p, float wide, float bias) {
   if (shaded < .5) return 1.;
   vec3 c = (sun * vec4(p, 1.)).xyz * .5 + .5;
@@ -684,7 +710,7 @@ void main() {
       albedo *= .6 + .5 * rise(0., 22., m.y);
     }
   }
-  vec3 c = albedo * day * mix(vec3(1.), vec3(.1, .165, .27), night) + albedo * torches(at, n) * 6.;
+  vec3 c = albedo * (day * mix(vec3(1.), vec3(.1, .165, .27), night) + torches(at, n) * 6. + yard(at, n) * .5);
   c = pow(c, vec3(1. / 2.2));
   c = c * (1. - .94 * rise(.03, .5, heat)) + fire * (.72 + .5 * dot(c, vec3(.3, .6, .1)));
   result = vec4(mix(page, c, shown), cover);
@@ -698,7 +724,7 @@ layout(location=2) in vec4 a0; layout(location=3) in vec4 a1; layout(location=4)
 uniform vec4 turns[5];
 uniform vec3 spots[5];
 uniform float open;
-out vec3 off;
+out vec3 off, side;
 vec3 pointOf(vec4 p) {
   int i = int(p.w + .5);
   if (i == ${LOAD}) p.xz *= open;
@@ -707,12 +733,14 @@ vec3 pointOf(vec4 p) {
 float across;
 vec3 lie(float least) {
   vec3 from = pointOf(a0), to = pointOf(a1), x = normalize(to - from);
+  if (a3.w < -1.5) { from = mix(from, to, -a3.w - 2.) - x * a2.y * 1.7; to = from + x * a2.y * 3.4; } // a link somewhere on the way
   vec4 own = turns[int(a0.w + .5)];
   vec3 up = turn(own, vec3(0., 1., 0.));
   if (abs(dot(up, x)) > .9) up = turn(own, vec3(1., 0., 0.));
   vec3 z = normalize(cross(x, up)), y = cross(z, x);
   vec2 wide = max(a2.xy, least), at = mix(box.yz, ring, a2.z);
   across = at.x * wide.y + at.y * wide.x;
+  side = y * at.x + z * at.y;
   off = x * box.x * length(to - from) * .5 + y * at.x * wide.y + z * at.y * wide.x;
   return (from + to) * .5 + off;
 }
@@ -726,6 +754,7 @@ uniform vec2 size;
 out vec3 at;
 out vec2 skin;
 out float thin;
+flat out float bent;
 flat out vec4 tint;
 void main() {
   // nothing gets thinner than a point of the screen: what should be thinner gets fainter
@@ -734,29 +763,75 @@ void main() {
   thin = min(a2.x / least, 1.);
   skin = vec2(box.x * length(pointOf(a1) - pointOf(a0)) * .5, across) / ${SCALE} + a2.w * 60.;
   tint = a3;
+  bent = a2.z;
   gl_Position = through(lens, at);
 }`;
   const craneFragment = `${common}${framed}${lights}
-in vec3 at, off;
+in vec3 at, off, side;
 in vec2 skin;
 in float thin;
-flat in vec4 tint; // colour, and how much of it is a lamp
+flat in float bent; // whether it is round
+flat in vec4 tint; // colour, and how much of it is a lamp; -1 is a grating, and below that a link of a rope
 uniform vec3 toSun;
 uniform float night, show, onlyGlow;
 out vec4 result;
 void main() {
-  float shown = frame(), cover = thin * show, lamp = tint.w * night * (.72 + .28 * noise(skin * 2.2));
+  float shown = frame(), cover = thin * show, lamp = max(tint.w, 0.) * night * (.72 + .28 * noise(skin * 2.2));
   if (onlyGlow > .5) { result = vec4(tint.rgb * lamp * shown, cover); return; }
   vec3 n = normalize(cross(dFdx(off), dFdy(off)));
   if (dot(n, at) > 0.) n = -n;
-  float direct = max(dot(n, toSun), 0.);
-  if (direct > 0.) direct *= lit(at + n * .02, 1.2, .0006);
-  vec3 day = mix(vec3(.5, .46, .4), vec3(.78, .84, .92), n.y * .5 + .5) * .62 + vec3(.82, .78, .7) * direct;
-  vec3 paint = tint.w > 0. ? vec3(.02, .03, .04) : mix(tint.rgb, vec3(.11, .042, .026), rise(.45, .8, noise(skin * .8)) * .7) * (.75 + .5 * noise(skin * vec2(1., 3.)));
-  vec3 c = paint * day * mix(vec3(1.), vec3(.3, .37, .48), night) + paint * torches(at, n) * 6.;
-  c = mix(pow(c, vec3(1. / 2.2)), vec3(.85, .88, .89), .14 * (1. - night)); // the air before it, by day
+  vec3 curved = normalize(side);
+  n = normalize(mix(n, curved, bent * step(.5, dot(n, curved)))); // round along its length, flat at its ends
+  float direct = max(dot(n, toSun), 0.), shine = pow(max(dot(n, normalize(toSun - normalize(at))), 0.), 24.);
+  if (direct > 0.) { float free = lit(at + n * .02, 1.2, .0006); direct *= free; shine *= free; }
+  vec3 day = mix(vec3(.42, .38, .32), vec3(.72, .8, .9), n.y * .5 + .5) * .52 + vec3(1.02, .97, .87) * direct;
+  float gap = abs(fract(skin.x * 1.7) - .5) * 2., soft = clamp(fwidth(skin.x) * 3.4, .02, 1.);
+  vec3 paint = tint.w > 0. ? vec3(.02, .03, .04) : mix(tint.rgb, vec3(.11, .05, .03), rise(.62, .9, noise(skin * .8)) * .5) * (.75 + .5 * noise(skin * vec2(1., 3.)));
+  if (tint.w < 0. && tint.w > -1.5) paint *= mix(.45, 1., rise(.3 - soft, .3 + soft, gap)); // the walkway is a grating
+  // the lamp of the yard reaches the lower part of the boom
+  vec3 near = vec3(.82, .75, .63) * (max(dot(n, toLamp), 0.) * night * rise(34., 9., (at.y - flood.y) / ${SCALE}));
+  vec3 c = paint * (day * mix(vec3(1.), vec3(.3, .37, .48), night) + near + torches(at, n) * 6.);
+  c += vec3(1., .96, .88) * shine * .16 * bent * (1. - night);
+  c = mix(pow(c, vec3(1. / 2.2)), vec3(.85, .88, .89), .05 * (1. - night)); // the air before it, by day
   c = mix(c, min(tint.rgb * 1.25, 1.), lamp);
   result = vec4(mix(page, c, shown), cover);
+}`;
+
+  // the tracks and the upper part of the crane, with the light that was worked out for them
+  const bodyLie = `
+layout(location=0) in vec4 point;
+layout(location=1) in vec2 skin;
+uniform vec4 turns[5];
+uniform vec3 spots[5];
+out vec3 at;
+out vec2 uv;
+void lie() {
+  int i = int(point.w + .5);
+  at = turn(turns[i], point.xyz * ${(0.001 * CRANE.size * SCALE).toFixed(8)}) + spots[i];
+  uv = skin;
+}
+`;
+  const bodyShadowVertex = `${common}${bodyLie}
+uniform mat4 sun;
+void main() { lie(); gl_Position = sun * vec4(at, 1.); }`;
+  const bodyVertex = `${common}${bodyLie}${project}
+uniform vec4 lens;
+void main() { lie(); gl_Position = through(lens, at); }`;
+  const bodyFragment = `${common}${framed}${lights}
+in vec3 at;
+in vec2 uv;
+uniform sampler2D photo, mask; // by day, and in the light of the lamps
+uniform float night, show, onlyGlow;
+out vec4 result;
+void main() {
+  float shown = frame();
+  vec3 day = pow(texture(photo, uv).rgb, vec3(2.2)), dusk = pow(texture(mask, uv).rgb, vec3(2.2));
+  if (onlyGlow > .5) { result = vec4(vec3(0.), show); return; }
+  vec3 n = normalize(cross(dFdx(at), dFdy(at)));
+  if (dot(n, at) > 0.) n = -n;
+  vec3 c = mix(day, dusk, night) + day * torches(at, n) * 4.;
+  c = mix(pow(c, vec3(1. / 2.2)), vec3(.85, .88, .89), .04 * (1. - night)); // the air before it, by day
+  result = vec4(mix(page, c, shown), show);
 }`;
 
   const screenVertex = `${common}
@@ -768,7 +843,8 @@ void main() { uv = vec2(gl_VertexID == 1 ? 2. : 0., gl_VertexID == 2 ? 2. : 0.);
 in vec2 uv;
 uniform vec4 lens, shot;
 uniform vec3 back;
-uniform sampler2D photo;
+uniform sampler2D photo, mask; // mask: the light on the sand round the crane, of the lamp and of the open sky
+uniform vec3 stand; // where the crane stands on it, and whether it is there
 uniform float night, show, end;
 out vec4 result;
 void main() {
@@ -783,8 +859,8 @@ void main() {
   // to the right the photograph goes on as its own mirror image, until the way to the mill begins
   float over = rise(end, end - .12, at.x);
   at.x = .9 - abs(at.x - .9);
-  vec3 c = texture(photo, clamp(at, .002, .998)).rgb;
-  float lift = normalize(d).y;
+  vec3 c = texture(photo, clamp(at, .002, .998)).rgb, bright = c;
+  float lift = normalize(d).y, lamp = 0.;
   if (ground) {
     // nearer than the photograph reaches, the sand goes on
     float near = rise(.86, .99, at.y), away = length(way) * far;
@@ -794,12 +870,17 @@ void main() {
     // wet places hold a little of the sky
     sand = mix(sand, vec3(.72, .77, .8), rise(.56, .8, noise(m * vec2(.09, .16) + 5.)) * .3);
     c = mix(c, sand, near);
+    bright = c;
+    vec2 own = texture(mask, clamp((p.xz - stand.xy) / ${(56 * CRANE.size * SCALE).toFixed(4)} + .5, 0., 1.)).rg;
+    lamp = own.r * own.r * stand.z;
+    c *= mix(1., own.g, stand.z);
     c *= 1. - (1. - lit(turn(shot, p) + back + vec3(0., .01, 0.), 2.5, .0008)) * .55;
   }
   if (night > 0.) {
     float l = dot(c, vec3(.3, .59, .11));
     vec3 dusk = mix(c, vec3(l), .45) * vec3(.11, .205, .335);
     if (ground) dusk = dusk * .9 + pow(c, vec3(1.6)) * torches(turn(shot, p) + back, turn(shot, vec3(0., 1., 0.))) * 2.6;
+    if (ground) dusk = mix(dusk, bright * vec3(.96, .86, .7), lamp * .85);
     else dusk += vec3(.42, .2, .06) * exp(-abs(lift) * 17.) * rise(-.02, .01, lift);
     c = mix(c, dusk, night);
   }
@@ -1018,12 +1099,13 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     ship: `chain/ship-${size(1960, 1120)}`, shipMask: 'chain/ship-mask', beach: `chain/beach-${size(1600, 900)}`, truck: 'cut-truck-1200',
     mill: `chain/mill-${size(1800, 1000)}`, millMask: 'chain/mill-mask', bars: `chain/bars-${size(1800, 1000)}`,
     homes: `chain/homes-${size(1800, 1000)}`, plot: `chain/plot-${size(1200, 600)}`, plotMask: 'chain/plot-mask', front: 'chain/front', frontMask: 'chain/front-mask',
+    craneDay: `chain/crane-day-${size(1024, 512)}`, craneNight: `chain/crane-night-${size(1024, 512)}`, craneSand: 'chain/crane-sand',
   };
 
   /* ---------- set up ---------- */
 
   const SHADOW = 2048;
-  let pics, ship, bars, walls, crane; // the pictures, the three groups of pieces, and the crane
+  let pics, ship, bars, walls, crane, body; // the pictures, the three groups of pieces, and the crane: its thin parts and its body
   let passes, mesh, faces, empty, shadowMap, shadowFrame;
 
   /** Puts a group of pieces into the memory of the graphics chip. `first` is the step of its first place. */
@@ -1074,6 +1156,19 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     }
     return { count: parts.length, array };
   };
+  const castBody = ({ points, faces: sides }) => {
+    const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0)), corners = bytes(sides), array = gl.createVertexArray();
+    gl.bindVertexArray(array);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, bytes(points), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 4, gl.SHORT, false, 12, 0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 2, gl.UNSIGNED_SHORT, true, 12, 8);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+    return { count: corners.length / 2, array };
+  };
   /** Chooses the change from step `from` to the next for the following drawings of a group. */
   const choose = ({ count, first, array, places }, from) => {
     gl.bindVertexArray(array);
@@ -1093,10 +1188,12 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     passes = {
       shadow: program(shadowVertex, shadowFragment), piece: program(pieceVertex, pieceFragment), beach: program(screenVertex, beachFragment),
       craneShadow: program(craneShadowVertex, shadowFragment), crane: program(craneVertex, craneFragment),
+      bodyShadow: program(bodyShadowVertex, shadowFragment), body: program(bodyVertex, bodyFragment),
       sheet: program(screenVertex, sheetFragment), truck: program(truckVertex, truckFragment), spark: program(sparkVertex, sparkFragment),
       blur: program(screenVertex, blurFragment), add: program(screenVertex, addFragment),
     };
-    const names = Object.keys(PICTURES), pictures = await Promise.all(names.map((name) => load(PICTURES[name])));
+    const names = Object.keys(PICTURES), shapeOf = async (name) => (await fetch(`${folder}${name}.json`)).json();
+    const [shape, ...pictures] = await Promise.all([shapeOf('chain/crane'), ...names.map((name) => load(PICTURES[name]))]);
     pics = {};
     for (const [i, name] of names.entries()) {
       pics[name] = textureOf(pictures[i], name === 'truck');
@@ -1137,6 +1234,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     ship = cast(build(covered), 0);
     await breath();
     crane = castCrane(buildCrane());
+    body = castBody(shape);
     bars = cast(buildBars(), 3);
     walls = cast(buildWalls(), 4);
     await breath();
@@ -1235,12 +1333,12 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       return lens(BARS, s, x0, (y0 + y1) / 2 - s * 347);
     };
     lenses = [
-      inside(SHIP, boxOf(0), rooms[0]), inside(SHIP, boxOf(1), rooms[1]), inside(SHIP, [352, -70, 2230, 1600], rooms[2]),
+      inside(SHIP, boxOf(0), rooms[0]), inside(SHIP, boxOf(1), rooms[1]), inside(SHIP, [tall ? 290 : 352, -70, 2670, 1600], rooms[2]),
       filling(MILL, rooms[3], 0.5), named(rooms[4]), filling(HOMES, rooms[5], 0.5),
     ];
-    // the right end of the beach meets the left end of the mill
+    // the right end of the beach, behind the crane, meets the left end of the mill
     const endOf = ([x, offset], u, camera) => offset + (x * (u - camera.u)) / camera.f;
-    way = endOf(lenses[2], 2330, SHIP) - endOf(lenses[3], 40, MILL);
+    way = endOf(lenses[2], 2830, SHIP) - endOf(lenses[3], 40, MILL);
     frames = rooms.map((room, k) => tall
       ? [-0.3, -0.2, 1 - room[3] / h, 1 - room[3] / h + 0.09, 1 - (room[2] + 46) / h, 1 - (room[2] - 4) / h]
       : [(words[k] + 4) / w, (words[k] + 4) / w + (k === 4 ? 0.06 : 0.13), -0.3, -0.2, 1 - (room[2] + h * 0.07) / h, 1 - (room[2] - h * 0.03) / h]);
@@ -1257,7 +1355,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
   /* ---------- one moment of the story ---------- */
 
   const PAPER = [245, 243, 236], NAVY = [18, 39, 64];
-  const nightAt = (k, go) => [span(go, 0.04, 0.36), 1 - span(go, 0.02, 0.36), span(go, 0.06, 0.4), 1, 1 - span(go, 0.14, 0.44)][k];
+  const nightAt = (k, go) => [span(go, 0.2, 0.5), 1 - span(go, 0.02, 0.36), span(go, 0.06, 0.4), 1, 1 - span(go, 0.14, 0.44)][k];
   const AHEAD = [0.5, 0, 0.866]; // the truck comes towards the reader and to the right
   /** How far the truck is from its place, in metres, how far its wheels have rolled and how fast. */
   const truckAt = (k, go) => {
@@ -1279,7 +1377,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     const pan = k === 2 ? span(go, 0.02, 0.6) : 0;
 
     // the camera on the beach
-    const turning = k === 0 ? span(go, 0.08, 0.9) : k === 1 ? span(go, 0, 0.5) : 1;
+    const turning = k === 0 ? span(go, 0.08, 0.72) : k === 1 ? span(go, 0, 0.5) : 1;
     const view = between(VIEWS[min(k, 2)], VIEWS[min(k + 1, 2)], k < 2 ? turning : 1);
     view.turn += dragged;
     const shot = shotOf(view), toSun = unit(spin(k < 3 ? shot.q : STILL, unit(k < 3 ? [-0.45, 0.8, 0.42] : [0.3, 0.75, 0.6])));
@@ -1335,16 +1433,23 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     const sharp = k < 2 || k === 3 ? 1 : k === 2 ? 1 - span(go, 0, 0.16) + span(go, 0.84, 1) : 1 - span(go, 0, 0.2);
     const screen_ = (w, h, near = 0) => ({ size: [w, h], sides: [edges[0], mix(edges[1], min(edges[1], edges[0] + 0.03), near), 0, 0], ends: [edges[2], edges[3], edges[4], edges[5]], page });
     const shared = { shade: 0, photo: 1, mask: 2, sun: sunView, torch, low, cutting, shot: shot.q, back: shot.t, ride, go, toSun, night, grown: 1, heating: [0.35, 0.6], shaded: onBeach ? 1 : 0,
+      stand: [seen(spots[0])[0], seen(spots[0])[2], machine], toLamp: unit(spin(shot.q, sub(seen(LAMP), seen([0, 0, 0])))), flood: [...through(shot, seen(spots[0])), machine * night],
       pin: seen(BLOCK.hook), hang: sub(seen(hang), seen([0, 0, 0])), sway: both(both(seenTurn, sway), [-seenTurn[0], -seenTurn[1], -seenTurn[2], seenTurn[3]]) };
     const pieces = (group, from, pass, values) => {
       choose(group, from);
       use(passes[pass], { ...shared, ...values });
       gl.drawElementsInstanced(gl.TRIANGLES, faces, gl.UNSIGNED_BYTE, 0, group.count);
     };
-    const drawCrane = (pass, values) => {
+    const drawCrane = (shadow, values) => {
+      const standing = { ...shared, open, show: machine, turns: turns.flatMap((q) => both(shot.q, both(seenTurn, q))), spots: spots.flatMap((p) => through(shot, seen(p))), ...values };
       gl.bindVertexArray(crane.array);
-      use(passes[pass], { ...shared, open, show: machine, turns: turns.flatMap((q) => both(shot.q, both(seenTurn, q))), spots: spots.flatMap((p) => through(shot, seen(p))), ...values });
+      use(passes[shadow ? 'craneShadow' : 'crane'], standing);
       gl.drawElementsInstanced(gl.TRIANGLES, faces, gl.UNSIGNED_BYTE, 0, crane.count);
+      bind(1, pics.craneDay);
+      bind(2, pics.craneNight);
+      gl.bindVertexArray(body.array);
+      use(passes[shadow ? 'bodyShadow' : 'body'], standing);
+      gl.drawElements(gl.TRIANGLES, body.count, gl.UNSIGNED_SHORT, 0);
     };
     const whole = (pass, values) => {
       gl.bindVertexArray(empty);
@@ -1359,7 +1464,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
         bind(1, pics.ship);
         bind(2, pics.shipMask);
         pieces(ship, k, 'piece', { ...look, lensFrom: beachLens, lensRide: lenses[2], lensTo: k === 2 ? millLens : beachLens });
-        if (onBeach && machine > 0) drawCrane('crane', { ...look, lens: beachLens });
+        if (onBeach && machine > 0) drawCrane(false, { ...look, lens: beachLens });
       }
       if (k > 2) {
         bind(1, pics.bars);
@@ -1383,10 +1488,15 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     const sparks = (size_) => {
       const mill = k > 1, count = mill ? (millShow > 0 && lead > 0.5 ? 130 : 0) : cutting > 0 ? 520 : 0;
       if (!count) return;
-      const source = mill ? [[640, 560], [700, 566], [760, 570], [560, 540], [1090, 606], [1140, 606]].flatMap(([u, v]) => [...flat(MILL, u, v, DEEP - 0.4), 0.75 * strand * millShow * (u / 1200 < lead ? 1 : 0)]) : torch;
+      const source = mill ? [[640, 560], [700, 566], [760, 570], [560, 540], [1090, 606], [1140, 606]].flatMap(([u, v]) => [...flat(MILL, u, v, DEEP - 0.4), 0.75 * strand * millShow * (u / 1200 < lead ? 1 : 0)])
+        : torch.map((c, i) => ((i & 3) === 3 ? c : c * 0.97)); // a little before the plates; what stands further in front hides them
+      if (!mill) gl.enable(gl.DEPTH_TEST);
+      gl.depthMask(false);
       gl.bindVertexArray(empty);
       use(passes.spark, { ...screen_(...size_), lens: mill ? millLens : beachLens, source, time, flames: mill ? 0 : TORCHES, spread_: mill ? 0.5 : 0.34, fall: mill ? 1.5 : 0.55, big: 0.2 });
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
+      gl.depthMask(true);
+      gl.disable(gl.DEPTH_TEST);
     };
 
     const drawTruck = (size_, onlyGlow) => {
@@ -1412,7 +1522,7 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
       gl.viewport(0, 0, SHADOW, SHADOW);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       pieces(ship, k, 'shadow', {});
-      if (machine > 0) drawCrane('craneShadow', {});
+      if (machine > 0) drawCrane(true, {});
     }
     bind(0, shadowMap);
 
@@ -1451,7 +1561,8 @@ void main() { result = vec4((texture(photo, uv).rgb * .55 + texture(mask, uv).rg
     gl.disable(gl.DEPTH_TEST);
     if (onBeach) {
       bind(1, pics.beach);
-      whole('beach', { ...shared, ...screen_(...full), lens: beachLens, end: k === 2 ? mix(1.5, 1.02, span(go, 0, 0.16)) : 9, show: k === 2 ? 1 - span(go, 0.5, 0.66) : 1 });
+      bind(2, pics.craneSand);
+      whole('beach', { ...shared, ...screen_(...full), lens: beachLens, end: k === 2 ? mix(1.6, 1.2, span(go, 0, 0.16)) : 9, show: k === 2 ? 1 - span(go, 0.5, 0.66) : 1 });
     }
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
